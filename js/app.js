@@ -22,58 +22,43 @@
  $('#exampleFields').className='example-fields';$('#exampleFields').innerHTML=[1,2,3].map(i=>`<div><input name="jp${i}" required placeholder="${i}. 日本語の例文"><input name="my${i}" required placeholder="${i}. မြန်မာဘာသာပြန်"></div>`).join('');$('#addWordBtn').onclick=()=>$('#addModal').hidden=false;$('#addWordForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),kanji=f.get('kanji').trim();if(words().some(w=>w.kanji===kanji)){alert('ဒီစာလုံး ရှိပြီးသားဖြစ်ပါတယ်။');return;}const item={id:'custom-'+Date.now(),kanji,kana:f.get('kana').trim(),part:f.get('part'),level:'N1',definition:f.get('definition').trim(),meaning:f.get('meaning').trim(),examples:[1,2,3].map(i=>({jp:f.get('jp'+i).trim(),my:f.get('my'+i).trim()})),synonyms:f.get('synonyms').split(/[、,]/).map(x=>x.trim()).filter(Boolean),antonyms:f.get('antonyms').split(/[、,]/).map(x=>x.trim()).filter(Boolean),note:'ကိုယ်တိုင်ထည့်သွင်းထားသော ဝေါဟာရဖြစ်သည်။'};state.custom.push(item);save();e.target.reset();$('#addModal').hidden=true;renderAll();openView('vocabulary');};
  function renderAll(){renderStats();renderWords();renderBookmarks();renderFeatured();}$('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
 
-  // Detail စာမျက်နှာအတွက် နောက်သို့ ခလုတ်
-  const detailObserver = new MutationObserver(() => {
-    const content = $('#detailContent');
-    if (!content || !$('#detailModal') || $('#detailModal').hidden) return;
+  // Navigation နှင့် Back Button ပြုပြင်ခြင်း
+  const detailContent = $('#detailContent');
 
-    if (!content.querySelector('.detail-back')) {
-      const back = document.createElement('button');
-      back.type = 'button';
-      back.className = 'secondary-btn detail-back';
-      back.textContent = '← နောက်သို့';
-      back.onclick = () => {
-        $('#detailModal').hidden = true;
-      };
-      content.prepend(back);
-    }
+  const originalDetail = detail;
+  detail = function(w) {
+    originalDetail(w);
+
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'secondary-btn';
+    back.textContent = '← နောက်သို့';
+    back.style.marginBottom = '16px';
+    back.onclick = () => {
+      $('#detailModal').hidden = true;
+    };
+
+    detailContent.prepend(back);
+  };
+
+  // Dashboard က ဝေါဟာရကတ်များ
+  document.querySelectorAll('.mini-word').forEach(card => {
+    card.style.cursor = 'pointer';
   });
 
-  detailObserver.observe($('#detailContent'), {
-    childList: true
-  });
-
-  // ပင်မစာမျက်နှာရှိ စာရင်းကတ်များကို နှိပ်နိုင်စေရန်
-  const statActions = [
+  // Dashboard က စာရင်းအကျဉ်းချုပ်များ
+  [
     ['#totalCount', 'vocabulary'],
     ['#learnedCount', 'vocabulary'],
     ['#savedCount', 'bookmarks'],
     ['#progressPercent', 'vocabulary']
-  ];
-
-  statActions.forEach(([selector, view]) => {
-    const card = $(selector)?.closest('.stat-card');
-    if (!card) return;
-
-    card.style.cursor = 'pointer';
-    card.setAttribute('role', 'button');
-    card.tabIndex = 0;
-
-    const go = () => {
-      openView(view);
-      if (view === 'vocabulary' && selector === '#learnedCount') {
-        $('#sortFilter').value = 'learned';
-        renderWords();
-      }
-    };
-
-    card.addEventListener('click', go);
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        go();
-      }
-    });
+  ].forEach(([selector, view]) => {
+    const element = $(selector);
+    const card = element?.closest('.stat-card');
+    if (card) {
+      card.style.cursor = 'pointer';
+      card.onclick = () => openView(view);
+    }
   });
 
 })();
