@@ -20,6 +20,63 @@
  $$('.modal-close').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).hidden=true);$$('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true;}));document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal-backdrop').forEach(m=>m.hidden=true);});
  $('#flashCard').onclick=()=>{flashShown=!flashShown;renderFlash();};$('#flashNext').onclick=()=>{flashIndex=(flashIndex+1)%words().length;flashShown=false;renderFlash();};$('#flashPrev').onclick=()=>{flashIndex=(flashIndex-1+words().length)%words().length;flashShown=false;renderFlash();};$('#flashShuffle').onclick=()=>{flashIndex=Math.floor(Math.random()*words().length);flashShown=false;renderFlash();};$('#nextQuiz').onclick=()=>{if(quizIndex<quizDeck.length-1){quizIndex++;showQuiz();}else{$('#quizKanji').textContent='ပြီးဆုံးပါပြီ';$('#quizKana').textContent=`သင့်ရလဒ် ${quizScore} / ${quizDeck.length}`;$('#quizOptions').innerHTML='';$('#quizFeedback').textContent='ထပ်မံလေ့ကျင့်လိုပါက အောက်ပါခလုတ်ကိုနှိပ်ပါ။';$('#nextQuiz').textContent='ထပ်မံစမ်းသပ်ရန်';$('#nextQuiz').onclick=startQuiz;}};
  $('#exampleFields').className='example-fields';$('#exampleFields').innerHTML=[1,2,3].map(i=>`<div><input name="jp${i}" required placeholder="${i}. 日本語の例文"><input name="my${i}" required placeholder="${i}. မြန်မာဘာသာပြန်"></div>`).join('');$('#addWordBtn').onclick=()=>$('#addModal').hidden=false;$('#addWordForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),kanji=f.get('kanji').trim();if(words().some(w=>w.kanji===kanji)){alert('ဒီစာလုံး ရှိပြီးသားဖြစ်ပါတယ်။');return;}const item={id:'custom-'+Date.now(),kanji,kana:f.get('kana').trim(),part:f.get('part'),level:'N1',definition:f.get('definition').trim(),meaning:f.get('meaning').trim(),examples:[1,2,3].map(i=>({jp:f.get('jp'+i).trim(),my:f.get('my'+i).trim()})),synonyms:f.get('synonyms').split(/[、,]/).map(x=>x.trim()).filter(Boolean),antonyms:f.get('antonyms').split(/[、,]/).map(x=>x.trim()).filter(Boolean),note:'ကိုယ်တိုင်ထည့်သွင်းထားသော ဝေါဟာရဖြစ်သည်။'};state.custom.push(item);save();e.target.reset();$('#addModal').hidden=true;renderAll();openView('vocabulary');};
+ 
+  // ပင်မစာမျက်နှာ Dashboard ကတ်များကို ချိတ်ဆက်ခြင်း
+  const dashboardCards = [
+    {
+      selector: '#totalCount',
+      action: () => {
+        openView('vocabulary');
+        renderWords();
+      }
+    },
+    {
+      selector: '#learnedCount',
+      action: () => {
+        openView('vocabulary');
+        const list = words().filter(w => state.learned.includes(w.id));
+        $('#resultCount').textContent = list.length + ' လုံး';
+        $('#wordList').innerHTML = list.length
+          ? list.map(row).join('')
+          : '<div class="empty-state">လေ့လာပြီးသော စာလုံး မရှိသေးပါ။</div>';
+      }
+    },
+    {
+      selector: '#savedCount',
+      action: () => openView('bookmarks')
+    },
+    {
+      selector: '#progressPercent',
+      action: () => {
+        openView('vocabulary');
+        const list = words().filter(w => state.learned.includes(w.id));
+        $('#resultCount').textContent = list.length + ' လုံး';
+        $('#wordList').innerHTML = list.length
+          ? list.map(row).join('')
+          : '<div class="empty-state">လေ့လာပြီးသော စာလုံး မရှိသေးပါ။</div>';
+      }
+    }
+  ];
+
+  dashboardCards.forEach(({selector, action}) => {
+    const element = $(selector);
+    const card = element?.closest('.stat-card');
+    if (!card || card.dataset.clickableBound) return;
+
+    card.dataset.clickableBound = 'true';
+    card.style.cursor = 'pointer';
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+
+    card.addEventListener('click', action);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        action();
+      }
+    });
+  });
+
  function renderAll(){renderStats();renderWords();renderBookmarks();renderFeatured();}$('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
 
   // Navigation နှင့် Back Button ပြုပြင်ခြင်း
