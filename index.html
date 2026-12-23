@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>N1 Vocab Studio</title>
+<style>
+:root{--ink:#172554;--muted:#64748b;--line:#e2e8f0;--paper:#f8fafc;--white:#fff;--accent:#2563eb;--soft:#eff6ff;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#172033;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:22px max(18px,calc((100% - 1100px)/2))}
+.brand{font-size:23px;font-weight:800;letter-spacing:.2px}.sub{opacity:.85;font-size:14px}
+main{max-width:1100px;margin:24px auto;padding:0 16px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:18px}
+button,.tab{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer}
+.tab{background:#eaf0f8;color:#334155;white-space:nowrap}.tab.active{background:var(--ink);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 24px #0f172a08}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--soft);border-radius:15px;padding:16px}.stat strong{display:block;font-size:27px;color:var(--ink)}
+h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;background:white}
+textarea{min-height:78px;resize:vertical}.field{display:grid;gap:6px;margin:10px 0}.primary{background:var(--accent);color:white}.secondary{background:#e2e8f0;color:#172033}.danger{background:#fee2e2;color:#991b1b}
+.word{font-size:38px;font-weight:800;color:var(--ink);margin:8px 0 0}.reading{font-size:18px;color:#475569}.meaning{font-size:21px;font-weight:700;margin:12px 0}
+.example{background:#f8fafc;border-left:4px solid #93c5fd;padding:12px;border-radius:8px;margin-top:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.actions button{flex:1}
+.toolbar{display:grid;grid-template-columns:1fr 180px;gap:10px;margin-bottom:14px}
+.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.item .word{font-size:23px;margin:0}.tag{font-size:12px;background:#eaf0f8;padding:4px 8px;border-radius:20px;color:#334155}
+.answer{display:block;width:100%;text-align:left;background:#f1f5f9;margin:8px 0;color:#172033}.answer.correct{background:#dcfce7;color:#166534}.answer.wrong{background:#fee2e2;color:#991b1b}
+.hidden{display:none!important}.notice{padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;color:#854d0e;font-size:14px}
+footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+@media(max-width:700px){main{margin:16px auto}.grid{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr}.panel{padding:16px}.word{font-size:32px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.item{align-items:flex-start}.item .word{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">日本語 N1 Vocab Studio</div><div class="sub">မြန်မာလိုရှင်းပြထားတဲ့ ကိုယ်ပိုင် N1 Vocabulary လေ့လာရေး</div></header>
+<main>
+<nav class="tabs" aria-label="Main navigation">
+<button class="tab active" data-tab="home">ပင်မစာမျက်နှာ</button>
+<button class="tab" data-tab="study">လေ့လာမယ်</button>
+<button class="tab" data-tab="quiz">Quiz</button>
+<button class="tab" data-tab="library">Vocabulary စာရင်း</button>
+<button class="tab" data-tab="add">စာလုံးထည့်မယ်</button>
+</nav>
+<section id="home" class="view">
+<div class="grid">
+<div class="stat"><span class="muted">စုစုပေါင်း စာလုံး</span><strong id="totalCount">0</strong></div>
+<div class="stat"><span class="muted">မှတ်မိပြီး</span><strong id="knownCount">0</strong></div>
+<div class="stat"><span class="muted">လေ့လာရန်ကျန်</span><strong id="remainingCount">0</strong></div>
+</div>
+<div class="panel">
+<h2>ဒီနေ့ လေ့လာမှု</h2><p id="progressText" class="muted">စတင်လေ့လာလိုက်ပါ။</p>
+<div style="height:12px;background:#e2e8f0;border-radius:20px;overflow:hidden"><div id="progressBar" style="height:100%;width:0;background:#2563eb"></div></div>
+<div class="actions"><button class="primary" onclick="showTab('study')">Vocabulary စလေ့လာမယ်</button><button class="secondary" onclick="showTab('quiz')">Quiz ဖြေမယ်</button></div>
+</div>
+<p class="notice" style="margin-top:14px">မှတ်ချက် — ဒီ Starter Version မှာ နမူနာစာလုံးအနည်းငယ် ပါဝင်ပါတယ်။ ကိုယ်ပိုင်စာလုံးတွေကို ထည့်နိုင်ပြီး အချက်အလက်တွေကို ဒီ Device ရဲ့ Browser ထဲမှာ သိမ်းထားပါတယ်။</p>
+</section>
+<section id="study" class="view hidden">
+<div class="panel">
+<div class="muted" id="studyIndex">Vocabulary</div><div class="word" id="studyWord">—</div><div class="reading" id="studyReading"></div>
+<div id="studyMeaning" class="meaning hidden"></div><div id="studyExtra" class="hidden"></div>
+<div class="actions"><button class="secondary" id="revealBtn" onclick="reveal()">အဓိပ္ပာယ်ကြည့်မယ်</button><button class="secondary" onclick="markKnown()">မှတ်မိပြီ ✓</button><button class="primary" onclick="nextStudy()">နောက်တစ်လုံး →</button></div>
+</div>
+</section>
+<section id="quiz" class="view hidden">
+<div class="panel">
+<div class="muted" id="quizCount">မေးခွန်း</div><h2 id="quizQuestion">အဓိပ္ပာယ်ကို ရွေးပါ</h2><div id="quizChoices"></div><p id="quizFeedback" aria-live="polite"></p>
+<div class="actions"><button class="primary" onclick="nextQuiz()">နောက်မေးခွန်း →</button></div>
+</div>
+</section>
+<section id="library" class="view hidden">
+<div class="panel"><h2>Vocabulary စာရင်း</h2>
+<div class="toolbar"><input id="search" placeholder="漢字၊ ひらがな၊ မြန်မာအဓိပ္ပာယ်နဲ့ ရှာရန်" oninput="renderLibrary()"><select id="filter" onchange="renderLibrary()"><option value="all">အားလုံး</option><option value="known">မှတ်မိပြီး</option><option value="new">မမှတ်မိသေး</option></select></div>
+<div id="wordList" class="list"></div></div>
+</section>
+<section id="add" class="view hidden">
+<div class="panel"><h2>Vocabulary အသစ်ထည့်ရန်</h2>
+<form id="addForm">
+<div class="field"><label>漢字 / စကားလုံး</label><input name="word" required placeholder="例：曖昧"></div>
+<div class="field"><label>ひらがな</label><input name="reading" required placeholder="あいまい"></div>
+<div class="field"><label>မြန်မာအဓိပ္ပာယ်</label><input name="meaning" required placeholder="မရှင်းလင်းသော၊ ဝေဝါးသော"></div>
+<div class="field"><label>English meaning (optional)</label><input name="english" placeholder="ambiguous, vague"></div>
+<div class="field"><label>ဥပမာဝါကျ (optional)</label><textarea name="example" placeholder="彼の返事は曖昧だった。"></textarea></div>
+<div class="field"><label>ဥပမာဝါကျ မြန်မာဘာသာပြန် (optional)</label><textarea name="translation" placeholder="သူ့အဖြေက မရှင်းလင်းဘူး။"></textarea></div>
+<button class="primary" type="submit">စာလုံးသိမ်းမယ်</button>
+</form></div>
+</section>
+</main>
+<footer>N1 Vocab Studio · Personal learning project</footer>
+<script>
+const starter = [
+{word:"曖昧",reading:"あいまい",meaning:"မရှင်းလင်းသော၊ ဝေဝါးသော",english:"ambiguous; vague",example:"彼の返事は曖昧だった。",translation:"သူ့အဖြေက မရှင်းလင်းဘူး။"},
+{word:"促す",reading:"うながす",meaning:"တိုက်တွန်းသည်၊ အမြန်လုပ်ဆောင်စေရန် လှုံ့ဆော်သည်",english:"to urge; to prompt",example:"先生は学生に早く提出するよう促した。",translation:"ဆရာက ကျောင်းသားတွေကို မြန်မြန်တင်ဖို့ တိုက်တွန်းခဲ့တယ်။"},
+{word:"著しい",reading:"いちじるしい",meaning:"သိသိသာသာ၊ အလွန်ထင်ရှားသော",english:"remarkable; significant",example:"技術の進歩は著しい。",translation:"နည်းပညာတိုးတက်မှုက သိသိသာသာ မြန်ဆန်တယ်။"},
+{word:"妥協",reading:"だきょう",meaning:"အလျှော့အတင်းလုပ်ခြင်း၊ ညှိနှိုင်းအလယ်လမ်းယူခြင်း",english:"compromise",example:"簡単には妥協できない。",translation:"လွယ်လွယ်နဲ့ အလျှော့မပေးနိုင်ဘူး။"},
+{word:"慎重",reading:"しんちょう",meaning:"သတိကြီးသော၊ ဂရုတစိုက်ရှိသော",english:"careful; cautious",example:"慎重に判断する必要がある。",translation:"သတိကြီးကြီးနဲ့ ဆုံးဖြတ်ဖို့ လိုတယ်။"},
+{word:"克服",reading:"こくふく",meaning:"အခက်အခဲကို ကျော်လွှားခြင်း",english:"overcome; conquer",example:"困難を克服した。",translation:"အခက်အခဲကို ကျော်လွှားနိုင်ခဲ့တယ်။"}
+];
+let words = JSON.parse(localStorage.getItem("n1words") || "null") || starter;
+let known = JSON.parse(localStorage.getItem("n1known") || "[]");
+let studyIndex = 0, quizIndex = 0, answered = false;
+function save(){localStorage.setItem("n1words",JSON.stringify(words));localStorage.setItem("n1known",JSON.stringify(known));updateStats();}
+function updateStats(){document.getElementById("totalCount").textContent=words.length;document.getElementById("knownCount").textContent=known.length;document.getElementById("remainingCount").textContent=Math.max(0,words.length-known.length);let p=words.length?Math.round(known.length/words.length*100):0;document.getElementById("progressText").textContent=`${p}% ပြီးမြောက် (${known.length}/${words.length})`;document.getElementById("progressBar").style.width=p+"%";}
+function showTab(id){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="study")renderStudy();if(id==="quiz")renderQuiz();if(id==="library")renderLibrary();}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function renderStudy(){if(!words.length)return;studyIndex%=words.length;let w=words[studyIndex];document.getElementById("studyIndex").textContent=`စာလုံး ${studyIndex+1} / ${words.length}`;document.getElementById("studyWord").textContent=w.word;document.getElementById("studyReading").textContent=w.reading;document.getElementById("studyMeaning").textContent=w.meaning;document.getElementById("studyExtra").innerHTML=`<p class="muted">${w.english||""}</p><div class="example">${w.example||""}<br><span class="muted">${w.translation||""}</span></div>`;document.getElementById("studyMeaning").classList.add("hidden");document.getElementById("studyExtra").classList.add("hidden");document.getElementById("revealBtn").classList.remove("hidden");}
+function reveal(){document.getElementById("studyMeaning").classList.remove("hidden");document.getElementById("studyExtra").classList.remove("hidden");document.getElementById("revealBtn").classList.add("hidden");}
+function nextStudy(){studyIndex=(studyIndex+1)%words.length;renderStudy();}
+function markKnown(){let w=words[studyIndex].word;if(!known.includes(w))known.push(w);save();nextStudy();}
+function renderQuiz(){if(words.length<2)return;answered=false;quizIndex=(quizIndex+1)%words.length;let w=words[quizIndex];document.getElementById("quizCount").textContent=`မေးခွန်း ${quizIndex+1}`;document.getElementById("quizQuestion").textContent=`「${w.word}（${w.reading}）」ရဲ့ အဓိပ္ပာယ်ကို ရွေးပါ။`;document.getElementById("quizFeedback").textContent="";let others=words.filter((x,i)=>i!==quizIndex).sort(()=>Math.random()-.5).slice(0,3);let opts=[w,...others].sort(()=>Math.random()-.5);document.getElementById("quizChoices").innerHTML="";opts.forEach(o=>{let b=document.createElement("button");b.className="answer";b.textContent=o.meaning;b.onclick=()=>{if(answered)return;answered=true;b.classList.add(o===w?"correct":"wrong");document.getElementById("quizFeedback").textContent=o===w?"မှန်ပါတယ်！よくできました。":"မမှန်သေးပါ။ အဖြေမှန် — "+w.meaning;};document.getElementById("quizChoices").appendChild(b);});}
+function nextQuiz(){renderQuiz();}
+function renderLibrary(){let q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value;let arr=words.filter(w=>{let match=[w.word,w.reading,w.meaning,w.english].join(" ").toLowerCase().includes(q);return match&&(f==="all"||(f==="known"?known.includes(w.word):!known.includes(w.word)));});let list=document.getElementById("wordList");list.innerHTML="";if(!arr.length){list.textContent="မတွေ့ပါ။";return;}arr.forEach(w=>{let d=document.createElement("div");d.className="item";let left=document.createElement("div");left.innerHTML=`<div class="word"></div><div class="muted"></div><div>${w.meaning}</div>`;left.querySelector(".word").textContent=w.word;left.querySelector(".muted").textContent=w.reading;let tag=document.createElement("span");tag.className="tag";tag.textContent=known.includes(w.word)?"မှတ်မိပြီး":"လေ့လာရန်";d.append(left,tag);list.appendChild(d);});}
+document.getElementById("addForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target);let w=Object.fromEntries(f.entries());if(words.some(x=>x.word===w.word)){alert("ဒီစာလုံး ရှိပြီးသားပါ။");return;}words.push(w);save();e.target.reset();alert("Vocabulary သိမ်းပြီးပါပြီ။");showTab("library");});
+updateStats();renderStudy();renderLibrary();
+</script>
+</body></html>
