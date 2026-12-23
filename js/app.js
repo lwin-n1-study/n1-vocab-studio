@@ -102,20 +102,4 @@
   document.querySelectorAll('.mini-word').forEach(card => {
     card.style.cursor = 'pointer';
   });
-
-  // Dashboard က စာရင်းအကျဉ်းချုပ်များ
-  [
-    ['#totalCount', 'vocabulary'],
-    ['#learnedCount', 'vocabulary'],
-    ['#savedCount', 'bookmarks'],
-    ['#progressPercent', 'vocabulary']
-  ].forEach(([selector, view]) => {
-    const element = $(selector);
-    const card = element?.closest('.stat-card');
-    if (card) {
-      card.style.cursor = 'pointer';
-      card.onclick = () => openView(view);
-    }
-  });
-
 })();
