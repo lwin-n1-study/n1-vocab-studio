@@ -106,26 +106,6 @@ $('#detailHome').onclick=()=>{
   });
 
  function renderAll(){renderStats();renderWords();renderBookmarks();renderFeatured();}$('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
-
-  // Navigation နှင့် Back Button ပြုပြင်ခြင်း
-  const detailContent = $('#detailContent');
-
-  const originalDetail = detail;
-  detail = function(w) {
-    originalDetail(w);
-
-    const back = document.createElement('button');
-    back.type = 'button';
-    back.className = 'secondary-btn';
-    back.textContent = '← နောက်သို့';
-    back.style.marginBottom = '16px';
-    back.onclick = () => {
-      $('#detailModal').hidden = true;
-    };
-
-    detailContent.prepend(back);
-  };
-
   // Dashboard က ဝေါဟာရကတ်များ
   document.querySelectorAll('.mini-word').forEach(card => {
     card.style.cursor = 'pointer';
