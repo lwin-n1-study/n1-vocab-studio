@@ -29,6 +29,16 @@
       <section class="view active" id="view-dashboard">
         <div class="welcome-row"><div><p class="eyebrow">နေ့စဉ် ဂျပန်စာလေ့လာမှု</p><h1>တစ်နေ့ထက်တစ်နေ့ <span>တိုးတက်လာပါစေ။</span></h1><p class="subheading">N1 ဝေါဟာရတွေကို အဓိပ္ပာယ်၊ အသုံးအနှုန်းနဲ့အတူ နားလည်အောင် လေ့လာလိုက်ပါ။</p></div><div class="date-chip" id="todayDate"></div></div>
         <div class="stats-grid"><article class="stat-card"><div class="stat-icon blue">文</div><div><span>စုစုပေါင်း ဝေါဟာရ</span><strong id="totalCount">0</strong><small>လေ့လာနိုင်သော စာလုံးများ</small></div></article><article class="stat-card"><div class="stat-icon green">✓</div><div><span>လေ့လာပြီး</span><strong id="learnedCount">0</strong><small>မှတ်သားပြီးသော စာလုံးများ</small></div></article><article class="stat-card"><div class="stat-icon amber">☆</div><div><span>သိမ်းထားသည်</span><strong id="savedCount">0</strong><small>နောက်မှ ပြန်လေ့လာရန်</small></div></article><article class="stat-card"><div class="stat-icon violet">◎</div><div><span>တိုးတက်မှု</span><strong id="progressPercent">0%</strong><small>လေ့လာပြီးအချိုး</small></div></article></div>
+        <section class="panel category-overview">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">VOCABULARY COLLECTION</p>
+      <h2>အမျိုးအစားအလိုက် ဝေါဟာရများ</h2>
+    </div>
+    <span class="soft-tag">TOPIC</span>
+  </div>
+  <div class="category-grid" id="categorySummary"></div>
+</section>
         <div class="dashboard-grid"><section class="panel continue-panel"><div class="panel-heading"><div><p class="eyebrow">ဆက်လက်လေ့လာရန်</p><h2>ဒီနေ့ရဲ့ လေ့လာမှု</h2></div><span class="soft-tag">အကြံပြု</span></div><div class="continue-content"><div class="book-illustration"><div class="book-page">N1<small>語彙</small></div><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span></div><div><h3>ဝေါဟာရအသစ်များကို စတင်လေ့လာပါ</h3><p>စာလုံးတစ်လုံးချင်းစီရဲ့ ဖတ်ပုံ၊ အဓိပ္ပာယ်နဲ့ ဥပမာဝါကျ ၃ ကြောင်းကို လေ့လာနိုင်ပါတယ်။</p><button class="primary-btn" data-goto="vocabulary">ဝေါဟာရစာရင်းသို့ သွားရန် <span>→</span></button></div></div></section>
         <section class="panel quick-panel"><div class="panel-heading"><div><p class="eyebrow">အမြန်စတင်ရန်</p><h2>လေ့ကျင့်ခန်းများ</h2></div></div><button class="quick-link" data-goto="flashcards"><span class="quick-icon">▤</span><span><b>ကတ်ဖြင့်လေ့လာရန်</b><small>ဖတ်ပုံနဲ့ အဓိပ္ပာယ်ကို ပြန်စစ်ပါ</small></span><i>→</i></button><button class="quick-link" data-goto="quiz"><span class="quick-icon purple">✓</span><span><b>မေးခွန်းဖြေဆိုရန်</b><small>သင်ယူထားတာကို စမ်းသပ်ပါ</small></span><i>→</i></button><button class="quick-link" data-goto="bookmarks"><span class="quick-icon gold">☆</span><span><b>သိမ်းထားသောစာလုံး</b><small>ခက်ခဲတဲ့စာလုံးတွေကို ပြန်ကြည့်ပါ</small></span><i>→</i></button></section></div>
         <section class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">စတင်လေ့လာရန်</p><h2>ရွေးချယ်ထားသော ဝေါဟာရများ</h2></div><button class="text-btn" data-goto="vocabulary">အားလုံးကြည့်ရန် →</button></div><div id="featuredWords" class="featured-grid"></div></section>
