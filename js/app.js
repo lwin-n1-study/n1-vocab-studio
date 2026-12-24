@@ -46,19 +46,7 @@ function startWrongQuiz(){
       $('#quizKanji').textContent='ပြီးဆုံးပါပြီ';
       $('#quizKana').textContent=`သင့်ရလဒ် ${quizScore} / ${quizDeck.length}`;
       $('#quizOptions').innerHTML='';
-
-      if(quizWrong.length){
-        $('#quizFeedback').textContent='မှားခဲ့သော ဝေါဟာရများ: '+quizWrong.map(w=>w.kanji+'（'+w.kana+'）').join('、');
-
-        const retry=document.createElement('button');
-        retry.id='retryWrongQuiz';
-        retry.className='quiz-option';
-        retry.textContent='မှားခဲ့တာတွေကို ပြန်လေ့ကျင့်ရန်';
-        retry.onclick=startWrongQuiz;
-        $('#quizOptions').appendChild(retry);
-      }else{
-        $('#quizFeedback').textContent='အဖြေအားလုံး မှန်ပါတယ်။ အရမ်းကောင်းပါတယ်！';
-      }
+      $('#quizFeedback').textContent='ပြန်လည်လေ့ကျင့်မှု ပြီးဆုံးပါပြီ။';
 
       $('#nextQuiz').textContent='ထပ်မံစမ်းသပ်ရန်';
       $('#nextQuiz').onclick=startQuiz;
