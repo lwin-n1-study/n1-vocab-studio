@@ -1,0 +1,14 @@
+
+{
+  "id": "./",
+  "name": "N1 Vocab Studio",
+  "short_name": "N1 Vocab",
+  "description": "ဂျပန် JLPT N1 ဝေါဟာရ လေ့လာရေး App",
+  "lang": "my",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7fb",
+  "theme_color": "#101d35"
+}
