@@ -296,3 +296,47 @@ window.N1_VOCABULARY = [
   }
 })();
 
+/* N1 Vocab Studio - Synonym Precision Fix */
+(() => {
+  const updates = {
+    unagasu: {
+      synonyms: ['勧める', '働きかける'],
+      antonyms: ['妨げる', '阻む']
+    },
+    ichijirushii: {
+      synonyms: ['顕著な', '目覚ましい'],
+      antonyms: ['わずかな', '微小な']
+    },
+    shinchō: {
+      synonyms: ['用心深い', '注意深い'],
+      antonyms: ['軽率', '不用意']
+    },
+    kokufuku: {
+      synonyms: ['乗り越える', '打ち勝つ'],
+      antonyms: []
+    },
+    ketsujo: {
+      synonyms: ['不足'],
+      antonyms: ['充足']
+    },
+    rokotsu: {
+      synonyms: ['あからさま', '露わ'],
+      antonyms: ['控えめ', '遠回し']
+    },
+    enkatsu: {
+      synonyms: ['順調', 'スムーズ'],
+      antonyms: ['停滞']
+    }
+  };
+
+  for (const word of window.N1_VOCABULARY || []) {
+    const change = updates[word.id];
+    if (!change) continue;
+
+    word.synonyms = [...change.synonyms];
+    word.antonyms = [...change.antonyms];
+  }
+
+  console.info('[N1 Vocab] Synonym precision review completed.');
+})();
+
