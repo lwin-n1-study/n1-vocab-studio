@@ -271,6 +271,7 @@ function startWrongQuiz(){
         throw new Error('User Data Format မမှန်ပါ။');
       }
 
+  
       const ids = new Set(base.map(w => w.id));
 
       for (const word of incoming.custom) {
@@ -278,13 +279,46 @@ function startWrongQuiz(){
           !word ||
           typeof word.id !== 'string' ||
           !word.id.startsWith('custom-') ||
+          ids.has(word.id) ||
           typeof word.kanji !== 'string' ||
+          !word.kanji.trim() ||
           typeof word.kana !== 'string' ||
+          !word.kana.trim() ||
+          typeof word.part !== 'string' ||
+          typeof word.definition !== 'string' ||
           typeof word.meaning !== 'string' ||
           !Array.isArray(word.examples) ||
-          ids.has(word.id)
+          word.examples.length !== 3 ||
+          !word.examples.every(e =>
+            e &&
+            typeof e.jp === 'string' &&
+            e.jp.trim() &&
+            typeof e.my === 'string' &&
+            e.my.trim()
+          ) ||
+          !Array.isArray(word.synonyms) ||
+          !Array.isArray(word.antonyms) ||
+          typeof word.note !== 'string'
         ) {
           throw new Error('Custom Vocabulary Data မမှန်ပါ။');
+        }
+
+        ids.add(word.id);
+      }
+
+      if (
+        !incoming.bookmarks.every(id =>
+          typeof id === 'string' && ids.has(id)
+        ) ||
+        !incoming.learned.every(id =>
+          typeof id === 'string' && ids.has(id)
+        )
+      ) {
+        throw new Error(
+          'Bookmark သို့မဟုတ် Learned ID မမှန်ပါ။'
+        );
+      }
+ 
         }
         ids.add(word.id);
       }
