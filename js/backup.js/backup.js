@@ -208,7 +208,14 @@
   function render() {
     const base = window.N1_VOCABULARY;
 
-    if (Array.isArray(base) && currentState) {
+    if (
+  Array.isArray(base) &&
+  currentState &&
+  Array.isArray(currentState.custom) &&
+  Array.isArray(currentState.bookmarks) &&
+  Array.isArray(currentState.learned) &&
+  typeof currentState.dark === 'boolean'
+) {
       summary.innerHTML = `
         <div class="item">
           Base Vocabulary: ${base.length}
