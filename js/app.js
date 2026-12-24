@@ -355,13 +355,14 @@ function startWrongQuiz(){
       const oldState = JSON.parse(JSON.stringify(state));
 
       try {
+        
         state = {
           bookmarks: [...incoming.bookmarks],
           learned: [...incoming.learned],
           custom: JSON.parse(JSON.stringify(incoming.custom)),
-          dark: incoming.dark
+          dark: incoming.dark,
+          edits: JSON.parse(JSON.stringify(incoming.edits || {}))
         };
-
         save();
         document.body.classList.toggle('dark', state.dark);
         renderAll();
