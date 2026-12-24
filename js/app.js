@@ -31,16 +31,17 @@ $('#detailHome').onclick=()=>{
   if(retryBtn)retryBtn.hidden=true;
   showQuiz();
 }
-
 function startWrongQuiz(){
   if(!quizWrong.length)return;
   quizDeck=[...quizWrong].sort(()=>Math.random()-.5);
   quizIndex=0;
   quizScore=0;
   quizWrong=[];
-  $('#retryWrongQuiz').hidden=true;
+  const retryBtn=$('#retryWrongQuiz');
+  if(retryBtn)retryBtn.hidden=true;
   showQuiz();
-}{quizDeck=[...words()].sort(()=>Math.random()-.5);quizIndex=0;quizScore=0;quizWrong=[];showQuiz();}function showQuiz(){if(!quizDeck.length)return;quizLocked=false;const w=quizDeck[quizIndex];$('#quizPosition').textContent=`မေးခွန်း ${quizIndex+1} / ${quizDeck.length}`;$('#quizProgressBar').style.width=(quizIndex/quizDeck.length*100)+'%';$('#quizKanji').textContent=w.kanji;$('#quizKana').textContent=w.kana;$('#quizFeedback').textContent='';$('#nextQuiz').disabled=true;const others=words().filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3);const opts=[w,...others].sort(()=>Math.random()-.5);$('#quizOptions').innerHTML=opts.map(o=>`<button class="quiz-option" data-answer="${esc(o.id)}">${esc(o.meaning)}</button>`).join('');$$('.quiz-option').forEach(b=>b.onclick=()=>{if(quizLocked)return;quizLocked=true;const correct=b.dataset.answer===w.id;if(correct)quizScore++;else quizWrong.push(w);$$('.quiz-option').forEach(x=>{x.disabled=true;if(x.dataset.answer===w.id)x.classList.add('correct');else if(x===b)x.classList.add('wrong');});$('#quizFeedback').textContent=correct?'မှန်ပါတယ်။ ကောင်းပါတယ်!':'မမှန်သေးပါ။ မှန်ကန်တဲ့အဖြေကို အစိမ်းရောင်နဲ့ ပြထားပါတယ်။';$('#nextQuiz').disabled=false;$('#nextQuiz').textContent=quizIndex===quizDeck.length-1?`ရလဒ်ကြည့်ရန် (${quizScore}/${quizDeck.length})`:'နောက်မေးခွန်း →';});}
+}
+{quizDeck=[...words()].sort(()=>Math.random()-.5);quizIndex=0;quizScore=0;quizWrong=[];showQuiz();}function showQuiz(){if(!quizDeck.length)return;quizLocked=false;const w=quizDeck[quizIndex];$('#quizPosition').textContent=`မေးခွန်း ${quizIndex+1} / ${quizDeck.length}`;$('#quizProgressBar').style.width=(quizIndex/quizDeck.length*100)+'%';$('#quizKanji').textContent=w.kanji;$('#quizKana').textContent=w.kana;$('#quizFeedback').textContent='';$('#nextQuiz').disabled=true;const others=words().filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3);const opts=[w,...others].sort(()=>Math.random()-.5);$('#quizOptions').innerHTML=opts.map(o=>`<button class="quiz-option" data-answer="${esc(o.id)}">${esc(o.meaning)}</button>`).join('');$$('.quiz-option').forEach(b=>b.onclick=()=>{if(quizLocked)return;quizLocked=true;const correct=b.dataset.answer===w.id;if(correct)quizScore++;else quizWrong.push(w);$$('.quiz-option').forEach(x=>{x.disabled=true;if(x.dataset.answer===w.id)x.classList.add('correct');else if(x===b)x.classList.add('wrong');});$('#quizFeedback').textContent=correct?'မှန်ပါတယ်။ ကောင်းပါတယ်!':'မမှန်သေးပါ။ မှန်ကန်တဲ့အဖြေကို အစိမ်းရောင်နဲ့ ပြထားပါတယ်။';$('#nextQuiz').disabled=false;$('#nextQuiz').textContent=quizIndex===quizDeck.length-1?`ရလဒ်ကြည့်ရန် (${quizScore}/${quizDeck.length})`:'နောက်မေးခွန်း →';});}
  $$('.nav-item').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.goto)));$('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');$('#themeToggle').onclick=()=>{state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();};if(state.dark)document.body.classList.add('dark');
  $('#searchInput').addEventListener('input',renderWords);$('#partFilter').addEventListener('change',renderWords);$('#sortFilter').addEventListener('change',renderWords);
  document.addEventListener('click',e=>{const bm=e.target.closest('[data-bookmark]');if(bm){e.stopPropagation();const id=bm.dataset.bookmark;state.bookmarks=state.bookmarks.includes(id)?state.bookmarks.filter(x=>x!==id):[...state.bookmarks,id];save();renderWords();renderBookmarks();renderStats();return;}const item=e.target.closest('[data-id]');if(item){const w=words().find(x=>x.id===item.dataset.id);if(w)detail(w);}});
