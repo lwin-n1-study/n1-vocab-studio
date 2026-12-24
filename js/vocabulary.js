@@ -573,44 +573,56 @@ window.N1_VOCABULARY = [
 })();
 /* N1 Vocab Studio - Topic Category System */
 (() => {
-  const categories = {
-    general: [
-      'aimai', 'ichijirushii', 'kencho', 'izen',
-      'sokonau', 'toboshii', 'tomonau',
-      'manukareru', 'semaru', 'moppara'
-    ],
+  const categoryMap = {
+    // General & Abstract
+    aimai: 'general',
+    ichijirushii: 'general',
+    kencho: 'general',
+    izen: 'general',
+    sokonau: 'general',
+    yoti: 'general',
+    toboshii: 'general',
+    manukareru: 'general',
+    semaru: 'general',
+    moppara: 'general',
 
-    business: [
-      'suikou', 'mikomu', 'kaneru',
-      'togeru', 'kanesonaeru'
-    ],
+    // Business & Work
+    suikou: 'business',
+    mikomu: 'business',
+    kaneru: 'business',
+    togeru: 'business',
+    kanesonaeru: 'business',
+    enkatsu: 'business',
 
-    society: [
-      'dakyō', 'kenen', 'yoginaku',
-      'kainyu', 'motarasu', 'oyobosu'
-    ],
+    // Society & Politics
+    'dakyō': 'society',
+    kenen: 'society',
+    yoginaku: 'society',
+    kainyu: 'society',
+    motarasu: 'society',
+    tomonau: 'society',
+    oyobosu: 'society',
 
-    science: [],
+    // Science & Technology
+    // Reserved for future vocabulary
 
-    psychology: [
-      'shinchō', 'kokufuku', 'kenmei',
-      'rokotsu', 'yoti'
-    ],
+    // Psychology & Thinking
+    'shinchō': 'psychology',
+    kokufuku: 'psychology',
+    kenmei: 'psychology',
+    rokotsu: 'psychology',
+    misueru: 'psychology',
 
-    expression: [
-      'unagasu', 'haaku', 'ketsujo',
-      'fumaeru', 'enkatsu', 'misueru'
-    ]
+    // Reading & Expression
+    unagasu: 'expression',
+    haaku: 'expression',
+    ketsujo: 'expression',
+    fumaeru: 'expression'
   };
 
-  for (const [category, ids] of Object.entries(categories)) {
-    for (const id of ids) {
-      const word = window.N1_VOCABULARY.find(
-        item => item.id === id
-      );
-
-      if (word) word.category = category;
-    }
+  for (const word of window.N1_VOCABULARY || []) {
+    const category = categoryMap[word.id];
+    if (category) word.category = category;
   }
 
   console.info('[N1 Vocab] Topic categories assigned.');
