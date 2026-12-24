@@ -215,4 +215,150 @@ function startWrongQuiz(){
         'Backup Error: ' + error.message;
     }
   });
+
+  // N1 Vocab Studio - Safe Data Restore
+  backupPanel.insertAdjacentHTML('beforeend', `
+    <hr>
+    <h3>Data Restore</h3>
+    <p>အရင်ထုတ်ထားတဲ့ JSON Backup ဖိုင်ကို ပြန်ထည့်နိုင်ပါတယ်။</p>
+    <input
+      type="file"
+      id="n1RestoreFile"
+      accept=".json,application/json"
+    >
+    <button id="n1RestoreBtn" class="primary-btn" disabled>
+      Restore Data
+    </button>
+    <p id="n1RestoreStatus" aria-live="polite"></p>
+  `);
+
+  const restoreInput = $('#n1RestoreFile');
+  const restoreBtn = $('#n1RestoreBtn');
+  const restoreStatus = $('#n1RestoreStatus');
+
+  restoreInput.addEventListener('change', () => {
+    restoreBtn.disabled = !restoreInput.files.length;
+    restoreStatus.textContent = '';
+  });
+
+  restoreBtn.addEventListener('click', async () => {
+    const file = restoreInput.files[0];
+    if (!file) return;
+
+    restoreBtn.disabled = true;
+    restoreStatus.textContent = 'Backup ဖိုင် စစ်ဆေးနေပါတယ်...';
+
+    try {
+      const payload = JSON.parse(await file.text());
+
+      if (
+        payload.app !== 'N1 Vocab Studio' ||
+        payload.schema_version !== 1 ||
+        !Array.isArray(payload.content?.base_vocabulary)
+      ) {
+        throw new Error('Backup ဖိုင် Format မမှန်ပါ။');
+      }
+
+      const incoming = payload.user_data;
+
+      if (
+        !incoming ||
+        !Array.isArray(incoming.bookmarks) ||
+        !Array.isArray(incoming.learned) ||
+        !Array.isArray(incoming.custom) ||
+        typeof incoming.dark !== 'boolean'
+      ) {
+        throw new Error('User Data Format မမှန်ပါ။');
+      }
+
+      const ids = new Set(base.map(w => w.id));
+
+      for (const word of incoming.custom) {
+        if (
+          !word ||
+          typeof word.id !== 'string' ||
+          !word.id.startsWith('custom-') ||
+          typeof word.kanji !== 'string' ||
+          typeof word.kana !== 'string' ||
+          typeof word.meaning !== 'string' ||
+          !Array.isArray(word.examples) ||
+          ids.has(word.id)
+        ) {
+          throw new Error('Custom Vocabulary Data မမှန်ပါ။');
+        }
+        ids.add(word.id);
+      }
+
+      if (
+        !incoming.bookmarks.every(id => typeof id === 'string') ||
+        !incoming.learned.every(id => typeof id === 'string')
+      ) {
+        throw new Error('Bookmark သို့မဟုတ် Learned Data မမှန်ပါ။');
+      }
+
+      if (!confirm(
+        'လက်ရှိ Study Data ကို Backup လုပ်ပြီးမှ Restore လုပ်ပါမယ်။ ဆက်လုပ်မလား။'
+      )) {
+        restoreStatus.textContent = 'Restore ကို ပယ်ဖျက်လိုက်ပါတယ်။';
+        return;
+      }
+
+      // Restore မလုပ်ခင် လက်ရှိ Data ကို အလိုအလျောက် Backup ထုတ်ခြင်း
+      const safetyPayload = {
+        app: 'N1 Vocab Studio',
+        schema_version: 1,
+        exported_at: new Date().toISOString(),
+        source: { storage_key: STORE },
+        content: {
+          base_vocabulary: JSON.parse(JSON.stringify(base))
+        },
+        user_data: JSON.parse(JSON.stringify(state))
+      };
+
+      const blob = new Blob(
+        [JSON.stringify(safetyPayload, null, 2)],
+        { type: 'application/json;charset=utf-8' }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'n1-vocab-before-restore.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+      const oldState = JSON.parse(JSON.stringify(state));
+
+      try {
+        state = {
+          bookmarks: [...incoming.bookmarks],
+          learned: [...incoming.learned],
+          custom: JSON.parse(JSON.stringify(incoming.custom)),
+          dark: incoming.dark
+        };
+
+        save();
+        document.body.classList.toggle('dark', state.dark);
+        renderAll();
+
+        restoreStatus.textContent =
+          'Restore အောင်မြင်ပါပြီ။ Study Data ပြန်လည်ထည့်သွင်းပြီးပါပြီ။';
+      } catch (error) {
+        state = oldState;
+        save();
+        document.body.classList.toggle('dark', state.dark);
+        renderAll();
+        throw error;
+      }
+
+    } catch (error) {
+      restoreStatus.textContent =
+        'Restore မအောင်မြင်ပါ။ ' + error.message;
+    } finally {
+      restoreBtn.disabled = !restoreInput.files.length;
+    }
+  });
+
 })();
