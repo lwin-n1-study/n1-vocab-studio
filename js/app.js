@@ -43,7 +43,38 @@ const openView = name => {
     :'<div class="empty-state">ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ စာလုံး မတွေ့ပါ။</div>';
 }
  function renderBookmarks(){const list=words().filter(w=>state.bookmarks.includes(w.id));$('#bookmarkList').innerHTML=list.length?list.map(row).join(''):'<div class="empty-state">သိမ်းထားတဲ့ စာလုံး မရှိသေးပါ။ ဝေါဟာရစာရင်းမှ ☆ ကိုနှိပ်ပြီး သိမ်းနိုင်ပါတယ်။</div>';}
- function renderStats(){const total=words().length,learned=state.learned.filter(id=>words().some(w=>w.id===id)).length;$('#totalCount').textContent=total;$('#learnedCount').textContent=learned;$('#savedCount').textContent=state.bookmarks.length;$('#progressPercent').textContent=(total?Math.round(learned/total*100):0)+'%';}
+ function renderStats(){
+  const allWords=words();
+  const total=allWords.length;
+  const learned=state.learned.filter(id=>allWords.some(w=>w.id===id)).length;
+
+  $('#totalCount').textContent=total;
+  $('#learnedCount').textContent=learned;
+  $('#savedCount').textContent=state.bookmarks.length;
+  $('#progressPercent').textContent=(total?Math.round(learned/total*100):0)+'%';
+
+  const categories={
+    general:'အခြေခံနှင့် အထွေထွေ',
+    business:'အလုပ်နှင့် စီးပွားရေး',
+    society:'လူမှုရေးနှင့် နိုင်ငံရေး',
+    science:'သိပ္ပံနှင့် နည်းပညာ',
+    psychology:'စိတ်ခံစားမှုနှင့် အတွေးအခေါ်',
+    expression:'စာဖတ်ခြင်းနှင့် စာရေးခြင်း'
+  };
+
+  const summary=$('#categorySummary');
+
+  if(summary){
+    summary.innerHTML=Object.entries(categories).map(([key,label])=>{
+      const count=allWords.filter(w=>w.category===key).length;
+      return `<article class="category-card">
+        <span>${esc(label)}</span>
+        <strong>${count}</strong>
+        <small>ဝေါဟာရ</small>
+      </article>`;
+    }).join('');
+  }
+}
  function renderFeatured(){$('#featuredWords').innerHTML=words().slice(0,3).map(w=>`<article class="mini-word" data-id="${esc(w.id)}"><strong>${esc(w.kanji)}</strong><small>${esc(w.kana)}</small><p>${esc(w.meaning)}</p></article>`).join('');}
  let flashIndex=0,flashShown=false,flashDeck=[];function renderFlash(){flashDeck=words();if(!flashDeck.length)return;flashIndex=Math.min(flashIndex,flashDeck.length-1);const w=flashDeck[flashIndex];$('#flashKanji').textContent=w.kanji;$('#flashAnswer').hidden=!flashShown;$('#flashAnswer').textContent=w.kana+' · '+w.meaning;$('#flashHint').textContent=flashShown?'ဖတ်ပုံနှင့် အဓိပ္ပာယ်':'အဖြေကို စဉ်းစားပြီး ကတ်ကိုနှိပ်ပါ';$('#flashPosition').textContent=(flashIndex+1)+' / '+flashDeck.length;}
  let quizIndex=0,quizDeck=[],quizLocked=false,quizScore=0,quizWrong=[];function startQuiz(){
