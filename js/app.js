@@ -4,6 +4,7 @@
  try{state={...state,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){}
    state.edits ||= {};
   const base=window.N1_VOCABULARY||[];
+ console.log('Business words:', base.filter(w=>w.category==='business'));
   const words=()=>[...base.map(w=>({...w,...(state.edits[w.id]||{})})),...state.custom];
   const save=()=>localStorage.setItem(STORE,JSON.stringify(state));
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
