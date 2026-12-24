@@ -221,19 +221,20 @@ $('#sortFilter').addEventListener('change',renderWords);
       }
     });
   });
+
 // Topic Category Cards - Filter Connection
-$('#categorySummary')?.addEventListener('click', e => {
-  const card = e.target.closest('[data-category]');
+document.addEventListener('click', e => {
+  const card = e.target.closest('.category-card[data-category]');
   if (!card) return;
+
+  openView('vocabulary');
 
   const filter = $('#categoryFilter');
   if (!filter) return;
 
   filter.value = card.dataset.category;
-  openView('vocabulary');
   renderWords();
-}); 
-
+});
  function renderAll(){renderStats();renderWords();renderBookmarks();renderFeatured();}$('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
   // Dashboard က ဝေါဟာရကတ်များ
   document.querySelectorAll('.mini-word').forEach(card => {
