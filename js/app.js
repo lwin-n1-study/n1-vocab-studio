@@ -31,7 +31,7 @@ $('#detailHome').onclick=()=>{
   $('#quizFeedback').textContent='မှားခဲ့သော ဝေါဟာရများ: '+quizWrong.map(w=>w.kanji+'（'+w.kana+'）').join('、');
 }else{
   $('#quizFeedback').textContent='အဖြေအားလုံး မှန်ပါတယ်။ အရမ်းကောင်းပါတယ်！';
-}$('#quizFeedback').textContent='ထပ်မံလေ့ကျင့်လိုပါက အောက်ပါခလုတ်ကိုနှိပ်ပါ။';$('#nextQuiz').textContent='ထပ်မံစမ်းသပ်ရန်';$('#nextQuiz').onclick=startQuiz;}};
+}$('#nextQuiz').textContent='ထပ်မံစမ်းသပ်ရန်';$('#nextQuiz').onclick=startQuiz;}};
  $('#exampleFields').className='example-fields';$('#exampleFields').innerHTML=[1,2,3].map(i=>`<div><input name="jp${i}" required placeholder="${i}. 日本語の例文"><input name="my${i}" required placeholder="${i}. မြန်မာဘာသာပြန်"></div>`).join('');$('#addWordBtn').onclick=()=>$('#addModal').hidden=false;$('#addWordForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),kanji=f.get('kanji').trim();if(words().some(w=>w.kanji===kanji)){alert('ဒီစာလုံး ရှိပြီးသားဖြစ်ပါတယ်။');return;}const item={id:'custom-'+Date.now(),kanji,kana:f.get('kana').trim(),part:f.get('part'),level:'N1',definition:f.get('definition').trim(),meaning:f.get('meaning').trim(),examples:[1,2,3].map(i=>({jp:f.get('jp'+i).trim(),my:f.get('my'+i).trim()})),synonyms:f.get('synonyms').split(/[、,]/).map(x=>x.trim()).filter(Boolean),antonyms:f.get('antonyms').split(/[、,]/).map(x=>x.trim()).filter(Boolean),note:'ကိုယ်တိုင်ထည့်သွင်းထားသော ဝေါဟာရဖြစ်သည်။'};state.custom.push(item);save();e.target.reset();$('#addModal').hidden=true;renderAll();openView('vocabulary');};
  
   // ပင်မစာမျက်နှာ Dashboard ကတ်များကို ချိတ်ဆက်ခြင်း
