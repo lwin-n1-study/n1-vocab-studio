@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <title>N1 Vocab Studio | Data Backup</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #f3f5fa;
+      color: #18243b;
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      max-width: 650px;
+      margin: 35px auto;
+      padding: 26px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px #15213a12;
+    }
+    h1 { margin-top: 0; }
+    p { line-height: 1.7; }
+    .item {
+      padding: 12px 14px;
+      margin: 8px 0;
+      background: #f4f6fb;
+      border-radius: 10px;
+    }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #2457c5;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f4f6fb;
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      color: #2457c5;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Data Backup</h1>
+    <p>
+      လက်ရှိ N1 Vocab Studio ရဲ့ Vocabulary နဲ့
+      ကိုယ်ပိုင်လေ့လာမှု Data တွေကို JSON ဖိုင်အဖြစ်
+      Backup ထုတ်ယူနိုင်ပါတယ်။
+    </p>
+
+    <div id="summary">
+      Data စစ်ဆေးနေပါတယ်...
+    </div>
+
+    <button id="exportBtn" disabled>
+      Backup JSON Download
+    </button>
+
+    <div id="status" class="status" aria-live="polite">
+      စစ်ဆေးနေပါတယ်...
+    </div>
+
+    <a class="back" href="./">
+      ← မူလ Website သို့ ပြန်သွားရန်
+    </a>
+  </main>
+
+  <script src="js/vocabulary.js"></script>
+  <script src="js/backup.js"></script>
+</body>
+</html>
