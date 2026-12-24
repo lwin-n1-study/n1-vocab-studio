@@ -301,23 +301,7 @@ function startWrongQuiz(){
           typeof word.note !== 'string'
         ) {
           throw new Error('Custom Vocabulary Data မမှန်ပါ။');
-        }
-
-        ids.add(word.id);
-      }
-
-      if (
-        !incoming.bookmarks.every(id =>
-          typeof id === 'string' && ids.has(id)
-        ) ||
-        !incoming.learned.every(id =>
-          typeof id === 'string' && ids.has(id)
-        )
-      ) {
-        throw new Error(
-          'Bookmark သို့မဟုတ် Learned ID မမှန်ပါ။'
-        );
-      }
+        
  
         }
         ids.add(word.id);
