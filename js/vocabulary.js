@@ -571,4 +571,47 @@ window.N1_VOCABULARY = [
 
   console.info('[N1 Vocab] Expansion 01 loaded.');
 })();
+/* N1 Vocab Studio - Topic Category System */
+(() => {
+  const categories = {
+    general: [
+      'aimai', 'ichijirushii', 'kencho', 'izen',
+      'sokonau', 'toboshii', 'tomonau',
+      'manukareru', 'semaru', 'moppara'
+    ],
 
+    business: [
+      'suikou', 'mikomu', 'kaneru',
+      'togeru', 'kanesonaeru'
+    ],
+
+    society: [
+      'dakyō', 'kenen', 'yoginaku',
+      'kainyu', 'motarasu', 'oyobosu'
+    ],
+
+    science: [],
+
+    psychology: [
+      'shinchō', 'kokufuku', 'kenmei',
+      'rokotsu', 'yoti'
+    ],
+
+    expression: [
+      'unagasu', 'haaku', 'ketsujo',
+      'fumaeru', 'enkatsu', 'misueru'
+    ]
+  };
+
+  for (const [category, ids] of Object.entries(categories)) {
+    for (const id of ids) {
+      const word = window.N1_VOCABULARY.find(
+        item => item.id === id
+      );
+
+      if (word) word.category = category;
+    }
+  }
+
+  console.info('[N1 Vocab] Topic categories assigned.');
+})();
