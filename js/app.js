@@ -151,4 +151,68 @@ function startWrongQuiz(){
   document.querySelectorAll('.mini-word').forEach(card => {
     card.style.cursor = 'pointer';
   });
+  // N1 Vocab Studio - Safe Backup Export
+  const backupPanel = document.createElement('section');
+
+  backupPanel.className = 'panel';
+  backupPanel.style.marginTop = '24px';
+
+  backupPanel.innerHTML = `
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">DATA SAFETY</p>
+        <h2>Data Backup</h2>
+      </div>
+    </div>
+    <p>ကိုယ်ပိုင်လေ့လာမှု Data များကို JSON ဖိုင်အဖြစ် သိမ်းဆည်းပါ။</p>
+    <button id="n1BackupBtn" class="primary-btn">
+      Backup JSON Download
+    </button>
+    <p id="n1BackupStatus" aria-live="polite"></p>
+  `;
+
+  $('#view-dashboard').appendChild(backupPanel);
+
+  $('#n1BackupBtn').addEventListener('click', () => {
+    try {
+      const payload = {
+        app: 'N1 Vocab Studio',
+        schema_version: 1,
+        exported_at: new Date().toISOString(),
+        source: {
+          storage_key: STORE
+        },
+        content: {
+          base_vocabulary: JSON.parse(JSON.stringify(base))
+        },
+        user_data: JSON.parse(JSON.stringify(state))
+      };
+
+      const json = JSON.stringify(payload, null, 2);
+
+      const blob = new Blob(
+        [json],
+        { type: 'application/json;charset=utf-8' }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download =
+        `n1-vocab-backup-${new Date().toISOString().slice(0, 10)}.json`;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+      $('#n1BackupStatus').textContent =
+        'Backup ဖိုင် ထုတ်ယူရန် စတင်လိုက်ပါပြီ။';
+    } catch (error) {
+      $('#n1BackupStatus').textContent =
+        'Backup Error: ' + error.message;
+    }
+  });
 })();
