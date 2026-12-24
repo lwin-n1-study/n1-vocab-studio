@@ -67,7 +67,7 @@ const openView = name => {
   if(summary){
     summary.innerHTML=Object.entries(categories).map(([key,label])=>{
       const count=allWords.filter(w=>w.category===key).length;
-      return `<article class="category-card">
+      return `<article class="category-card" data-category="${key}" role="button" tabindex="0">
         <span>${esc(label)}</span>
         <strong>${count}</strong>
         <small>ဝေါဟာရ</small>
