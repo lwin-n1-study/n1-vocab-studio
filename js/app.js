@@ -387,14 +387,17 @@ function startWrongQuiz(){
 
 
   // N1 Vocab Studio - Custom Vocabulary Edit / Delete
+  // N1 Vocab Studio - Base and Custom Vocabulary Editing
   let editingCustomId = null;
- 
-   let editingBaseId = null; const customForm = $('#addWordForm');
+  let editingBaseId = null;
+
+  const customForm = $('#addWordForm');
   const customFormTitle = $('#addTitle');
   const customSubmit = customForm.querySelector('[type="submit"]');
 
   $('#addWordBtn').addEventListener('click', () => {
     editingCustomId = null;
+    editingBaseId = null;
     customForm.reset();
     customFormTitle.textContent = 'စာလုံးအသစ် ထည့်ရန်';
     customSubmit.textContent = 'သိမ်းဆည်းရန်';
@@ -402,11 +405,25 @@ function startWrongQuiz(){
 
   customForm.onsubmit = e => {
     e.preventDefault();
+
     const f = new FormData(customForm);
     const kanji = f.get('kanji').trim();
 
+    const oldWord = editingCustomId
+      ? state.custom.find(w => w.id === editingCustomId)
+      : editingBaseId
+        ? base.find(w => w.id === editingBaseId)
+        : null;
+
+    if ((editingCustomId || editingBaseId) && !oldWord) {
+      alert('ပြင်ဆင်မည့် ဝေါဟာရကို မတွေ့ပါ။');
+      return;
+    }
+
     const duplicate = words().some(w =>
-      w.kanji === kanji && w.id !== editingCustomId
+      w.kanji === kanji &&
+      w.id !== editingCustomId &&
+      w.id !== editingBaseId
     );
 
     if (duplicate) {
@@ -414,22 +431,10 @@ function startWrongQuiz(){
       return;
     }
 
-    const oldWord = editingCustomId
-      ? state.custom.find(w => w.id === editingCustomId)
-      : null;
-
-    if (editingCustomId && !oldWord) {
-      alert('ပြင်ဆင်မည့် ဝေါဟာရကို မတွေ့ပါ။');
-      return;
-    }
-
     const updatedWord = {
-      ...(oldWord || {}),
-      id: editingCustomId || 'custom-' + Date.now(),
       kanji,
       kana: f.get('kana').trim(),
       part: f.get('part'),
-      level: 'N1',
       definition: f.get('definition').trim(),
       meaning: f.get('meaning').trim(),
       examples: [1, 2, 3].map(i => ({
@@ -440,20 +445,32 @@ function startWrongQuiz(){
         .map(x => x.trim()).filter(Boolean),
       antonyms: f.get('antonyms').split(/[、,]/)
         .map(x => x.trim()).filter(Boolean),
-      note: oldWord?.note || 'ကိုယ်တိုင်ထည့်သွင်းထားသော ဝေါဟာရဖြစ်သည်။'
+      note: oldWord?.note || ''
     };
 
-    if (editingCustomId) {
+    if (editingBaseId) {
+      state.edits[editingBaseId] = updatedWord;
+    } else if (editingCustomId) {
       const index = state.custom.findIndex(
         w => w.id === editingCustomId
       );
-      state.custom[index] = updatedWord;
+      state.custom[index] = {
+        ...oldWord,
+        ...updatedWord,
+        id: editingCustomId
+      };
     } else {
-      state.custom.push(updatedWord);
+      state.custom.push({
+        ...updatedWord,
+        id: 'custom-' + Date.now(),
+        level: 'N1',
+        note: 'ကိုယ်တိုင်ထည့်သွင်းထားသော ဝေါဟာရဖြစ်သည်။'
+      });
     }
 
     save();
     editingCustomId = null;
+    editingBaseId = null;
     customForm.reset();
     $('#addModal').hidden = true;
     customFormTitle.textContent = 'စာလုံးအသစ် ထည့်ရန်';
