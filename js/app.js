@@ -2,7 +2,10 @@
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const STORE='n1-vocab-studio-v1'; let state={bookmarks:[],learned:[],custom:[],dark:false};
  try{state={...state,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){}
- const base=window.N1_VOCABULARY||[]; const words=()=>[...base,...state.custom]; const save=()=>localStorage.setItem(STORE,JSON.stringify(state));
+   state.edits ||= {};
+  const base=window.N1_VOCABULARY||[];
+  const words=()=>[...base.map(w=>({...w,...(state.edits[w.id]||{})})),...state.custom];
+  const save=()=>localStorage.setItem(STORE,JSON.stringify(state));
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const openView = name => {
   $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
