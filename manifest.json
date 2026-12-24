@@ -1,4 +1,3 @@
-
 {
   "id": "./",
   "name": "N1 Vocab Studio",
@@ -10,5 +9,13 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f5f7fb",
-  "theme_color": "#101d35"
+  "theme_color": "#101d35",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
