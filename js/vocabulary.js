@@ -140,3 +140,159 @@ window.N1_VOCABULARY = [
     `[N1 Vocab Review] Updated ${updated} vocabulary entries.`
   );
 })();
+
+/* N1 Vocab Studio - Content Quality Review */
+(() => {
+  const updates = {
+    aimai: {
+      synonyms: ['不明確', 'あやふや'],
+      antonyms: ['明確', '明瞭']
+    },
+    unagasu: {
+      synonyms: ['勧める', '働きかける'],
+      antonyms: ['妨げる', '阻む']
+    },
+    ichijirushii: {
+      synonyms: ['顕著な', '目覚ましい'],
+      antonyms: ['わずかな', '微小な']
+    },
+    'dakyō': {
+      synonyms: ['譲歩', '折り合い'],
+      antonyms: ['対立', '固執']
+    },
+    'shinchō': {
+      synonyms: ['用心深い', '注意深い'],
+      antonyms: ['軽率', '不用意']
+    },
+    kokufuku: {
+      synonyms: ['乗り越える', '打ち勝つ'],
+      antonyms: []
+    },
+    kenen: {
+      synonyms: ['心配', '危惧'],
+      antonyms: []
+    },
+    kencho: {
+      synonyms: ['目立つ', '際立つ', '著しい'],
+      antonyms: ['目立たない']
+    },
+    haaku: {
+      synonyms: ['理解', '認識'],
+      antonyms: []
+    },
+    suikou: {
+      synonyms: ['実行', '実施'],
+      antonyms: ['中止', '放棄']
+    },
+    ketsujo: {
+      synonyms: ['不足', '欠けていること'],
+      antonyms: ['充足', '充実']
+    },
+    yoginaku: {
+      synonyms: ['強いられる'],
+      antonyms: []
+    },
+    izen: {
+      synonyms: ['相変わらず'],
+      antonyms: []
+    },
+    kainyu: {
+      synonyms: ['干渉', '関与'],
+      antonyms: ['不介入', '傍観']
+    },
+    fumaeru: {
+      synonyms: ['考慮する', '基にする'],
+      antonyms: ['無視する']
+    },
+    mikomu: {
+      synonyms: ['予想する', '予測する', '見積もる'],
+      antonyms: []
+    },
+    kenmei: {
+      synonyms: ['必死', '一生懸命'],
+      antonyms: []
+    },
+    rokotsu: {
+      synonyms: ['あからさま', '露わ'],
+      antonyms: ['控えめ', '遠回し']
+    },
+    kaneru: {
+      synonyms: ['兼任する', '兼用する'],
+      antonyms: []
+    },
+    sokonau: {
+      synonyms: ['傷つける', '害する'],
+      antonyms: ['保つ', '維持する']
+    },
+    motarasu: {
+      synonyms: ['引き起こす', '生み出す'],
+      antonyms: []
+    },
+    enkatsu: {
+      synonyms: ['順調', 'スムーズ'],
+      antonyms: ['停滞']
+    }
+  };
+
+  if (!Array.isArray(window.N1_VOCABULARY)) return;
+
+  for (const word of window.N1_VOCABULARY) {
+    const change = updates[word.id];
+    if (!change) continue;
+
+    word.synonyms = [...change.synonyms];
+    word.antonyms = [...change.antonyms];
+  }
+
+  const findWord = id =>
+    window.N1_VOCABULARY.find(word => word.id === id);
+
+  const aimai = findWord('aimai');
+  if (aimai) {
+    aimai.examples[1].my =
+      'စာချုပ်ပါအချက်အလက်တွေကို မရေမရာအတိုင်း မထားဘဲ စာဖြင့် အတည်ပြုပါ။';
+  }
+
+  const unagasu = findWord('unagasu');
+  if (unagasu) {
+    unagasu.examples[1].jp =
+      '医師は患者に生活習慣を見直すよう促した。';
+    unagasu.examples[1].my =
+      'ဆရာဝန်က လူနာကို နေထိုင်မှုပုံစံ ပြန်လည်သုံးသပ်ဖို့ တိုက်တွန်းခဲ့တယ်။';
+  }
+
+  const ichijirushii = findWord('ichijirushii');
+  if (ichijirushii) {
+    ichijirushii.examples[0].my =
+      'ဒီဒေသမှာ လွန်ခဲ့တဲ့နှစ်အနည်းငယ်အတွင်း လူဦးရေ သိသိသာသာ လျော့နည်းလာတယ်။';
+  }
+
+  const kokufuku = findWord('kokufuku');
+  if (kokufuku) {
+    kokufuku.examples[1].jp =
+      '会社は人手不足という課題を克服するため、業務の効率化を進めている。';
+    kokufuku.examples[1].my =
+      'ကုမ္ပဏီက လူအင်အားမလုံလောက်မှုဆိုတဲ့ ပြဿနာကို ကျော်လွှားနိုင်ဖို့ လုပ်ငန်းစဉ်တွေကို ပိုမိုထိရောက်အောင် ပြောင်းလဲလုပ်ဆောင်နေတယ်။';
+  }
+
+  const yoginaku = findWord('yoginaku');
+  if (yoginaku) {
+    yoginaku.examples[0].my =
+      'မိုးသည်းထန်စွာ ရွာသွန်းမှုကြောင့် ပြိုင်ပွဲကို ဖျက်သိမ်းဖို့ မလွှဲမရှောင်သာ ဖြစ်ခဲ့ရတယ်။';
+  }
+
+  const kaneru = findWord('kaneru');
+  if (kaneru) {
+    kaneru.definition =
+      '一つのものが二つ以上の役割や機能を持つこと。なお、「～かねる」は「～することが難しい・できない」という丁寧な断りの表現。';
+    kaneru.note =
+      '「兼ねる」は複数の役割や機能を持つ意味。「～かねる」は別の文法表現で、丁寧に断るときに使う。';
+  }
+
+  const sokonau = findWord('sokonau');
+  if (sokonau) {
+    sokonau.examples[0].my =
+      'သတိမထားဘဲ ပြောလိုက်တဲ့စကားက တစ်ဖက်လူနဲ့ တည်ဆောက်ထားတဲ့ ယုံကြည်မှုဆက်ဆံရေးကို ထိခိုက်စေခဲ့တယ်။';
+  }
+})();
+
