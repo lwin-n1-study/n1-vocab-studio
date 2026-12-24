@@ -388,7 +388,8 @@ function startWrongQuiz(){
 
   // N1 Vocab Studio - Custom Vocabulary Edit / Delete
   let editingCustomId = null;
-  const customForm = $('#addWordForm');
+ 
+   let editingBaseId = null; const customForm = $('#addWordForm');
   const customFormTitle = $('#addTitle');
   const customSubmit = customForm.querySelector('[type="submit"]');
 
