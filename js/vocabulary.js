@@ -23,3 +23,120 @@ window.N1_VOCABULARY = [
 {id:'motarasu',kanji:'もたらす',kana:'もたらす',part:'動詞',level:'N1',definition:'ある結果や影響、利益などを他のものに与えること。',meaning:'အကျိုးဆက်၊ သက်ရောက်မှု၊ အကျိုးကျေးဇူးတို့ကို ဖြစ်ပေါ်စေသည်',examples:[{jp:'技術の進歩は私たちの生活に大きな変化をもたらした。',my:'နည်းပညာတိုးတက်မှုက ကျွန်တော်တို့ရဲ့ဘဝမှာ ကြီးမားတဲ့ပြောင်းလဲမှုကို ဖြစ်ပေါ်စေခဲ့တယ်။'},{jp:'今回の改革は会社に新たな利益をもたらすだろう。',my:'ဒီတစ်ကြိမ် ပြုပြင်ပြောင်းလဲမှုက ကုမ္ပဏီအတွက် အကျိုးအမြတ်အသစ်တွေ ယူဆောင်လာလိမ့်မယ်။'},{jp:'その発言は社会に深刻な混乱をもたらした。',my:'အဲဒီပြောဆိုချက်က လူ့အဖွဲ့အစည်းမှာ ပြင်းထန်တဲ့ ရှုပ်ထွေးမှုကို ဖြစ်ပေါ်စေခဲ့တယ်။'}],synonyms:['引き起こす','生み出す'],antonyms:['取り除く','防ぐ'],note:'「影響・結果・利益・変化・混乱をもたらす」の形で使う。'},
 {id:'enkatsu',kanji:'円滑',kana:'えんかつ',part:'形容動詞',level:'N1',definition:'物事が滞りなく、順調に進む様子。',meaning:'ချောမွေ့သော၊ အတားအဆီးမရှိ အဆင်ပြေစွာ လည်ပတ်သော',examples:[{jp:'作業を円滑に進めるため、事前に役割を確認した。',my:'လုပ်ငန်းကို ချောမွေ့စွာ ဆောင်ရွက်နိုင်ဖို့ ကြိုတင်တာဝန်ခွဲဝေမှုကို စစ်ဆေးခဲ့တယ်။'},{jp:'円滑な人間関係を築くには、相手への理解が大切だ。',my:'လူမှုဆက်ဆံရေး ချောမွေ့ဖို့ တစ်ဖက်လူကို နားလည်ပေးခြင်းက အရေးကြီးတယ်။'},{jp:'会議は参加者の協力によって円滑に進行した。',my:'တက်ရောက်သူတွေရဲ့ ပူးပေါင်းဆောင်ရွက်မှုကြောင့် အစည်းအဝေးက ချောမွေ့စွာ ဆက်လက်ကျင်းပနိုင်ခဲ့တယ်။'}],synonyms:['順調','スムーズ'],antonyms:['停滞','不円滑'],note:'「円滑な運営」「円滑に進む」「円滑なコミュニケーション」など。'},
 ];
+/* N1 Vocab Studio - Synonym / Antonym Review Patch */
+(() => {
+  const updates = {
+    aimai: {
+      synonyms: ['不明確', 'あやふや'],
+      antonyms: ['明確', '明瞭']
+    },
+    unagasu: {
+      synonyms: ['勧める', '働きかける', '促進する'],
+      antonyms: ['妨げる', '阻む']
+    },
+    ichijirushii: {
+      synonyms: ['顕著な', '目覚ましい'],
+      antonyms: ['わずかな', '微小な']
+    },
+    'dakyō': {
+      synonyms: ['譲歩', '折り合い'],
+      antonyms: ['対立', '固執']
+    },
+    'shinchō': {
+      synonyms: ['用心深い', '注意深い'],
+      antonyms: ['軽率', '不用意']
+    },
+    kokufuku: {
+      synonyms: ['乗り越える', '打ち勝つ'],
+      antonyms: ['屈服', '断念']
+    },
+    kenen: {
+      synonyms: ['心配', '危惧'],
+      antonyms: []
+    },
+    kencho: {
+      synonyms: ['目立つ', '際立つ'],
+      antonyms: ['目立たない', '不明瞭']
+    },
+    haaku: {
+      synonyms: ['理解', '認識'],
+      antonyms: []
+    },
+    suikou: {
+      synonyms: ['実行', '実施'],
+      antonyms: ['中止', '放棄']
+    },
+    ketsujo: {
+      synonyms: ['不足', '欠けていること'],
+      antonyms: ['充足', '充実']
+    },
+    yoginaku: {
+      synonyms: ['強いられる'],
+      antonyms: []
+    },
+    izen: {
+      synonyms: ['相変わらず'],
+      antonyms: []
+    },
+    kainyu: {
+      synonyms: ['干渉', '関与'],
+      antonyms: ['不介入', '傍観']
+    },
+    fumaeru: {
+      synonyms: ['考慮する', '基にする'],
+      antonyms: ['無視する']
+    },
+    mikomu: {
+      synonyms: ['予想する', '予測する', '見積もる'],
+      antonyms: []
+    },
+    kenmei: {
+      synonyms: ['必死', '一生懸命'],
+      antonyms: ['怠惰']
+    },
+    rokotsu: {
+      synonyms: ['あからさま', '露わ'],
+      antonyms: ['控えめ', '遠回し']
+    },
+    kaneru: {
+      synonyms: ['兼任する', '兼用する'],
+      antonyms: ['専任する']
+    },
+    sokonau: {
+      synonyms: ['傷つける', '害する'],
+      antonyms: ['保つ', '維持する']
+    },
+    motarasu: {
+      synonyms: ['引き起こす', '生み出す'],
+      antonyms: []
+    },
+    enkatsu: {
+      synonyms: ['順調', 'スムーズ'],
+      antonyms: ['停滞']
+    }
+  };
+
+  if (!Array.isArray(window.N1_VOCABULARY)) {
+    console.error(
+      '[N1 Vocab Review] Vocabulary data not found.'
+    );
+    return;
+  }
+
+  let updated = 0;
+
+  for (const word of window.N1_VOCABULARY) {
+    const change = updates[word.id];
+
+    if (!change) continue;
+
+    word.synonyms = [...change.synonyms];
+    word.antonyms = [...change.antonyms];
+
+    updated++;
+  }
+
+  console.info(
+    `[N1 Vocab Review] Updated ${updated} vocabulary entries.`
+  );
+})();
