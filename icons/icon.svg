@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#101d35"/>
+  <rect x="32" y="32" width="448" height="448" rx="88"
+        fill="none" stroke="#d9b86c" stroke-width="8"/>
+  <text x="256" y="245" text-anchor="middle"
+        font-family="Arial,sans-serif" font-size="150"
+        font-weight="800" fill="#ffffff">N1</text>
+  <text x="256" y="365" text-anchor="middle"
+        font-family="serif" font-size="100"
+        fill="#d9b86c">文</text>
+</svg>
