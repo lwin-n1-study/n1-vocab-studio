@@ -14,7 +14,9 @@ const openView = name => {
    if(name==='quiz') startQuiz();
 };
  const detail=w=>{if(!w)return;$('#detailContent').innerHTML=`<button class="secondary-btn" id="detailHome">← ပင်မစာမျက်နှာ</button><div class="detail-top"><p class="eyebrow">${esc(w.part)} · ${esc(w.level||'N1')}</p><h2 id="detailKanji">${esc(w.kanji)}</h2><div class="detail-kana">${esc(w.kana)}</div><div class="detail-meaning">${esc(w.meaning)}</div></div><div class="detail-section"><h3>ဂျပန်ဘာသာဖြင့် အဓိပ္ပာယ်</h3><p>${esc(w.definition)}</p></div><div class="detail-section"><h3>ဥပမာဝါကျ ၃ ကြောင်း</h3>${(w.examples||[]).map((e,i)=>`<div class="example-item"><div class="jp">${i+1}. ${esc(e.jp)}</div><div class="my">${esc(e.my)}</div></div>`).join('')}</div><div class="detail-section"><h3>類義語 · ဆင်တူစာလုံး</h3><p>${esc((w.synonyms||[]).join('、')||'—')}</p></div><div class="detail-section"><h3>対義語 · ဆန့်ကျင်ဘက်စာလုံး</h3><p>${esc((w.antonyms||[]).join('、')||'—')}</p></div><div class="detail-section"><h3>အသုံးပြုပုံ မှတ်ချက်</h3><p>${esc(w.note||'—')}</p></div><div class="detail-actions"><button class="primary-btn" id="markLearned">${state.learned.includes(w.id)?'✓ လေ့လာပြီး':'လေ့လာပြီး မှတ်သားရန်'}</button><button class="secondary-btn" id="toggleBookmark">${state.bookmarks.includes(w.id)?'★ သိမ်းထားပြီး':'☆ သိမ်းဆည်းရန်'}</button></div>`;
-$('#detailHome').onclick=()=>{
+
+    $('#detailContent').dataset.wordId = w.id;                
+  $('#detailHome').onclick=()=>{
   $('#detailModal').hidden=true;
   openView('dashboard');
 };
