@@ -45,6 +45,11 @@ $('#categorySummary')?.addEventListener('click', e => {
   const q=($('#searchInput')?.value||'').trim().toLowerCase();
   const part=$('#partFilter')?.value||'all';
   const category=$('#categoryFilter')?.value||'all';
+  alert(
+  'ရွေးထားသော Category: ' + category +
+  '\nBusiness စာလုံးအရေအတွက်: ' +
+  words().filter(w=>w.category==='business').length
+);
   const sort=$('#sortFilter')?.value||'default';
 
   let list=words().filter(w=>
