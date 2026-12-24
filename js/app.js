@@ -395,4 +395,155 @@ function startWrongQuiz(){
     }
   });
 
+
+  // N1 Vocab Studio - Custom Vocabulary Edit / Delete
+  let editingCustomId = null;
+  const customForm = $('#addWordForm');
+  const customFormTitle = $('#addTitle');
+  const customSubmit = customForm.querySelector('[type="submit"]');
+
+  $('#addWordBtn').addEventListener('click', () => {
+    editingCustomId = null;
+    customForm.reset();
+    customFormTitle.textContent = 'စာလုံးအသစ် ထည့်ရန်';
+    customSubmit.textContent = 'သိမ်းဆည်းရန်';
+  });
+
+  customForm.onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(customForm);
+    const kanji = f.get('kanji').trim();
+
+    const duplicate = words().some(w =>
+      w.kanji === kanji && w.id !== editingCustomId
+    );
+
+    if (duplicate) {
+      alert('ဒီစာလုံး ရှိပြီးသားဖြစ်ပါတယ်။');
+      return;
+    }
+
+    const oldWord = editingCustomId
+      ? state.custom.find(w => w.id === editingCustomId)
+      : null;
+
+    if (editingCustomId && !oldWord) {
+      alert('ပြင်ဆင်မည့် ဝေါဟာရကို မတွေ့ပါ။');
+      return;
+    }
+
+    const updatedWord = {
+      ...(oldWord || {}),
+      id: editingCustomId || 'custom-' + Date.now(),
+      kanji,
+      kana: f.get('kana').trim(),
+      part: f.get('part'),
+      level: 'N1',
+      definition: f.get('definition').trim(),
+      meaning: f.get('meaning').trim(),
+      examples: [1, 2, 3].map(i => ({
+        jp: f.get('jp' + i).trim(),
+        my: f.get('my' + i).trim()
+      })),
+      synonyms: f.get('synonyms').split(/[、,]/)
+        .map(x => x.trim()).filter(Boolean),
+      antonyms: f.get('antonyms').split(/[、,]/)
+        .map(x => x.trim()).filter(Boolean),
+      note: oldWord?.note || 'ကိုယ်တိုင်ထည့်သွင်းထားသော ဝေါဟာရဖြစ်သည်။'
+    };
+
+    if (editingCustomId) {
+      const index = state.custom.findIndex(
+        w => w.id === editingCustomId
+      );
+      state.custom[index] = updatedWord;
+    } else {
+      state.custom.push(updatedWord);
+    }
+
+    save();
+    editingCustomId = null;
+    customForm.reset();
+    $('#addModal').hidden = true;
+    customFormTitle.textContent = 'စာလုံးအသစ် ထည့်ရန်';
+    customSubmit.textContent = 'သိမ်းဆည်းရန်';
+    renderAll();
+    openView('vocabulary');
+  };
+
+  const detailObserver = new MutationObserver(() => {
+    const kanji = $('#detailKanji')?.textContent;
+    const kana = $('.detail-kana')?.textContent;
+
+    const word = state.custom.find(w =>
+      w.kanji === kanji && w.kana === kana
+    );
+
+    const actions = $('.detail-actions');
+
+    if (!word || !actions || $('#editCustomWord')) return;
+
+    actions.style.flexWrap = 'wrap';
+
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.id = 'editCustomWord';
+    editButton.className = 'secondary-btn';
+    editButton.textContent = 'ပြင်ဆင်ရန်';
+
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.id = 'deleteCustomWord';
+    deleteButton.className = 'secondary-btn';
+    deleteButton.textContent = 'ဖျက်ရန်';
+
+    actions.append(editButton, deleteButton);
+
+    editButton.addEventListener('click', () => {
+      editingCustomId = word.id;
+
+      customForm.elements.kanji.value = word.kanji;
+      customForm.elements.kana.value = word.kana;
+      customForm.elements.part.value = word.part;
+      customForm.elements.definition.value = word.definition;
+      customForm.elements.meaning.value = word.meaning;
+
+      word.examples.forEach((example, i) => {
+        customForm.elements['jp' + (i + 1)].value = example.jp;
+        customForm.elements['my' + (i + 1)].value = example.my;
+      });
+
+      customForm.elements.synonyms.value =
+        (word.synonyms || []).join('、');
+
+      customForm.elements.antonyms.value =
+        (word.antonyms || []).join('、');
+
+      customFormTitle.textContent = 'ကိုယ်ပိုင်ဝေါဟာရ ပြင်ဆင်ရန်';
+      customSubmit.textContent = 'ပြင်ဆင်မှု သိမ်းဆည်းရန်';
+
+      $('#detailModal').hidden = true;
+      $('#addModal').hidden = false;
+    });
+
+    deleteButton.addEventListener('click', () => {
+      if (!confirm('ဒီကိုယ်ပိုင်ဝေါဟာရကို ဖျက်မှာ သေချာပါသလား။')) {
+        return;
+      }
+
+      state.custom = state.custom.filter(w => w.id !== word.id);
+      state.bookmarks = state.bookmarks.filter(id => id !== word.id);
+      state.learned = state.learned.filter(id => id !== word.id);
+
+      save();
+      $('#detailModal').hidden = true;
+      renderAll();
+    });
+  });
+
+  detailObserver.observe($('#detailContent'), {
+    childList: true,
+    subtree: true
+  });
+
 })();
