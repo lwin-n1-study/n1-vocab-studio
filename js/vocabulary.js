@@ -340,3 +340,47 @@ window.N1_VOCABULARY = [
   console.info('[N1 Vocab] Synonym precision review completed.');
 })();
 
+/* N1 Vocab Studio - Final Definition & Usage Review */
+(() => {
+  const updates = {
+    kenen: {
+      definition: '将来起こる可能性のある悪い事態や問題について、不安に思うこと。',
+      note: '将来の悪い結果やリスクについて使う。「懸念される」「懸念が残る」「懸念を示す」の形がよく使われる。'
+    },
+    kencho: {
+      definition: '物事の特徴や変化、差などが、他と比べてはっきり目立って現れる様子。',
+      note: '「顕著な傾向」「顕著な成果」「顕著に現れる」など、目立つ程度や特徴を強調する。'
+    },
+    yoginaku: {
+      definition: '外部の事情や避けられない状況によって、望まないことをしなければならなくなること。',
+      note: '「余儀なくされる」は外部の事情で望まない選択を強いられる表現。「やむを得ず」は仕方なく行動することを表す副詞。'
+    },
+    kainyu: {
+      definition: 'ある事柄に第三者が入り込み、その進行や結果に影響を与えること。',
+      note: '政治・経済・人間関係などで使う。文脈によって否定的にも中立的にも肯定的にもなる。'
+    },
+    mikomu: {
+      definition: '将来の可能性や結果を予想すること。また、必要な数量や費用などをあらかじめ計算に入れること。',
+      note: '「売上の増加を見込む」は予測、「費用を予算に見込む」はあらかじめ計算に入れる意味。'
+    },
+    kaneru: {
+      definition: '一つのものが二つ以上の役割や機能を持つこと。',
+      note: '「兼ねる」は複数の役割や機能を持つ意味。「～かねる」は「～することが難しい・できない」という丁寧な断りの別表現。'
+    },
+    rokotsu: {
+      definition: '感情や意図などを隠さず、相手にはっきり分かるほどあからさまに表す様子。',
+      note: '「露骨な態度」「露骨に嫌がる」など。相手への配慮に欠ける印象を与えることが多い。'
+    }
+  };
+
+  for (const word of window.N1_VOCABULARY || []) {
+    const change = updates[word.id];
+    if (!change) continue;
+
+    if (change.definition) word.definition = change.definition;
+    if (change.note) word.note = change.note;
+  }
+
+  console.info('[N1 Vocab] Final content review completed.');
+})();
+
