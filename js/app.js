@@ -553,5 +553,75 @@ function startWrongQuiz(){
     childList: true,
     subtree: true
   });
+  // N1 Vocab Studio - Built-in Vocabulary Edit / Restore
+  const baseDetailObserver = new MutationObserver(() => {
+    const id = $('#detailContent')?.dataset.wordId;
+    const original = base.find(w => w.id === id);
+    const actions = $('.detail-actions');
 
+    if (!original || !actions || $('#editBaseWord')) return;
+
+    actions.style.flexWrap = 'wrap';
+
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.id = 'editBaseWord';
+    editButton.className = 'secondary-btn';
+    editButton.textContent = 'ပြင်ဆင်ရန်';
+
+    actions.appendChild(editButton);
+
+    if (state.edits[id]) {
+      const restoreButton = document.createElement('button');
+      restoreButton.type = 'button';
+      restoreButton.id = 'restoreBaseWord';
+      restoreButton.className = 'secondary-btn';
+      restoreButton.textContent = 'မူလအတိုင်း ပြန်ထားရန်';
+      actions.appendChild(restoreButton);
+
+      restoreButton.addEventListener('click', () => {
+        if (!confirm('ဒီဝေါဟာရကို မူလအတိုင်း ပြန်ထားမှာ သေချာပါသလား။')) return;
+
+        delete state.edits[id];
+        save();
+        renderAll();
+        detail(base.find(w => w.id === id));
+      });
+    }
+
+    editButton.addEventListener('click', () => {
+      const word = words().find(w => w.id === id);
+      if (!word) return;
+
+      editingCustomId = null;
+      editingBaseId = id;
+
+      customForm.elements.kanji.value = word.kanji;
+      customForm.elements.kana.value = word.kana;
+      customForm.elements.part.value = word.part;
+      customForm.elements.definition.value = word.definition;
+      customForm.elements.meaning.value = word.meaning;
+
+      word.examples.forEach((example, i) => {
+        customForm.elements['jp' + (i + 1)].value = example.jp;
+        customForm.elements['my' + (i + 1)].value = example.my;
+      });
+
+      customForm.elements.synonyms.value =
+        (word.synonyms || []).join('、');
+      customForm.elements.antonyms.value =
+        (word.antonyms || []).join('、');
+
+      customFormTitle.textContent = 'မူလဝေါဟာရ ပြင်ဆင်ရန်';
+      customSubmit.textContent = 'ပြင်ဆင်မှု သိမ်းဆည်းရန်';
+
+      $('#detailModal').hidden = true;
+      $('#addModal').hidden = false;
+    });
+  });
+
+  baseDetailObserver.observe($('#detailContent'), {
+    childList: true,
+    subtree: true
+  });
 })();
