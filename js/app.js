@@ -22,7 +22,26 @@ const openView = name => {
 };
   $('#markLearned').onclick=()=>{state.learned=state.learned.includes(w.id)?state.learned.filter(x=>x!==w.id):[...state.learned,w.id];save();detail(w);renderStats();renderWords();};$('#toggleBookmark').onclick=()=>{state.bookmarks=state.bookmarks.includes(w.id)?state.bookmarks.filter(x=>x!==w.id):[...state.bookmarks,w.id];save();detail(w);renderStats();renderWords();};$('#detailModal').hidden=false;};
  function row(w){return `<article class="word-row" data-id="${esc(w.id)}"><div class="word-main"><strong>${esc(w.kanji)}</strong><small>${esc(w.kana)}</small></div><div class="word-meaning">${esc(w.meaning)}</div><span class="part-tag">${esc(w.part)}</span><button class="row-bookmark ${state.bookmarks.includes(w.id)?'saved':''}" data-bookmark="${esc(w.id)}" aria-label="သိမ်းရန်">${state.bookmarks.includes(w.id)?'★':'☆'}</button></article>`}
- function renderWords(){const q=($('#searchInput')?.value||'').trim().toLowerCase(),part=$('#partFilter')?.value||'all',sort=$('#sortFilter')?.value||'default';let list=words().filter(w=>(part==='all'||w.part===part)&&[w.kanji,w.kana,w.meaning,w.definition].join(' ').toLowerCase().includes(q));if(sort==='kana')list.sort((a,b)=>a.kana.localeCompare(b.kana,'ja'));if(sort==='learned')list.sort((a,b)=>state.learned.includes(a.id)-state.learned.includes(b.id));$('#resultCount').textContent=list.length+' လုံး';$('#wordList').innerHTML=list.length?list.map(row).join(''):'<div class="empty-state">ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ စာလုံး မတွေ့ပါ။</div>';}
+ function renderWords(){
+  const q=($('#searchInput')?.value||'').trim().toLowerCase();
+  const part=$('#partFilter')?.value||'all';
+  const category=$('#categoryFilter')?.value||'all';
+  const sort=$('#sortFilter')?.value||'default';
+
+  let list=words().filter(w=>
+    (part==='all'||w.part===part)&&
+    (category==='all'||w.category===category)&&
+    [w.kanji,w.kana,w.meaning,w.definition].join(' ').toLowerCase().includes(q)
+  );
+
+  if(sort==='kana')list.sort((a,b)=>a.kana.localeCompare(b.kana,'ja'));
+  if(sort==='learned')list.sort((a,b)=>state.learned.includes(a.id)-state.learned.includes(b.id));
+
+  $('#resultCount').textContent=list.length+' လုံး';
+  $('#wordList').innerHTML=list.length
+    ?list.map(row).join('')
+    :'<div class="empty-state">ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ စာလုံး မတွေ့ပါ။</div>';
+}
  function renderBookmarks(){const list=words().filter(w=>state.bookmarks.includes(w.id));$('#bookmarkList').innerHTML=list.length?list.map(row).join(''):'<div class="empty-state">သိမ်းထားတဲ့ စာလုံး မရှိသေးပါ။ ဝေါဟာရစာရင်းမှ ☆ ကိုနှိပ်ပြီး သိမ်းနိုင်ပါတယ်။</div>';}
  function renderStats(){const total=words().length,learned=state.learned.filter(id=>words().some(w=>w.id===id)).length;$('#totalCount').textContent=total;$('#learnedCount').textContent=learned;$('#savedCount').textContent=state.bookmarks.length;$('#progressPercent').textContent=(total?Math.round(learned/total*100):0)+'%';}
  function renderFeatured(){$('#featuredWords').innerHTML=words().slice(0,3).map(w=>`<article class="mini-word" data-id="${esc(w.id)}"><strong>${esc(w.kanji)}</strong><small>${esc(w.kana)}</small><p>${esc(w.meaning)}</p></article>`).join('');}
