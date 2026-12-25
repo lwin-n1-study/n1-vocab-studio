@@ -2389,3 +2389,8 @@ body:not(.dark) .grammar-card p {
   min-height: 118px !important;
   padding: 12px !important;
 }
+/* Reduce Dashboard Section Gap */
+#view-dashboard .dashboard-quick-section {
+  margin-top: 16px !important;
+  padding-top: 0 !important;
+}
