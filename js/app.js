@@ -190,66 +190,54 @@ $('#view-level')?.addEventListener('click', e => {
 });
 
 
- const openCategory = category => {
-  const filter = $('#categoryFilter');
-  if (filter) filter.value = category;
-  openView('vocabulary');
-  renderWords();
-};
+ 
+let currentChapter = 1;
 
-$('#categorySummary')?.addEventListener('click', e => {
-  const card = e.target.closest('.category-card[data-category]');
+function renderWords() {
+  const grid = $('#vocabChapterGrid');
+  const chapterView = $('#chapterVocabularyView');
+
+  if (!grid || !chapterView) return;
+
+  grid.hidden = false;
+  chapterView.hidden = true;
+
+  grid.innerHTML = Array.from({ length: 24 }, (_, i) => `
+    <button class="chapter-card" type="button" data-chapter="${i + 1}">
+      Chapter ${i + 1}
+    </button>
+  `).join('');
+}
+
+// Chapter တစ်ခုကို ဖွင့်ခြင်း
+$('#vocabChapterGrid')?.addEventListener('click', e => {
+  const card = e.target.closest('[data-chapter]');
   if (!card) return;
 
-  openView('vocabulary');
+  currentChapter = Number(card.dataset.chapter);
 
-  const filter = $('#categoryFilter');
-  filter.value = card.dataset.category;
+  const allLevelWords = words().filter(
+    w => (w.level || 'N1') === currentLevel
+  );
 
+  const start = (currentChapter - 1) * 50;
+  const chapterWords = allLevelWords.slice(start, start + 50);
+
+  $('#vocabChapterGrid').hidden = true;
+  $('#chapterVocabularyView').hidden = false;
+
+  $('#chapterTitle').textContent = `Chapter ${currentChapter}`;
+
+  $('#chapterWordList').innerHTML = chapterWords.length
+    ? chapterWords.map(row).join('')
+    : '<div class="empty-state">ဒီ Chapter မှာ ဝေါဟာရ မရှိသေးပါ။</div>';
+});
+
+// Chapter List သို့ ပြန်သွားခြင်း
+$('#backToChapters')?.addEventListener('click', () => {
   renderWords();
 });
- const detail=w=>{if(!w)return;$('#detailContent').innerHTML=`<button class="secondary-btn" id="detailHome">← ပင်မစာမျက်နှာ</button><div class="detail-top"><p class="eyebrow">${esc(w.part)} · ${esc(w.level||'N1')}</p><h2 id="detailKanji">${esc(w.kanji)}</h2><div class="detail-kana">${esc(w.kana)}</div><div class="detail-meaning">${esc(w.meaning)}</div></div><div class="detail-section"><h3>ဂျပန်ဘာသာဖြင့် အဓိပ္ပာယ်</h3><p>${esc(w.definition)}</p></div><div class="detail-section"><h3>ဥပမာဝါကျ ၃ ကြောင်း</h3>${(w.examples||[]).map((e,i)=>`<div class="example-item"><div class="jp">${i+1}. ${esc(e.jp)}</div><div class="my">${esc(e.my)}</div></div>`).join('')}</div><div class="detail-section"><h3>類義語 · ဆင်တူစာလုံး</h3><p>${esc((w.synonyms||[]).join('、')||'—')}</p></div><div class="detail-section"><h3>対義語 · ဆန့်ကျင်ဘက်စာလုံး</h3><p>${esc((w.antonyms||[]).join('、')||'—')}</p></div><div class="detail-section"><h3>အသုံးပြုပုံ မှတ်ချက်</h3><p>${esc(w.note||'—')}</p></div><div class="detail-actions"><button class="primary-btn" id="markLearned">${state.learned.includes(w.id)?'✓ လေ့လာပြီး':'လေ့လာပြီး မှတ်သားရန်'}</button><button class="secondary-btn" id="toggleBookmark">${state.bookmarks.includes(w.id)?'★ သိမ်းထားပြီး':'☆ သိမ်းဆည်းရန်'}</button></div>`;
 
-    $('#detailContent').dataset.wordId = w.id;                
-  $('#detailHome').onclick=()=>{
-  $('#detailModal').hidden=true;
-  openView('dashboard');
-};
- $('#markLearned').onclick = () => {
-  const isLearned = !state.learned.includes(w.id);
-
-  state.learned = isLearned
-    ? [...state.learned, w.id]
-    : state.learned.filter(id => id !== w.id);
-
-  trackLearning(w.id, isLearned);
-
-  detail(w);
-  renderStats();
-  renderWords();
-  renderDailyGoal();
-  renderRecentLearning();
-};
-                  $('#toggleBookmark').onclick=()=>{state.bookmarks=state.bookmarks.includes(w.id)?state.bookmarks.filter(x=>x!==w.id):[...state.bookmarks,w.id];save();detail(w);renderStats();renderWords();};$('#detailModal').hidden=false;};
- function row(w){return `<article class="word-row" data-id="${esc(w.id)}"><div class="word-main"><strong>${esc(w.kanji)}</strong><small>${esc(w.kana)}</small></div><div class="word-meaning">${esc(w.meaning)}</div><span class="part-tag">${esc(w.part)}</span><button class="row-bookmark ${state.bookmarks.includes(w.id)?'saved':''}" data-bookmark="${esc(w.id)}" aria-label="သိမ်းရန်">${state.bookmarks.includes(w.id)?'★':'☆'}</button></article>`}
- function renderWords(){
-  const q=($('#searchInput')?.value||'').trim().toLowerCase();
-  const part=$('#partFilter')?.value||'all';
-  const level=$('#levelFilter')?.value||'all';
-  const category=$('#categoryFilter')?.value||'all';
-  
-  const sort=$('#sortFilter')?.value||'default';
-
-  let list=words().filter(w=>(level==='all'||(w.level||'N1')===level)&&(part==='all'||w.part===part)&&(category==='all'||w.category===category)&&[w.kanji,w.kana,w.meaning,w.definition].join(' ').toLowerCase().includes(q));
-
-  if(sort==='kana')list.sort((a,b)=>a.kana.localeCompare(b.kana,'ja'));
-  if(sort==='learned')list.sort((a,b)=>state.learned.includes(a.id)-state.learned.includes(b.id));
-
-  $('#resultCount').textContent=list.length+' လုံး';
-  $('#wordList').innerHTML=list.length
-    ?list.map(row).join('')
-    :'<div class="empty-state">ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ စာလုံး မတွေ့ပါ။</div>';
-}
  
 function renderGrammar() {
   const container = $('#grammarList');
