@@ -2275,3 +2275,39 @@ body:not(.dark) .grammar-card p {
     padding: 6px 4.8px;
   }
 }
+/* Compact Dashboard Hero — spacing only */
+#view-dashboard .dashboard-hero {
+  padding: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+#view-dashboard .dashboard-welcome-text {
+  margin: 10px 0 8px !important;
+}
+
+#view-dashboard .dashboard-progress-card {
+  padding: 7px !important;
+}
+
+#view-dashboard .dashboard-progress-heading {
+  margin-bottom: 5px !important;
+}
+
+#view-dashboard .dashboard-stats {
+  gap: 5px !important;
+  margin-top: 6px !important;
+}
+
+#view-dashboard .dashboard-stat {
+  padding: 5px !important;
+}
+
+#view-dashboard .dashboard-stat-icon {
+  margin-bottom: 3px !important;
+}
+
+#view-dashboard .dashboard-continue {
+  gap: 6px !important;
+  margin-top: 6px !important;
+  padding: 6px !important;
+}
