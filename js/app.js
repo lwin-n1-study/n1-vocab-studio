@@ -1,5 +1,4 @@
 (() => {
- alert('APP JS VERSION TEST');
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const STORE='n1-vocab-studio-v1'; let state={bookmarks:[],learned:[],custom:[],dark:false};
  try{state={...state,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){}
@@ -46,11 +45,7 @@ $('#categorySummary')?.addEventListener('click', e => {
   const q=($('#searchInput')?.value||'').trim().toLowerCase();
   const part=$('#partFilter')?.value||'all';
   const category=$('#categoryFilter')?.value||'all';
-  alert(
-  'ရွေးထားသော Category: ' + category +
-  '\nBusiness စာလုံးအရေအတွက်: ' +
-  words().filter(w=>w.category==='business').length
-);
+  
   const sort=$('#sortFilter')?.value||'default';
 
   let list=words().filter(w=>
