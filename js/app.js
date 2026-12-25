@@ -41,6 +41,11 @@ const openLevel = level => {
   $('.level-pill').textContent = 'JLPT ' + level;
 
   openView('level');
+   $('#levelVocabCount').closest('.stat-card')?.addEventListener('click', () => {
+    $('#levelFilter').value = currentLevel;
+    openView('vocabulary');
+    renderWords();
+  });
 };
 
 $('#sidebar')?.addEventListener('click', e => {
