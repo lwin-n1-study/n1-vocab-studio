@@ -1286,3 +1286,75 @@ body {
     font-size: 15px;
   }
 }
+/* N-LEVEL MOBILE — FIT ALL 6 FEATURES */
+
+@media (max-width: 700px) {
+  #view-level > .secondary-btn {
+    padding: 7px 11px;
+    margin-bottom: 8px;
+  }
+
+  #view-level .page-heading {
+    margin-bottom: 10px;
+  }
+
+  #view-level .page-heading h1 {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+
+  #view-level .page-heading .subheading {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  #view-level .level-features-panel {
+    padding: 12px;
+    margin-top: 0;
+  }
+
+  #view-level .level-features-panel .panel-heading {
+    margin-bottom: 10px;
+  }
+
+  #view-level .level-features-panel .panel-heading h2 {
+    font-size: 16px;
+  }
+
+  #view-level .level-features-panel .panel-heading .subheading {
+    font-size: 12px;
+  }
+
+  #view-level .level-feature-grid {
+    gap: 8px;
+  }
+
+  #view-level .feature-card {
+    min-height: 105px;
+    padding: 10px;
+    gap: 7px;
+    border-radius: 12px;
+  }
+
+  #view-level .feature-card .quick-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    border-radius: 9px;
+  }
+
+  #view-level .feature-card b {
+    font-size: 14px;
+  }
+
+  #view-level .feature-card small {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  #view-level .feature-card > i {
+    top: 10px;
+    right: 10px;
+    font-size: 14px;
+  }
+}
