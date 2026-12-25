@@ -1694,3 +1694,68 @@ button:focus-visible,
     0 3px 0 #17263b,
     0 7px 15px rgba(0, 0, 0, .2);
 }
+/* PREMIUM — TRUE LAYERED CARDS */
+
+/* Outer panels: recessed surface */
+#view-dashboard .panel,
+#view-level .level-features-panel {
+  background: #f0f3f9 !important;
+  border: 1px solid #dce3ef !important;
+  box-shadow:
+    0 3px 8px rgba(20, 40, 75, .04),
+    inset 0 1px 2px rgba(20, 40, 75, .025) !important;
+}
+
+/* Inner cards: raised surface */
+#view-dashboard .overview-progress,
+#view-dashboard .level-progress-card,
+#view-dashboard #recentLearning .mini-word,
+#view-level .feature-card {
+  background: #ffffff !important;
+  border: 1px solid #d8e2f1 !important;
+  box-shadow:
+    0 2px 0 #e5eaf3,
+    0 5px 12px rgba(25, 45, 80, .09),
+    0 10px 22px rgba(25, 45, 80, .035) !important;
+}
+
+/* Vocabulary cards */
+.word-row {
+  background: #ffffff !important;
+  border: 1px solid #d8e2f1 !important;
+  box-shadow:
+    0 2px 0 #e5eaf3,
+    0 5px 13px rgba(25, 45, 80, .08) !important;
+}
+
+/* Raised interaction */
+@media (hover: hover) {
+  #view-dashboard .level-progress-card:hover,
+  #view-dashboard .mini-word:hover,
+  #view-level .feature-card:not(:disabled):hover,
+  .word-row:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 3px 0 #dce5f3,
+      0 10px 22px rgba(25, 45, 80, .14) !important;
+  }
+}
+
+/* Dark mode */
+.dark #view-dashboard .panel,
+.dark #view-level .level-features-panel {
+  background: #142239 !important;
+  border-color: #30445f !important;
+}
+
+.dark #view-dashboard .overview-progress,
+.dark #view-dashboard .level-progress-card,
+.dark #view-dashboard #recentLearning .mini-word,
+.dark #view-level .feature-card,
+.dark .word-row {
+  background: #20334e !important;
+  border-color: #49617f !important;
+  box-shadow:
+    0 2px 0 #142239,
+    0 6px 15px rgba(0, 0, 0, .25) !important;
+}
