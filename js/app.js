@@ -547,7 +547,7 @@ document.addEventListener('click', e => {
       state.custom.push({
         ...updatedWord,
         id: 'custom-' + Date.now(),
-        level: 'N1',
+        level: f.get('level'),
         note: 'ကိုယ်တိုင်ထည့်သွင်းထားသော ဝေါဟာရဖြစ်သည်။'
       });
     }
