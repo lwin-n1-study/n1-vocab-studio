@@ -1,4 +1,4 @@
-const CACHE_NAME = 'n1-vocab-studio-v3';
+const CACHE_NAME = 'n1-vocab-studio-v4';
 
 const APP_FILES = [
   './',
