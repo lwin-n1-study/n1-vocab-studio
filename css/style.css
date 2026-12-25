@@ -2219,3 +2219,59 @@ body:not(.dark) .grammar-card p {
 #view-dashboard .dashboard-quick-card {
   padding: 60%;
 }
+/* Dashboard Hero — Compact Spacing Only */
+#view-dashboard .dashboard-hero {
+  padding: 14.4px;
+  margin-bottom: 14.4px;
+}
+
+#view-dashboard .dashboard-welcome-text {
+  margin: 14.4px 0 12px;
+}
+
+#view-dashboard .dashboard-progress-card {
+  padding: 9.6px;
+}
+
+#view-dashboard .dashboard-progress-heading {
+  margin-bottom: 6.6px;
+}
+
+#view-dashboard .dashboard-stats {
+  gap: 6px;
+  margin-top: 7.8px;
+}
+
+#view-dashboard .dashboard-stat {
+  padding: 7.2px;
+}
+
+#view-dashboard .dashboard-stat-icon {
+  margin-bottom: 4.2px;
+}
+
+#view-dashboard .dashboard-continue {
+  gap: 7.2px;
+  margin-top: 7.8px;
+  padding: 7.8px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  #view-dashboard .dashboard-hero {
+    padding: 10.2px;
+    margin-bottom: 12px;
+  }
+
+  #view-dashboard .dashboard-welcome-text {
+    margin: 11.4px 0 9.6px;
+  }
+
+  #view-dashboard .dashboard-stats {
+    gap: 4.2px;
+  }
+
+  #view-dashboard .dashboard-stat {
+    padding: 6px 4.8px;
+  }
+}
