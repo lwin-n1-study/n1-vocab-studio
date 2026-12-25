@@ -1759,3 +1759,32 @@ button:focus-visible,
     0 2px 0 #142239,
     0 6px 15px rgba(0, 0, 0, .25) !important;
 }
+/* LIGHT MODE — IMPROVE TEXT CONTRAST */
+
+body:not(.dark) {
+  --muted: #596579;
+}
+
+/* Secondary and descriptive text */
+body:not(.dark) .subheading,
+body:not(.dark) .quick-link small,
+body:not(.dark) .feature-card small,
+body:not(.dark) .level-progress-card small,
+body:not(.dark) .stat-card span,
+body:not(.dark) .stat-card small,
+body:not(.dark) .mini-word small,
+body:not(.dark) .word-main small,
+body:not(.dark) .result-line,
+body:not(.dark) .detail-kana,
+body:not(.dark) .detail-section p,
+body:not(.dark) .example-item .my,
+body:not(.dark) .quiz-feedback,
+body:not(.dark) .quiz-kana,
+body:not(.dark) .flash-hint,
+body:not(.dark) .flash-tap,
+body:not(.dark) .footer,
+body:not(.dark) .overview-progress-info span,
+body:not(.dark) .overview-progress > p,
+body:not(.dark) .grammar-card p {
+  color: #596579 !important;
+}
