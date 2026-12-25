@@ -2311,3 +2311,50 @@ body:not(.dark) .grammar-card p {
   margin-top: 6px !important;
   padding: 6px !important;
 }
+/* Compact Main Dashboard Hero */
+#view-dashboard .dashboard-hero {
+  padding: 9px !important;
+  margin-bottom: 10px !important;
+}
+
+#view-dashboard .dashboard-brand {
+  gap: 7px !important;
+}
+
+#view-dashboard .dashboard-brand-icon {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+#view-dashboard .dashboard-welcome-text {
+  margin: 10px 0 8px !important;
+}
+
+#view-dashboard .dashboard-stats {
+  gap: 5px !important;
+  margin-top: 7px !important;
+}
+
+#view-dashboard .dashboard-stat {
+  padding: 6px !important;
+}
+
+#view-dashboard .dashboard-stat-icon {
+  margin-bottom: 3px !important;
+}
+
+#view-dashboard .dashboard-continue {
+  gap: 7px !important;
+  margin-top: 7px !important;
+  padding: 7px !important;
+}
+
+#view-dashboard .dashboard-continue-icon {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+#view-dashboard .dashboard-continue-btn {
+  width: 30px !important;
+  height: 30px !important;
+}
