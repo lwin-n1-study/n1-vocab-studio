@@ -161,7 +161,19 @@ $('#sidebar')?.addEventListener('click', e => {
   openLevel('N1');
 });
  
+// Dashboard Smart Review
+$('#view-dashboard')?.addEventListener('click', e => {
+  const card = e.target.closest(
+    '[data-dashboard-action="smart-review"]'
+  );
 
+  if (!card) return;
+
+  flashIndex = 0;
+  flashShown = false;
+  renderFlash();
+  openView('flashcards');
+});
 $('#view-level')?.addEventListener('click', e => {
   const button = e.target.closest('.quick-link');
   if (!button) return;
