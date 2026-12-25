@@ -2358,26 +2358,34 @@ body:not(.dark) .grammar-card p {
   width: 30px !important;
   height: 30px !important;
 }
-/* FIX: Dashboard Quick Access Grid */
+/* Quick Access — Mobile Grid Repair */
 #view-dashboard .dashboard-quick-section {
-  width: 100%;
-  min-width: 0;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
 }
 
 #view-dashboard .dashboard-quick-grid {
   display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  justify-content: stretch !important;
+  justify-items: stretch !important;
+  align-items: stretch !important;
   width: 100% !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px !important;
-  align-items: stretch;
 }
 
 #view-dashboard .dashboard-quick-card {
-  display: flex;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
   width: 100% !important;
   min-width: 0 !important;
-  max-width: 100% !important;
-  box-sizing: border-box;
-  align-items: flex-start;
-  overflow-wrap: anywhere;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  flex: none !important;
+  min-height: 118px !important;
+  padding: 12px !important;
 }
