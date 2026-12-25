@@ -181,6 +181,11 @@ function renderStats() {
   if (progressElement) {
     progressElement.textContent = percent + '%';
   }
+ const progressBar = $('#overallProgressBar');
+
+if (progressBar) {
+  progressBar.style.width = percent + '%';
+}
 
   const progressGrid = $('#levelProgressGrid');
 
