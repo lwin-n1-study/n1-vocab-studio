@@ -662,3 +662,11 @@
   border-color: var(--line);
   color: var(--muted);
 }
+/* Fix: Hide inactive Dashboard */
+#view-dashboard:not(.active) {
+  display: none;
+}
+
+#view-dashboard.active {
+  display: flex;
+}
