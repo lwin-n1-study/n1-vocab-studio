@@ -491,19 +491,7 @@ function startWrongQuiz(){
     });
   });
 
-// Topic Category Cards - Filter Connection
-document.addEventListener('click', e => {
-  const card = e.target.closest('.category-card[data-category]');
-  if (!card) return;
 
-  openView('vocabulary');
-
-  const filter = $('#categoryFilter');
-  if (!filter) return;
-
-  filter.value = card.dataset.category;
-  renderWords();
-});
  function renderAll(){
   renderStats();
   renderWords();
