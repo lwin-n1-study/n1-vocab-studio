@@ -54,6 +54,9 @@ $('#sidebar')?.addEventListener('click', e => {
 
   openLevel(button.dataset.level);
 });
+ $('#continueLearningBtn')?.addEventListener('click', () => {
+  openLevel('N1');
+});
  const openCategory = category => {
   const filter = $('#categoryFilter');
   if (filter) filter.value = category;
