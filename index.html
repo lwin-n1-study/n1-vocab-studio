@@ -57,14 +57,35 @@
     <div class="date-chip" id="todayDate"></div>
   </div>
 
-  <section class="panel">
-    <div class="panel-heading">
-      <div>
-        <p class="eyebrow">YOUR LEARNING JOURNEY</p>
-        <h2>စုစုပေါင်း လေ့လာမှုတိုးတက်နှုန်း</h2>
-      </div>
+  
+<section class="panel dashboard-overview-panel">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+      <h2>စုစုပေါင်း လေ့လာမှုတိုးတက်နှုန်း</h2>
+      <p class="subheading">
+        သင်၏ JLPT လေ့လာမှုတိုးတက်မှု အခြေအနေ
+      </p>
     </div>
-    <div class="stats-grid">
+  </div>
+
+  <div class="overview-progress">
+    <div class="overview-progress-info">
+      <div>
+        <span>OVERALL PROGRESS</span>
+        <h3 id="progressPercent">0%</h3>
+      </div>
+      <div class="overview-progress-icon">◎</div>
+    </div>
+
+    <div class="overview-progress-track">
+      <div class="overview-progress-fill" id="overallProgressBar"></div>
+    </div>
+
+    <p>ဆက်လက်လေ့လာပြီး သင်၏တိုးတက်မှုကို မြှင့်တင်လိုက်ပါ။</p>
+  </div>
+</section>
+
       <article class="stat-card">
         <div class="stat-icon blue">文</div>
         <div><span>Vocabulary</span><strong id="totalCount">0</strong><small>စုစုပေါင်း ဝေါဟာရ</small></div>
