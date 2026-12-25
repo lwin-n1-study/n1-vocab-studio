@@ -1149,3 +1149,47 @@ body {
     font-size: 14px;
   }
 }
+/* DESCRIPTION TEXT SIZE ONLY — KEEP HEADINGS UNCHANGED */
+
+.subheading,
+.panel-description,
+.section-description {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.quick-link small {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#view-level .feature-card small {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+#view-dashboard .level-progress-card small {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.word-meaning,
+.grammar-card p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+@media (max-width: 700px) {
+  .subheading,
+  .panel-description,
+  .section-description,
+  #view-level .feature-card small,
+  .quick-link small {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  #view-dashboard .level-progress-card small {
+    font-size: 13px;
+  }
+}
