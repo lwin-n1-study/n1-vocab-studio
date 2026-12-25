@@ -2358,3 +2358,26 @@ body:not(.dark) .grammar-card p {
   width: 30px !important;
   height: 30px !important;
 }
+/* FIX: Dashboard Quick Access Grid */
+#view-dashboard .dashboard-quick-section {
+  width: 100%;
+  min-width: 0;
+}
+
+#view-dashboard .dashboard-quick-grid {
+  display: grid !important;
+  width: 100% !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: stretch;
+}
+
+#view-dashboard .dashboard-quick-card {
+  display: flex;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
