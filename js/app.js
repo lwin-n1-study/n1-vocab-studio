@@ -163,23 +163,29 @@ function renderGrammar() {
 }
 
  function renderBookmarks(){const list=words().filter(w=>state.bookmarks.includes(w.id));$('#bookmarkList').innerHTML=list.length?list.map(row).join(''):'<div class="empty-state">သိမ်းထားတဲ့ စာလုံး မရှိသေးပါ။ ဝေါဟာရစာရင်းမှ ☆ ကိုနှိပ်ပြီး သိမ်းနိုင်ပါတယ်။</div>';}
- function renderStats(){
+ 
+function renderStats() {
   const allWords = words();
   const total = allWords.length;
+
   const learned = state.learned.filter(
     id => allWords.some(w => w.id === id)
   ).length;
 
-  $('#totalCount').textContent = total;
-  $('#learnedCount').textContent = learned;
-  $('#savedCount').textContent = state.bookmarks.length;
-  $('#progressPercent').textContent =
-    (total ? Math.round(learned / total * 100) : 0) + '%';
+  const percent = total
+    ? Math.round(learned / total * 100)
+    : 0;
+
+  const progressElement = $('#progressPercent');
+
+  if (progressElement) {
+    progressElement.textContent = percent + '%';
+  }
 
   const progressGrid = $('#levelProgressGrid');
 
-  if(progressGrid){
-    const levels = ['N5','N4','N3','N2','N1'];
+  if (progressGrid) {
+    const levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
     progressGrid.innerHTML = levels.map(level => {
       const levelWords = allWords.filter(
@@ -190,7 +196,7 @@ function renderGrammar() {
         w => state.learned.includes(w.id)
       ).length;
 
-      const percent = levelWords.length
+      const levelPercent = levelWords.length
         ? Math.round(levelLearned / levelWords.length * 100)
         : 0;
 
@@ -198,10 +204,10 @@ function renderGrammar() {
         <article class="level-progress-card">
           <div class="level-progress-heading">
             <strong>JLPT ${level}</strong>
-            <span>${percent}%</span>
+            <span>${levelPercent}%</span>
           </div>
           <div class="progress-track">
-            <div class="progress-fill" style="width:${percent}%"></div>
+            <div class="progress-fill" style="width:${levelPercent}%"></div>
           </div>
           <small>${levelLearned} / ${levelWords.length} ဝေါဟာရ လေ့လာပြီး</small>
         </article>
@@ -209,6 +215,7 @@ function renderGrammar() {
     }).join('');
   }
 }
+
 function renderFeatured(){
   const container = $('#featuredWords');
   if (!container) return;
