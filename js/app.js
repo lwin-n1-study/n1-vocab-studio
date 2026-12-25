@@ -133,6 +133,7 @@ function startWrongQuiz(){
  $$('.nav-item').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.goto)));$('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');$('#themeToggle').onclick=()=>{state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();};if(state.dark)document.body.classList.add('dark');
  $('#searchInput').addEventListener('input',renderWords);
 $('#partFilter').addEventListener('change',renderWords);
+ $('#levelFilter')?.addEventListener('change',renderWords);
 $('#categoryFilter')?.addEventListener('change',renderWords);
 $('#sortFilter').addEventListener('change',renderWords);
  document.addEventListener('click',e=>{const bm=e.target.closest('[data-bookmark]');if(bm){e.stopPropagation();const id=bm.dataset.bookmark;state.bookmarks=state.bookmarks.includes(id)?state.bookmarks.filter(x=>x!==id):[...state.bookmarks,id];save();renderWords();renderBookmarks();renderStats();return;}const item=e.target.closest('[data-id]');if(item){const w=words().find(x=>x.id===item.dataset.id);if(w)detail(w);}});
