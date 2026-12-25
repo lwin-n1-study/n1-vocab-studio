@@ -893,3 +893,152 @@
 .dark #view-level .feature-card:not(:disabled):hover {
   border-color: var(--feature-color);
 }
+
+/* =================================
+   FONT SIZE READABILITY IMPROVEMENT
+   Scoped override — existing layout preserved
+================================= */
+
+/* Main body */
+body {
+  font-size: 15px;
+}
+
+/* Sidebar menu */
+.nav-item {
+  font-size: 14px;
+}
+
+.side-label,
+.eyebrow {
+  font-size: 11px;
+}
+
+/* Header */
+.breadcrumb {
+  font-size: 13px;
+}
+
+.level-pill,
+.soft-tag {
+  font-size: 11px;
+}
+
+/* Main headings */
+.welcome-row h1 {
+  font-size: 29px;
+}
+
+.subheading {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.panel-heading h2 {
+  font-size: 18px;
+}
+
+/* Dashboard */
+.quick-link b {
+  font-size: 13px;
+}
+
+.quick-link small {
+  font-size: 11px;
+}
+
+.level-progress-heading strong {
+  font-size: 14px;
+}
+
+.level-progress-heading span {
+  font-size: 13px;
+}
+
+.level-progress-card small {
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.daily-goal-info strong {
+  font-size: 26px;
+}
+
+#dailyGoal > p {
+  font-size: 14px;
+}
+
+/* N-Level Feature Cards */
+#view-level .feature-card b {
+  font-size: 15px;
+}
+
+#view-level .feature-card small {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* Buttons */
+.primary-btn,
+.secondary-btn {
+  font-size: 13px;
+}
+
+/* Vocabulary meanings */
+.word-meaning {
+  font-size: 14px;
+}
+
+.word-main small {
+  font-size: 12px;
+}
+
+/* Grammar */
+.grammar-card p {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* Mobile readability */
+@media (max-width: 700px) {
+  body {
+    font-size: 15px;
+  }
+
+  .subheading {
+    font-size: 13px;
+  }
+
+  #view-level .feature-card b {
+    font-size: 14px;
+  }
+
+  #view-level .feature-card small {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .level-progress-heading strong {
+    font-size: 13px;
+  }
+
+  .level-progress-card small {
+    font-size: 11px;
+  }
+
+  .quick-link b {
+    font-size: 13px;
+  }
+
+  .quick-link small {
+    font-size: 11px;
+  }
+
+  .word-meaning {
+    font-size: 12px;
+  }
+
+  .grammar-card p {
+    font-size: 13px;
+  }
+}
