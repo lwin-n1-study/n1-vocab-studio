@@ -57,18 +57,22 @@ $('#sidebar')?.addEventListener('click', e => {
   openLevel('N1');
 });
  
-// Grammar Learning Navigation
-document.querySelectorAll('#view-level .quick-link').forEach(button => {
-  if (button.querySelector('b')?.textContent.trim() === 'Grammar') {
-    button.addEventListener('click', () => {
-      $('#grammarTitle').textContent = 'JLPT ' + currentLevel + ' Grammar';
-      $('#grammarDescription').textContent =
-        'JLPT ' + currentLevel + ' အတွက် သဒ္ဒါများကို လေ့လာရန်။';
 
-      openView('grammar');
-    });
+$('#view-level')?.addEventListener('click', e => {
+  const button = e.target.closest('.quick-link');
+  if (!button) return;
+
+  const label = button.querySelector('b')?.textContent.trim();
+
+  if (label === 'Grammar') {
+    $('#grammarTitle').textContent = 'JLPT ' + currentLevel + ' Grammar';
+    $('#grammarDescription').textContent =
+      'JLPT ' + currentLevel + ' အတွက် သဒ္ဒါများကို လေ့လာရန်။';
+
+    openView('grammar');
   }
 });
+
 
  const openCategory = category => {
   const filter = $('#categoryFilter');
