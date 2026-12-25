@@ -8,12 +8,47 @@
   const words=()=>[...base.map(w=>({...w,...(state.edits[w.id]||{})})),...state.custom];
   const save=()=>localStorage.setItem(STORE,JSON.stringify(state));
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let currentLevel = 'N1';
+
 const openView = name => {
-  $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
-  $$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  $$('.view').forEach(v =>
+    v.classList.toggle('active', v.id === 'view-' + name)
+  );
+
+  $$('.nav-item').forEach(b =>
+    b.classList.toggle(
+      'active',
+      b.dataset.view === name ||
+      (name === 'level' && b.dataset.level === currentLevel)
+    )
+  );
+
   $('#sidebar').classList.remove('open');
-   if(name==='quiz') startQuiz();
+
+  if (name === 'quiz') startQuiz();
 };
+
+const openLevel = level => {
+  currentLevel = level;
+
+  $('#levelTitle').textContent = 'JLPT ' + level;
+  $('#levelDescription').textContent =
+    'JLPT ' + level + ' အတွက် စာမေးပွဲပြင်ဆင်လေ့လာရန်။';
+
+  $('#levelVocabCount').textContent =
+    words().filter(w => (w.level || 'N1') === level).length;
+
+  $('.level-pill').textContent = 'JLPT ' + level;
+
+  openView('level');
+};
+
+$('#sidebar')?.addEventListener('click', e => {
+  const button = e.target.closest('.nav-item[data-level]');
+  if (!button) return;
+
+  openLevel(button.dataset.level);
+});
  const openCategory = category => {
   const filter = $('#categoryFilter');
   if (filter) filter.value = category;
