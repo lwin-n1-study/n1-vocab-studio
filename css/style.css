@@ -1358,3 +1358,47 @@ body {
     font-size: 14px;
   }
 }
+/* N-LEVEL — CUT TOP SPACING BY APPROXIMATELY 50% */
+
+@media (max-width: 700px) {
+  #view-level {
+    padding-top: 0 !important;
+  }
+
+  #view-level > .secondary-btn {
+    margin-bottom: 3px !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+
+  #view-level .page-heading {
+    margin-top: 0 !important;
+    margin-bottom: 3px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  #view-level .page-heading .eyebrow {
+    margin-bottom: 1px !important;
+  }
+
+  #view-level .page-heading h1 {
+    margin-top: 0 !important;
+    margin-bottom: 1px !important;
+  }
+
+  #view-level .page-heading .subheading {
+    margin-top: 0 !important;
+    margin-bottom: 2px !important;
+  }
+
+  #view-level .level-features-panel {
+    margin-top: 0 !important;
+    padding-top: 5px !important;
+  }
+
+  #view-level .level-features-panel .panel-heading {
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+  }
+}
