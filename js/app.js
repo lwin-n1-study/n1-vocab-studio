@@ -198,7 +198,22 @@ $('#categorySummary')?.addEventListener('click', e => {
   $('#detailModal').hidden=true;
   openView('dashboard');
 };
-  $('#markLearned').onclick=()=>{state.learned=state.learned.includes(w.id)?state.learned.filter(x=>x!==w.id):[...state.learned,w.id];save();detail(w);renderStats();renderWords();};$('#toggleBookmark').onclick=()=>{state.bookmarks=state.bookmarks.includes(w.id)?state.bookmarks.filter(x=>x!==w.id):[...state.bookmarks,w.id];save();detail(w);renderStats();renderWords();};$('#detailModal').hidden=false;};
+ $('#markLearned').onclick = () => {
+  const isLearned = !state.learned.includes(w.id);
+
+  state.learned = isLearned
+    ? [...state.learned, w.id]
+    : state.learned.filter(id => id !== w.id);
+
+  trackLearning(w.id, isLearned);
+
+  detail(w);
+  renderStats();
+  renderWords();
+  renderDailyGoal();
+  renderRecentLearning();
+};
+                  $('#toggleBookmark').onclick=()=>{state.bookmarks=state.bookmarks.includes(w.id)?state.bookmarks.filter(x=>x!==w.id):[...state.bookmarks,w.id];save();detail(w);renderStats();renderWords();};$('#detailModal').hidden=false;};
  function row(w){return `<article class="word-row" data-id="${esc(w.id)}"><div class="word-main"><strong>${esc(w.kanji)}</strong><small>${esc(w.kana)}</small></div><div class="word-meaning">${esc(w.meaning)}</div><span class="part-tag">${esc(w.part)}</span><button class="row-bookmark ${state.bookmarks.includes(w.id)?'saved':''}" data-bookmark="${esc(w.id)}" aria-label="သိမ်းရန်">${state.bookmarks.includes(w.id)?'★':'☆'}</button></article>`}
  function renderWords(){
   const q=($('#searchInput')?.value||'').trim().toLowerCase();
