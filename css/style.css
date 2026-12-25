@@ -2394,3 +2394,50 @@ body:not(.dark) .grammar-card p {
   margin-top: 16px !important;
   padding-top: 0 !important;
 }
+/* Dashboard — Compact Layout */
+#view-dashboard .dashboard-hero {
+  padding: 6px !important;
+  margin-bottom: 7px !important;
+}
+
+#view-dashboard .dashboard-welcome-text {
+  margin: 7px 0 6px !important;
+}
+
+#view-dashboard .dashboard-stats {
+  gap: 4px !important;
+  margin-top: 5px !important;
+}
+
+#view-dashboard .dashboard-stat {
+  padding: 4px !important;
+}
+
+#view-dashboard .dashboard-continue {
+  gap: 5px !important;
+  margin-top: 5px !important;
+  padding: 5px !important;
+}
+
+#view-dashboard .dashboard-continue-icon,
+#view-dashboard .dashboard-continue-btn {
+  width: 23px !important;
+  height: 23px !important;
+}
+
+#view-dashboard .dashboard-quick-section {
+  margin-top: 11px !important;
+}
+
+#view-dashboard .dashboard-section-heading {
+  margin-bottom: 8px !important;
+}
+
+#view-dashboard .dashboard-quick-grid {
+  gap: 8px !important;
+}
+
+#view-dashboard .dashboard-quick-card {
+  min-height: 83px !important;
+  padding: 8px !important;
+}
