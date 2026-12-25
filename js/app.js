@@ -25,8 +25,10 @@ const openView = name => {
 
   $('#sidebar').classList.remove('open');
 
- if (name === 'quiz') startQuiz();
-if (name === 'grammar') renderGrammar(); 
+   if (name === 'quiz') startQuiz();
+  if (name === 'grammar') renderGrammar();
+};
+
 const openLevel = level => {
   currentLevel = level;
 
