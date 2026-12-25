@@ -14,7 +14,17 @@
 const DAILY_GOAL = 20;
 
 state.dailyActivity ||= {};
-state.recentLearning ||= [];
+if (!Array.isArray(state.recentLearning)) {
+  state.recentLearning = [];
+}
+
+if (
+  !state.dailyActivity ||
+  typeof state.dailyActivity !== 'object' ||
+  Array.isArray(state.dailyActivity)
+) {
+  state.dailyActivity = {};
+}
 
 const getTodayKey = () => {
   const now = new Date();
