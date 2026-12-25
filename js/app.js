@@ -499,7 +499,15 @@ document.addEventListener('click', e => {
   filter.value = card.dataset.category;
   renderWords();
 });
- function renderAll(){renderStats();renderWords();renderBookmarks();renderFeatured();}$('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
+ function renderAll(){
+  renderStats();
+  renderWords();
+  renderBookmarks();
+  renderFeatured();
+  renderDailyGoal();
+  renderRecentLearning();
+}
+ $('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
   // Dashboard က ဝေါဟာရကတ်များ
   document.querySelectorAll('.mini-word').forEach(card => {
     card.style.cursor = 'pointer';
