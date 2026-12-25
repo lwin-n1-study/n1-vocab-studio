@@ -434,7 +434,7 @@
    and data remain unchanged.
 ========================================= */
 
-#view-dashboard {
+#view-dashboard.active {
   display: flex;
   flex-direction: column;
   gap: 18px;
