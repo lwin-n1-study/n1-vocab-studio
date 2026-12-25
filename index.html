@@ -291,8 +291,31 @@
           </div>
         </section>
       </section>
+<section class="view" id="view-vocabulary">
+  <div class="view-header">
+    <button class="back-btn" onclick="openView('level')">
+      <i class="fas fa-arrow-left"></i>
+      Back
+    </button>
+    <h2>Vocabulary Chapters</h2>
+  </div>
 
-      <section class="view" id="view-vocabulary"> <button class="secondary-btn" data-goto="dashboard">← ပင်မစာမျက်နှာ</button><div class="page-heading"><div><p class="eyebrow">ဝေါဟာရစုစည်းမှု</p><h1>ဝေါဟာရစာရင်း</h1><p class="subheading">ဂျပန်စာလုံး၊ ဖတ်ပုံ၊ မြန်မာအဓိပ္ပာယ်တို့ဖြင့် ရှာဖွေလေ့လာပါ။</p></div><button class="primary-btn" id="addWordBtn">＋ စာလုံးအသစ်ထည့်ရန်</button></div><div class="filter-bar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="漢字၊ ひらがな၊ မြန်မာအဓိပ္ပာယ်ဖြင့် ရှာရန်..."></label><select id="partFilter" aria-label="品詞 စစ်ထုတ်ရန်"><option value="all">品詞 အားလုံး</option><option value="名詞">名詞 (နာမ်)</option><option value="動詞">動詞 (ကြိယာ)</option><option value="形容詞">形容詞 (နာမဝိသေသန)</option><option value="副詞">副詞 (ကြိယာဝိသေသန)</option></select><select id="levelFilter" aria-label="JLPT Level စစ်ထုတ်ရန်">
+  <div class="chapter-grid" id="vocabChapterGrid">
+    <!-- Chapters will be generated here -->
+  </div>
+
+  <div id="chapterVocabularyView" hidden>
+    <div class="view-header">
+      <button class="back-btn" id="backToChapters">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <h2 id="chapterTitle">Chapter 1</h2>
+    </div>
+    <div id="chapterWordList"></div>
+  </div>
+</section>
+      <select id="levelFilter" aria-label="JLPT Level စစ်ထုတ်ရန်">
   <option value="all">JLPT Level အားလုံး</option>
   <option value="N5">JLPT N5</option>
   <option value="N4">JLPT N4</option>
