@@ -101,34 +101,48 @@ $('#categorySummary')?.addEventListener('click', e => {
 }
  function renderBookmarks(){const list=words().filter(w=>state.bookmarks.includes(w.id));$('#bookmarkList').innerHTML=list.length?list.map(row).join(''):'<div class="empty-state">သိမ်းထားတဲ့ စာလုံး မရှိသေးပါ။ ဝေါဟာရစာရင်းမှ ☆ ကိုနှိပ်ပြီး သိမ်းနိုင်ပါတယ်။</div>';}
  function renderStats(){
-  const allWords=words();
-  const total=allWords.length;
-  const learned=state.learned.filter(id=>allWords.some(w=>w.id===id)).length;
+  const allWords = words();
+  const total = allWords.length;
+  const learned = state.learned.filter(
+    id => allWords.some(w => w.id === id)
+  ).length;
 
-  $('#totalCount').textContent=total;
-  $('#learnedCount').textContent=learned;
-  $('#savedCount').textContent=state.bookmarks.length;
-  $('#progressPercent').textContent=(total?Math.round(learned/total*100):0)+'%';
+  $('#totalCount').textContent = total;
+  $('#learnedCount').textContent = learned;
+  $('#savedCount').textContent = state.bookmarks.length;
+  $('#progressPercent').textContent =
+    (total ? Math.round(learned / total * 100) : 0) + '%';
 
-  const categories={
-    general:'အခြေခံနှင့် အထွေထွေ',
-    business:'အလုပ်နှင့် စီးပွားရေး',
-    society:'လူမှုရေးနှင့် နိုင်ငံရေး',
-    science:'သိပ္ပံနှင့် နည်းပညာ',
-    psychology:'စိတ်ခံစားမှုနှင့် အတွေးအခေါ်',
-    expression:'စာဖတ်ခြင်းနှင့် စာရေးခြင်း'
-  };
+  const progressGrid = $('#levelProgressGrid');
 
-  const summary=$('#categorySummary');
+  if(progressGrid){
+    const levels = ['N5','N4','N3','N2','N1'];
 
-  if(summary){
-    summary.innerHTML=Object.entries(categories).map(([key,label])=>{
-      const count=allWords.filter(w=>w.category===key).length;
-      return `<article class="category-card" data-category="${key}" role="button" tabindex="0">
-        <span>${esc(label)}</span>
-        <strong>${count}</strong>
-        <small>ဝေါဟာရ</small>
-      </article>`;
+    progressGrid.innerHTML = levels.map(level => {
+      const levelWords = allWords.filter(
+        w => (w.level || 'N1') === level
+      );
+
+      const levelLearned = levelWords.filter(
+        w => state.learned.includes(w.id)
+      ).length;
+
+      const percent = levelWords.length
+        ? Math.round(levelLearned / levelWords.length * 100)
+        : 0;
+
+      return `
+        <article class="level-progress-card">
+          <div class="level-progress-heading">
+            <strong>JLPT ${level}</strong>
+            <span>${percent}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${percent}%"></div>
+          </div>
+          <small>${levelLearned} / ${levelWords.length} ဝေါဟာရ လေ့လာပြီး</small>
+        </article>
+      `;
     }).join('');
   }
 }
