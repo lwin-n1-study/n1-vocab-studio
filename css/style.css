@@ -1607,3 +1607,90 @@ button:focus-visible,
     animation-duration: .01ms !important;
   }
 }
+/* =========================================
+   PREMIUM LAYERED SURFACE SYSTEM
+   Outer panel = lower elevation
+   Inner card  = higher elevation
+========================================= */
+
+/* Outer containers */
+.panel,
+.stat-card {
+  background: #f7f9fd;
+  border: 1px solid #e0e7f2;
+  box-shadow:
+    0 2px 4px rgba(25, 45, 80, .025),
+    0 7px 20px rgba(25, 45, 80, .045);
+}
+
+/* Inner cards — visibly raised */
+.panel .overview-progress,
+.panel .level-progress-card,
+.panel .feature-card,
+.panel .mini-word,
+.panel .word-row {
+  background: #ffffff;
+  border: 1px solid #dce5f3;
+  box-shadow:
+    0 2px 3px rgba(25, 45, 80, .035),
+    0 5px 12px rgba(25, 45, 80, .065),
+    0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+
+/* Feature cards — extra elevation */
+#view-level .level-features-panel {
+  background: #f5f8fd;
+  border-color: #dce5f2;
+  box-shadow: 0 5px 16px rgba(25, 45, 80, .06);
+}
+
+#view-level .feature-card {
+  border-color: #d7e1f1;
+  box-shadow:
+    0 3px 0 #e7edf7,
+    0 7px 15px rgba(25, 45, 80, .08);
+}
+
+/* Inner card interaction */
+@media (hover: hover) {
+  .panel .level-progress-card:hover,
+  .panel .mini-word:hover,
+  .panel .word-row:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(25, 45, 80, .12);
+  }
+}
+
+/* Dark mode — clear layer separation */
+.dark .panel,
+.dark .stat-card {
+  background: #17263d;
+  border-color: #30435f;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .16);
+}
+
+.dark .panel .overview-progress,
+.dark .panel .level-progress-card,
+.dark .panel .feature-card,
+.dark .panel .mini-word,
+.dark .panel .word-row {
+  background: #20334e;
+  border-color: #405675;
+  box-shadow:
+    0 3px 0 #17263b,
+    0 7px 15px rgba(0, 0, 0, .2);
+}
+
+.dark #view-level .level-features-panel {
+  background: #17263d;
+  border-color: #30435f;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .16);
+}
+
+.dark #view-level .feature-card {
+  background: #20334e;
+  border-color: #405675;
+  box-shadow:
+    0 3px 0 #17263b,
+    0 7px 15px rgba(0, 0, 0, .2);
+}
