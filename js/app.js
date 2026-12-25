@@ -144,17 +144,9 @@ const openLevel = level => {
   $('#levelDescription').textContent =
     'JLPT ' + level + ' အတွက် စာမေးပွဲပြင်ဆင်လေ့လာရန်။';
 
-  $('#levelVocabCount').textContent =
-    words().filter(w => (w.level || 'N1') === level).length;
-
   $('.level-pill').textContent = 'JLPT ' + level;
 
   openView('level');
-  $('#levelVocabCount').closest('.stat-card')?.addEventListener('click', () => {
-    $('#levelFilter').value = currentLevel;
-    openView('vocabulary');
-    renderWords();
-  });
 };
 $('#sidebar')?.addEventListener('click', e => {
   const button = e.target.closest('.nav-item[data-level]');
