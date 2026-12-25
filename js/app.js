@@ -49,11 +49,7 @@ $('#categorySummary')?.addEventListener('click', e => {
   
   const sort=$('#sortFilter')?.value||'default';
 
-  let list=words().filter(w=>
-    (part==='all'||w.part===part)&&
-    (category==='all'||w.category===category)&&
-    [w.kanji,w.kana,w.meaning,w.definition].join(' ').toLowerCase().includes(q)
-  );
+  let list=words().filter(w=>(level==='all'||(w.level||'N1')===level)&&(part==='all'||w.part===part)&&(category==='all'||w.category===category)&&[w.kanji,w.kana,w.meaning,w.definition].join(' ').toLowerCase().includes(q));
 
   if(sort==='kana')list.sort((a,b)=>a.kana.localeCompare(b.kana,'ja'));
   if(sort==='learned')list.sort((a,b)=>state.learned.includes(a.id)-state.learned.includes(b.id));
