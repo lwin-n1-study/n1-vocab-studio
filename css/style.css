@@ -300,3 +300,84 @@
 .dark .overview-progress > p {
   color: #a8b5ca;
 }
+/* ==============================
+   PREMIUM JLPT LEVEL PROGRESS
+============================== */
+
+.level-progress-grid {
+  gap: 14px;
+}
+
+.level-progress-card {
+  padding: 18px;
+  border-radius: 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.level-progress-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(23,43,77,.08);
+}
+
+.level-progress-heading {
+  margin-bottom: 15px;
+}
+
+.level-progress-heading strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.level-progress-heading span {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.level-progress-card .progress-track {
+  height: 8px;
+  background: #edf0f6;
+  border-radius: 20px;
+}
+
+.level-progress-card .progress-fill {
+  border-radius: 20px;
+  transition: width .5s ease;
+}
+
+.level-progress-card small {
+  display: block;
+  margin-top: 10px;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.dark .level-progress-card {
+  background: #192840;
+  border-color: #34445e;
+}
+
+.dark .level-progress-card .progress-track {
+  background: #34445e;
+}
+
+@media (max-width: 700px) {
+  .level-progress-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .level-progress-card {
+    padding: 14px;
+  }
+
+  .level-progress-heading strong {
+    font-size: 12px;
+  }
+
+  .level-progress-card small {
+    font-size: 9px;
+  }
+}
