@@ -1042,3 +1042,110 @@ body {
     font-size: 13px;
   }
 }
+/* BIGGER FONT — READABILITY UPDATE */
+
+body {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.nav-item {
+  font-size: 15px;
+}
+
+.breadcrumb {
+  font-size: 14px;
+}
+
+.subheading {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.panel-heading h2 {
+  font-size: 20px;
+}
+
+.quick-link b {
+  font-size: 15px;
+}
+
+.quick-link small {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.level-progress-heading strong {
+  font-size: 15px;
+}
+
+.level-progress-heading span {
+  font-size: 14px;
+}
+
+#view-dashboard .level-progress-card small {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#view-level .feature-card b {
+  font-size: 17px;
+}
+
+#view-level .feature-card small {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.primary-btn,
+.secondary-btn {
+  font-size: 15px;
+}
+
+.word-meaning {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.word-main small {
+  font-size: 14px;
+}
+
+.grammar-card p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
+
+  .welcome-row h1 {
+    font-size: 27px;
+  }
+
+  #view-level .feature-card b {
+    font-size: 16px;
+  }
+
+  #view-level .feature-card small {
+    font-size: 13px;
+  }
+
+  .quick-link b {
+    font-size: 14px;
+  }
+
+  .quick-link small {
+    font-size: 12px;
+  }
+
+  .word-meaning {
+    font-size: 14px;
+  }
+
+  .grammar-card p {
+    font-size: 14px;
+  }
+}
