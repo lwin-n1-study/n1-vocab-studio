@@ -51,6 +51,72 @@
         <section class="panel quick-panel"><div class="panel-heading"><div><p class="eyebrow">အမြန်စတင်ရန်</p><h2>လေ့ကျင့်ခန်းများ</h2></div></div><button class="quick-link" data-goto="flashcards"><span class="quick-icon">▤</span><span><b>ကတ်ဖြင့်လေ့လာရန်</b><small>ဖတ်ပုံနဲ့ အဓိပ္ပာယ်ကို ပြန်စစ်ပါ</small></span><i>→</i></button><button class="quick-link" data-goto="quiz"><span class="quick-icon purple">✓</span><span><b>မေးခွန်းဖြေဆိုရန်</b><small>သင်ယူထားတာကို စမ်းသပ်ပါ</small></span><i>→</i></button><button class="quick-link" data-goto="bookmarks"><span class="quick-icon gold">☆</span><span><b>သိမ်းထားသောစာလုံး</b><small>ခက်ခဲတဲ့စာလုံးတွေကို ပြန်ကြည့်ပါ</small></span><i>→</i></button></section></div>
         <section class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">စတင်လေ့လာရန်</p><h2>ရွေးချယ်ထားသော ဝေါဟာရများ</h2></div><button class="text-btn" data-goto="vocabulary">အားလုံးကြည့်ရန် →</button></div><div id="featuredWords" class="featured-grid"></div></section>
       </section>
+            <section class="view" id="view-level">
+        <button class="secondary-btn" data-goto="dashboard">← ပင်မစာမျက်နှာ</button>
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">JLPT LEVEL LEARNING CENTER</p>
+            <h1 id="levelTitle">JLPT N1</h1>
+            <p class="subheading" id="levelDescription">
+              ကိုယ်ရွေးချယ်ထားသော Level အတွက် စာမေးပွဲပြင်ဆင်လေ့လာရန်။
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue">文</div>
+            <div><span>Vocabulary</span><strong id="levelVocabCount">0</strong><small>ဝေါဟာရများ</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green">文</div>
+            <div><span>Grammar</span><strong>—</strong><small>သဒ္ဒါ</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon amber">漢</div>
+            <div><span>Kanji</span><strong>—</strong><small>ခန်းဂျီး</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon violet">◎</div>
+            <div><span>Progress</span><strong>0%</strong><small>လေ့လာမှုတိုးတက်မှု</small></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">LEARNING</p><h2>လေ့လာရန်</h2></div></div>
+            <button class="quick-link" data-goto="vocabulary">
+              <span class="quick-icon">文</span>
+              <span><b>Vocabulary</b><small>ဝေါဟာရများ လေ့လာရန်</small></span><i>→</i>
+            </button>
+            <button class="quick-link">
+              <span class="quick-icon purple">文</span>
+              <span><b>Grammar</b><small>သဒ္ဒါ လေ့လာရန်</small></span><i>→</i>
+            </button>
+            <button class="quick-link">
+              <span class="quick-icon gold">漢</span>
+              <span><b>Kanji</b><small>ခန်းဂျီး လေ့လာရန်</small></span><i>→</i>
+            </button>
+            <button class="quick-link">
+              <span class="quick-icon">読</span>
+              <span><b>Reading</b><small>စာဖတ်လေ့ကျင့်ရန်</small></span><i>→</i>
+            </button>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">EXAM PRACTICE</p><h2>စာမေးပွဲလေ့ကျင့်ရန်</h2></div></div>
+            <button class="quick-link">
+              <span class="quick-icon purple">✓</span>
+              <span><b>Mock Test</b><small>စာမေးပွဲပုံစံ စမ်းသပ်ရန်</small></span><i>→</i>
+            </button>
+            <button class="quick-link">
+              <span class="quick-icon gold">↻</span>
+              <span><b>Review</b><small>မမှတ်မိသေးသောအရာများ ပြန်လေ့လာရန်</small></span><i>→</i>
+            </button>
+          </section>
+        </div>
+      </section>
       <section class="view" id="view-vocabulary"> <button class="secondary-btn" data-goto="dashboard">← ပင်မစာမျက်နှာ</button><div class="page-heading"><div><p class="eyebrow">ဝေါဟာရစုစည်းမှု</p><h1>ဝေါဟာရစာရင်း</h1><p class="subheading">ဂျပန်စာလုံး၊ ဖတ်ပုံ၊ မြန်မာအဓိပ္ပာယ်တို့ဖြင့် ရှာဖွေလေ့လာပါ။</p></div><button class="primary-btn" id="addWordBtn">＋ စာလုံးအသစ်ထည့်ရန်</button></div><div class="filter-bar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="漢字၊ ひらがな၊ မြန်မာအဓိပ္ပာယ်ဖြင့် ရှာရန်..."></label><select id="partFilter" aria-label="品詞 စစ်ထုတ်ရန်"><option value="all">品詞 အားလုံး</option><option value="名詞">名詞 (နာမ်)</option><option value="動詞">動詞 (ကြိယာ)</option><option value="形容詞">形容詞 (နာမဝိသေသန)</option><option value="副詞">副詞 (ကြိယာဝိသေသန)</option></select><select id="levelFilter" aria-label="JLPT Level စစ်ထုတ်ရန်">
   <option value="all">JLPT Level အားလုံး</option>
   <option value="N5">JLPT N5</option>
