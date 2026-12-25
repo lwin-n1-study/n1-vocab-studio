@@ -674,3 +674,222 @@
 #view-dashboard:not(.active) {
   display: none !important;
 }
+
+/* =====================================
+   N-LEVEL FEATURE CARDS
+   Premium Design System
+===================================== */
+
+#view-level .level-features-panel {
+  margin-top: 4px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 8px 28px rgba(23, 43, 77, .045);
+}
+
+#view-level .level-features-panel .panel-heading {
+  margin-bottom: 22px;
+}
+
+#view-level .level-features-panel .panel-heading h2 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+#view-level .level-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+#view-level .feature-card {
+  --feature-color: #4268df;
+  --feature-bg: #edf2ff;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 158px;
+  padding: 18px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+
+  transition: transform .2s ease,
+              border-color .2s ease,
+              box-shadow .2s ease;
+}
+
+#view-level .feature-card .quick-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--feature-bg);
+  color: var(--feature-color);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+#view-level .feature-card > span:nth-child(2) {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding-right: 8px;
+}
+
+#view-level .feature-card b {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+#view-level .feature-card small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+#view-level .feature-card > i {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  color: var(--feature-color);
+  font-size: 17px;
+  font-style: normal;
+}
+
+/* Feature colors */
+
+#view-level .feature-vocabulary {
+  --feature-color: #4268df;
+  --feature-bg: #edf2ff;
+}
+
+#view-level .feature-grammar {
+  --feature-color: #8967d7;
+  --feature-bg: #f2edff;
+}
+
+#view-level .feature-kanji {
+  --feature-color: #d59a27;
+  --feature-bg: #fff5df;
+}
+
+#view-level .feature-reading {
+  --feature-color: #159b91;
+  --feature-bg: #e6f7f5;
+}
+
+#view-level .feature-mocktest {
+  --feature-color: #df6680;
+  --feature-bg: #fff0f3;
+}
+
+#view-level .feature-smartreview {
+  --feature-color: #168b69;
+  --feature-bg: #e8f7f1;
+}
+
+/* Hover and focus */
+
+@media (hover: hover) {
+  #view-level .feature-card:not(:disabled):hover {
+    transform: translateY(-4px);
+    border-color: var(--feature-color);
+    box-shadow: 0 12px 26px rgba(23, 43, 77, .09);
+  }
+}
+
+#view-level .feature-card:not(:disabled):active {
+  transform: scale(.98);
+}
+
+#view-level .feature-card:focus-visible {
+  outline: 3px solid var(--feature-color);
+  outline-offset: 3px;
+}
+
+#view-level .feature-card:disabled {
+  cursor: not-allowed;
+  opacity: .62;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+  #view-level .level-features-panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  #view-level .level-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  #view-level .feature-card {
+    min-height: 145px;
+    padding: 14px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  #view-level .feature-card .quick-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  #view-level .feature-card b {
+    font-size: 12px;
+  }
+
+  #view-level .feature-card small {
+    font-size: 9px;
+  }
+}
+
+/* Dark mode */
+
+.dark #view-level .level-features-panel {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.dark #view-level .feature-card {
+  background: #192840;
+  border-color: #34445e;
+}
+
+.dark #view-level .feature-card b {
+  color: #e9eef8;
+}
+
+.dark #view-level .feature-card small {
+  color: #a8b5ca;
+}
+
+.dark #view-level .feature-card:not(:disabled):hover {
+  border-color: var(--feature-color);
+}
