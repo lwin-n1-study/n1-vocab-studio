@@ -7,6 +7,103 @@
  console.log('Business words:', base.filter(w=>w.category==='business'));
   const words=()=>[...base.map(w=>({...w,...(state.edits[w.id]||{})})),...state.custom];
   const save=()=>localStorage.setItem(STORE,JSON.stringify(state));
+ // ==============================
+// DAILY GOAL & RECENT LEARNING
+// ==============================
+
+const DAILY_GOAL = 20;
+
+state.dailyActivity ||= {};
+state.recentLearning ||= [];
+
+const getTodayKey = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+};
+
+function trackLearning(wordId, learned) {
+  const today = getTodayKey();
+
+  state.dailyActivity[today] ||= [];
+
+  if (learned) {
+    if (!state.dailyActivity[today].includes(wordId)) {
+      state.dailyActivity[today].push(wordId);
+    }
+
+    state.recentLearning = [
+      {
+        id: wordId,
+        date: today,
+        time: Date.now()
+      },
+      ...state.recentLearning.filter(item => item.id !== wordId)
+    ].slice(0, 20);
+
+  } else {
+    state.dailyActivity[today] =
+      state.dailyActivity[today].filter(id => id !== wordId);
+
+    state.recentLearning =
+      state.recentLearning.filter(item => item.id !== wordId);
+  }
+
+  save();
+}
+
+function renderDailyGoal() {
+  const container = $('#dailyGoal');
+  if (!container) return;
+
+  const today = getTodayKey();
+  const learned = state.dailyActivity[today]?.length || 0;
+  const percent = Math.min(
+    100,
+    Math.round(learned / DAILY_GOAL * 100)
+  );
+
+  container.innerHTML = `
+    <div class="daily-goal-info">
+      <strong>${learned} / ${DAILY_GOAL}</strong>
+      <span>${percent}%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" style="width:${percent}%"></div>
+    </div>
+    <p>
+      ${learned >= DAILY_GOAL
+        ? '🎉 ဒီနေ့ရဲ့ ရည်မှန်းချက် ပြည့်မီပါပြီ။'
+        : `ဒီနေ့ ရည်မှန်းချက်ပြည့်ရန် ${DAILY_GOAL - learned} လုံး ကျန်ပါသေးသည်။`}
+    </p>
+  `;
+}
+
+function renderRecentLearning() {
+  const container = $('#recentLearning');
+  if (!container) return;
+
+  const recent = state.recentLearning
+    .map(item => ({
+      ...item,
+      word: words().find(w => w.id === item.id)
+    }))
+    .filter(item => item.word)
+    .slice(0, 5);
+
+  container.innerHTML = recent.length
+    ? recent.map(item => `
+        <article class="mini-word">
+          <strong>${esc(item.word.kanji)}</strong>
+          <small>${esc(item.word.kana)}</small>
+          <p>${esc(item.word.meaning)}</p>
+        </article>
+      `).join('')
+    : '<p>လေ့လာမှုမှတ်တမ်း မရှိသေးပါ။</p>';
+}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let currentLevel = 'N1';
 
