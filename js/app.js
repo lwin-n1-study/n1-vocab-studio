@@ -390,19 +390,20 @@ function startWrongQuiz(){
  $$('.nav-item[data-view]').forEach(b =>
   b.addEventListener('click', () => openView(b.dataset.view))
 );
+
  $$('[data-goto]').forEach(b => {
   b.addEventListener('click', () => {
     const target = b.dataset.goto;
 
     if (target === 'vocabulary') {
-      $('#levelFilter').value = currentLevel;
       openView('vocabulary');
       renderWords();
     } else {
       openView(target);
     }
   });
-});$('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');$('#themeToggle').onclick=()=>{state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();};if(state.dark)document.body.classList.add('dark');
+});
+ $('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');$('#themeToggle').onclick=()=>{state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();};if(state.dark)document.body.classList.add('dark');
  $('#searchInput').addEventListener('input',renderWords);
 $('#partFilter').addEventListener('change',renderWords);
  $('#levelFilter')?.addEventListener('change',renderWords);
