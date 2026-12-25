@@ -144,7 +144,10 @@ const openLevel = level => {
   $('#levelDescription').textContent =
     'JLPT ' + level + ' အတွက် စာမေးပွဲပြင်ဆင်လေ့လာရန်။';
 
-  $('.level-pill').textContent = 'JLPT ' + level;
+  const levelPill = $('.level-pill');
+if (levelPill) {
+  levelPill.textContent = 'JLPT ' + level;
+}
 
   openView('level');
 };
