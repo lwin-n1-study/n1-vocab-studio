@@ -428,3 +428,237 @@
 .dark #dailyGoal .progress-track {
   background: #34445e;
 }
+/* =========================================
+   N1 VOCAB STUDIO — DASHBOARD REDESIGN
+   Scoped styles only. Existing functionality
+   and data remain unchanged.
+========================================= */
+
+#view-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Welcome */
+#view-dashboard .welcome-row {
+  margin-bottom: 2px;
+  align-items: center;
+}
+
+#view-dashboard .welcome-row h1 {
+  color: var(--ink);
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 750;
+  letter-spacing: -0.6px;
+  margin-bottom: 5px;
+}
+
+#view-dashboard .date-chip {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Dashboard cards */
+#view-dashboard .panel,
+#view-dashboard .stat-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(23, 43, 77, .045);
+  background: var(--card);
+}
+
+/* Overall progress */
+#view-dashboard .dashboard-overview-panel {
+  padding: 19px 21px;
+  border-radius: 17px;
+}
+
+#view-dashboard .overview-progress {
+  gap: 12px;
+}
+
+#view-dashboard #progressPercent {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--blue);
+}
+
+#view-dashboard .overview-progress-track {
+  height: 9px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--blue-light);
+}
+
+#view-dashboard .overview-progress-fill {
+  border-radius: 99px;
+}
+
+/* N5–N1 progress */
+#view-dashboard .level-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+}
+
+#view-dashboard .level-progress-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card);
+  box-shadow: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+#view-dashboard .level-progress-card:active {
+  transform: scale(.98);
+}
+
+#view-dashboard .level-progress-heading {
+  margin-bottom: 10px;
+  font-weight: 750;
+}
+
+#view-dashboard .level-progress-card .progress-track {
+  height: 7px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+#view-dashboard .level-progress-card .progress-fill {
+  border-radius: 99px;
+}
+
+/* Continue learning + Daily Goal */
+#view-dashboard .dashboard-grid {
+  gap: 14px;
+  align-items: stretch;
+}
+
+#view-dashboard .continue-panel,
+#view-dashboard .dashboard-grid > .panel {
+  min-width: 0;
+  border-radius: 16px;
+}
+
+#view-dashboard .continue-panel {
+  padding: 20px;
+}
+
+#view-dashboard .continue-content {
+  min-height: 125px;
+  gap: 14px;
+}
+
+#view-dashboard .continue-content h3 {
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+#view-dashboard #continueLearningBtn {
+  border-radius: 11px;
+  font-weight: 700;
+  padding: 11px 17px;
+}
+
+/* Daily Goal */
+#view-dashboard #dailyGoal {
+  min-width: 0;
+}
+
+#view-dashboard .daily-goal-info {
+  gap: 10px;
+}
+
+/* Recent Learning */
+#view-dashboard #recentLearning {
+  gap: 12px;
+}
+
+#view-dashboard #recentLearning .mini-word {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--card);
+}
+
+/* Dashboard headings */
+#view-dashboard .panel-heading {
+  margin-bottom: 15px;
+}
+
+#view-dashboard .panel-heading h2 {
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -.2px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  #view-dashboard {
+    gap: 13px;
+  }
+
+  #view-dashboard .welcome-row h1 {
+    font-size: 21px;
+  }
+
+  #view-dashboard .dashboard-overview-panel {
+    padding: 16px;
+  }
+
+  #view-dashboard .level-progress-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #view-dashboard .level-progress-card {
+    padding: 12px;
+    border-radius: 13px;
+  }
+
+  #view-dashboard .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #view-dashboard .continue-panel {
+    padding: 16px;
+  }
+
+  #view-dashboard .continue-content {
+    min-height: 105px;
+  }
+
+  #view-dashboard .panel {
+    padding: 16px;
+  }
+
+  #view-dashboard .panel-heading {
+    margin-bottom: 12px;
+  }
+}
+
+/* Dark mode */
+.dark #view-dashboard .panel,
+.dark #view-dashboard .stat-card,
+.dark #view-dashboard .level-progress-card,
+.dark #view-dashboard #recentLearning .mini-word {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.dark #view-dashboard .date-chip {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--muted);
+}
