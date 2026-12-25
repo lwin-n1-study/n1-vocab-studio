@@ -130,7 +130,7 @@ const openView = name => {
     )
   );
 
-  $('#sidebar').classList.remove('open');
+  $('#sidebar')?.classList.remove('open');
 
    if (name === 'quiz') startQuiz();
   if (name === 'grammar') renderGrammar();
