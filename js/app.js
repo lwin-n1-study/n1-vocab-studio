@@ -44,6 +44,7 @@ $('#categorySummary')?.addEventListener('click', e => {
  function renderWords(){
   const q=($('#searchInput')?.value||'').trim().toLowerCase();
   const part=$('#partFilter')?.value||'all';
+  const level=$('#levelFilter')?.value||'all';
   const category=$('#categoryFilter')?.value||'all';
   
   const sort=$('#sortFilter')?.value||'default';
