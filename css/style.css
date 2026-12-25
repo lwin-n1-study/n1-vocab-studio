@@ -185,3 +185,118 @@
     padding: 15px;
   }
 }
+/* ==============================
+   PREMIUM DASHBOARD OVERVIEW
+============================== */
+
+.dashboard-overview-panel {
+  margin-bottom: 20px;
+  padding: 26px;
+}
+
+.dashboard-overview-panel .panel-heading {
+  margin-bottom: 22px;
+}
+
+.overview-progress {
+  background: linear-gradient(120deg, #f3f6ff, #f8faff);
+  border: 1px solid #e5ebff;
+  border-radius: 14px;
+  padding: 23px;
+}
+
+.overview-progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.overview-progress-info span {
+  color: #8491aa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.overview-progress-info h3 {
+  color: #3158ce;
+  font-size: 38px;
+  margin: 5px 0 0;
+  font-weight: 800;
+}
+
+.overview-progress-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  background: #e4ebff;
+  color: #4268df;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+
+.overview-progress-track {
+  height: 11px;
+  background: #e1e7f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.overview-progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #4268df, #8298f5);
+  border-radius: 20px;
+  transition: width .6s ease;
+}
+
+.overview-progress > p {
+  color: #778399;
+  font-size: 11px;
+  margin: 13px 0 0;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  .dashboard-overview-panel {
+    padding: 18px;
+  }
+
+  .overview-progress {
+    padding: 18px;
+  }
+
+  .overview-progress-info h3 {
+    font-size: 32px;
+  }
+
+  .overview-progress-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 25px;
+  }
+}
+
+.dark .overview-progress {
+  background: linear-gradient(120deg, #1d304d, #203450);
+  border-color: #344967;
+}
+
+.dark .overview-progress-info h3 {
+  color: #91aaff;
+}
+
+.dark .overview-progress-icon {
+  background: #2b4165;
+  color: #a8bbff;
+}
+
+.dark .overview-progress-track {
+  background: #34445e;
+}
+
+.dark .overview-progress > p {
+  color: #a8b5ca;
+}
