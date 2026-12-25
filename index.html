@@ -46,45 +46,134 @@
     <main class="main-content" id="top">
       <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="မီနူးဖွင့်ရန်">☰</button><div class="breadcrumb">လေ့လာရေးနေရာ <span>/</span> <b id="pageCrumb">ပင်မစာမျက်နှာ</b></div><div class="top-actions"><span class="level-pill">JLPT N1</span><span class="avatar">学</span></div></header>
       
+
 <section class="view active" id="view-dashboard">
 
-  <div class="welcome-row">
-    <div>
-      <p class="eyebrow">JLPT LEARNING PLATFORM</p>
-      <h1>တစ်နေ့ထက်တစ်နေ့ <span>တိုးတက်လာပါစေ။</span></h1>
-      <p class="subheading">JLPT N5 မှ N1 အထိ စနစ်တကျ လေ့လာပြင်ဆင်လိုက်ပါ။</p>
-    </div>
-    <div class="date-chip" id="todayDate"></div>
-  </div>
+  <!-- WELCOME HERO -->
+  <section class="dashboard-hero">
 
-  
-<section class="panel dashboard-overview-panel">
-  <div class="panel-heading">
-    <div>
-      <p class="eyebrow">YOUR LEARNING JOURNEY</p>
-      <h2>စုစုပေါင်း လေ့လာမှုတိုးတက်နှုန်း</h2>
-      <p class="subheading">
-        သင်၏ JLPT လေ့လာမှုတိုးတက်မှု အခြေအနေ
-      </p>
-    </div>
-  </div>
-
-  <div class="overview-progress">
-    <div class="overview-progress-info">
-      <div>
-        <span>OVERALL PROGRESS</span>
-        <h3 id="progressPercent">0%</h3>
+    <div class="dashboard-welcome">
+      <div class="dashboard-brand">
+        <span class="dashboard-brand-icon">学</span>
+        <div>
+          <strong>N1 Vocab Studio</strong>
+          <small>Your JLPT Learning Space</small>
+        </div>
       </div>
-      <div class="overview-progress-icon">◎</div>
+
+      <div class="dashboard-welcome-text">
+        <h1>おかえりなさい！</h1>
+        <p>ဒီနေ့လည်း အတူတူလေ့လာကြမယ်။</p>
+      </div>
+
+      <div class="dashboard-progress-card">
+        <div class="dashboard-progress-heading">
+          <span>Learning Progress</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="dashboard-progress-track">
+          <div class="dashboard-progress-fill"
+               id="overallProgressBar"></div>
+        </div>
+      </div>
+
+      <!-- REAL USER STATISTICS -->
+      <div class="dashboard-stats">
+
+        <div class="dashboard-stat">
+          <span class="dashboard-stat-icon">📖</span>
+          <strong id="dashboardLearnedWords">0</strong>
+          <small>Words</small>
+        </div>
+
+        <div class="dashboard-stat">
+          <span class="dashboard-stat-icon">◷</span>
+          <strong id="dashboardStudyTime">—</strong>
+          <small>Study Time</small>
+        </div>
+
+        <div class="dashboard-stat">
+          <span class="dashboard-stat-icon">🔥</span>
+          <strong id="dashboardStreak">—</strong>
+          <small>Day Streak</small>
+        </div>
+
+      </div>
+
+      <!-- CONTINUE LEARNING -->
+      <div class="dashboard-continue">
+        <div class="dashboard-continue-icon">📚</div>
+        <div class="dashboard-continue-info">
+          <strong>Continue Learning</strong>
+          <small>ဆက်လက်လေ့လာရန်</small>
+        </div>
+        <button class="dashboard-continue-btn"
+                id="continueLearningBtn"
+                data-level="N1">
+          →
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUICK ACCESS -->
+  <section class="dashboard-quick-section">
+
+    <div class="dashboard-section-heading">
+      <h2>Quick Access</h2>
+      <p>သင်ယူမှုအတွက် အမြန်ဝင်ရောက်ရန်</p>
     </div>
 
-    <div class="overview-progress-track">
-      <div class="overview-progress-fill" id="overallProgressBar"></div>
-    </div>
+    <div class="dashboard-quick-grid">
 
-    <p>ဆက်လက်လေ့လာပြီး သင်၏တိုးတက်မှုကို မြှင့်တင်လိုက်ပါ။</p>
-  </div>
+      <button class="dashboard-quick-card quick-smart-review"
+              data-dashboard-action="smart-review">
+        <span class="dashboard-quick-icon">↻</span>
+        <strong>Smart Review</strong>
+        <small>ပြန်လည်လေ့ကျင့်ရန်</small>
+      </button>
+
+      <button class="dashboard-quick-card quick-weakness"
+              data-dashboard-action="weakness">
+        <span class="dashboard-quick-icon">◎</span>
+        <strong>Weakness Check</strong>
+        <small>အားနည်းချက် စစ်ဆေးရန်</small>
+      </button>
+
+      <button class="dashboard-quick-card quick-progress"
+              data-dashboard-action="progress">
+        <span class="dashboard-quick-icon">▥</span>
+        <strong>My Progress</strong>
+        <small>တိုးတက်မှု ကြည့်ရန်</small>
+      </button>
+
+      <button class="dashboard-quick-card quick-practice"
+              data-dashboard-action="practice">
+        <span class="dashboard-quick-icon">✓</span>
+        <strong>Practice Test</strong>
+        <small>စာမေးပွဲ လေ့ကျင့်ရန်</small>
+      </button>
+
+      <button class="dashboard-quick-card quick-bookmarks"
+              data-dashboard-action="bookmarks">
+        <span class="dashboard-quick-icon">★</span>
+        <strong>My Bookmarks</strong>
+        <small>သိမ်းထားသော စာလုံးများ</small>
+      </button>
+
+      <button class="dashboard-quick-card quick-history"
+              data-dashboard-action="history">
+        <span class="dashboard-quick-icon">◷</span>
+        <strong>Study History</strong>
+        <small>လေ့လာမှု မှတ်တမ်း</small>
+      </button>
+
+    </div>
+  </section>
+
 </section>
+
 
    
   <section class="panel">
