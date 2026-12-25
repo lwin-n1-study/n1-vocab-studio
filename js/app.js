@@ -393,7 +393,10 @@ function startWrongQuiz(){
   showQuiz();
 }
 {quizDeck=[...words()].sort(()=>Math.random()-.5);quizIndex=0;quizScore=0;quizWrong=[];showQuiz();}function showQuiz(){if(!quizDeck.length)return;quizLocked=false;const w=quizDeck[quizIndex];$('#quizPosition').textContent=`မေးခွန်း ${quizIndex+1} / ${quizDeck.length}`;$('#quizProgressBar').style.width=(quizIndex/quizDeck.length*100)+'%';$('#quizKanji').textContent=w.kanji;$('#quizKana').textContent=w.kana;$('#quizFeedback').textContent='';$('#nextQuiz').disabled=true;const others=words().filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3);const opts=[w,...others].sort(()=>Math.random()-.5);$('#quizOptions').innerHTML=opts.map(o=>`<button class="quiz-option" data-answer="${esc(o.id)}">${esc(o.meaning)}</button>`).join('');$$('.quiz-option').forEach(b=>b.onclick=()=>{if(quizLocked)return;quizLocked=true;const correct=b.dataset.answer===w.id;if(correct)quizScore++;else quizWrong.push(w);$$('.quiz-option').forEach(x=>{x.disabled=true;if(x.dataset.answer===w.id)x.classList.add('correct');else if(x===b)x.classList.add('wrong');});$('#quizFeedback').textContent=correct?'မှန်ပါတယ်။ ကောင်းပါတယ်!':'မမှန်သေးပါ။ မှန်ကန်တဲ့အဖြေကို အစိမ်းရောင်နဲ့ ပြထားပါတယ်။';$('#nextQuiz').disabled=false;$('#nextQuiz').textContent=quizIndex===quizDeck.length-1?`ရလဒ်ကြည့်ရန် (${quizScore}/${quizDeck.length})`:'နောက်မေးခွန်း →';});}
- $$('.nav-item').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));$$('[data-goto]').forEach(b => {
+ $$('.nav-item[data-view]').forEach(b =>
+  b.addEventListener('click', () => openView(b.dataset.view))
+);
+ $$('[data-goto]').forEach(b => {
   b.addEventListener('click', () => {
     const target = b.dataset.goto;
 
