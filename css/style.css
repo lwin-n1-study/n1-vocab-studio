@@ -1193,3 +1193,96 @@ body {
     font-size: 13px;
   }
 }
+/* =====================================
+   GLOBAL TEXT READABILITY — FINAL TUNING
+===================================== */
+
+/* General reading text */
+body {
+  font-size: 17px;
+}
+
+/* Dashboard descriptions and information */
+.subheading,
+.quick-link small,
+#view-dashboard .level-progress-card small,
+#dailyGoal > p,
+.overview-progress > p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Feature descriptions */
+#view-level .feature-card small {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Vocabulary list — Myanmar meaning */
+.word-meaning {
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+/* Vocabulary detail popup */
+.detail-meaning {
+  font-size: 20px;
+  line-height: 1.9;
+}
+
+.detail-section p {
+  font-size: 16px;
+  line-height: 2;
+}
+
+.detail-section h3 {
+  font-size: 14px;
+}
+
+.example-item .my {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Vocabulary pronunciation */
+.word-main small {
+  font-size: 14px;
+}
+
+/* Grammar explanations */
+.grammar-card p {
+  font-size: 16px;
+  line-height: 2;
+}
+
+/* Other learning text */
+.quiz-option,
+.quiz-feedback,
+.flash-answer,
+.empty-state {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+@media (max-width: 700px) {
+  .word-meaning {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .detail-meaning {
+    font-size: 19px;
+  }
+
+  .detail-section p {
+    font-size: 16px;
+  }
+
+  .example-item .my {
+    font-size: 15px;
+  }
+
+  .grammar-card p {
+    font-size: 15px;
+  }
+}
