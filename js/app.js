@@ -132,7 +132,18 @@ $('#categorySummary')?.addEventListener('click', e => {
     }).join('');
   }
 }
- function renderFeatured(){$('#featuredWords').innerHTML=words().slice(0,3).map(w=>`<article class="mini-word" data-id="${esc(w.id)}"><strong>${esc(w.kanji)}</strong><small>${esc(w.kana)}</small><p>${esc(w.meaning)}</p></article>`).join('');}
+function renderFeatured(){
+  const container = $('#featuredWords');
+  if (!container) return;
+
+  container.innerHTML = words().slice(0,3).map(w=>`
+    <article class="mini-word" data-id="${esc(w.id)}">
+      <strong>${esc(w.kanji)}</strong>
+      <small>${esc(w.kana)}</small>
+      <p>${esc(w.meaning)}</p>
+    </article>
+  `).join('');
+}
  let flashIndex=0,flashShown=false,flashDeck=[];function renderFlash(){flashDeck=words();if(!flashDeck.length)return;flashIndex=Math.min(flashIndex,flashDeck.length-1);const w=flashDeck[flashIndex];$('#flashKanji').textContent=w.kanji;$('#flashAnswer').hidden=!flashShown;$('#flashAnswer').textContent=w.kana+' · '+w.meaning;$('#flashHint').textContent=flashShown?'ဖတ်ပုံနှင့် အဓိပ္ပာယ်':'အဖြေကို စဉ်းစားပြီး ကတ်ကိုနှိပ်ပါ';$('#flashPosition').textContent=(flashIndex+1)+' / '+flashDeck.length;}
  let quizIndex=0,quizDeck=[],quizLocked=false,quizScore=0,quizWrong=[];function startQuiz(){
   quizDeck=[...words()].sort(()=>Math.random()-.5);
