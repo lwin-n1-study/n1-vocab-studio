@@ -1788,3 +1788,407 @@ body:not(.dark) .overview-progress > p,
 body:not(.dark) .grammar-card p {
   color: #596579 !important;
 }
+
+/* =========================================
+   N1 VOCAB STUDIO — NEW DASHBOARD
+   Scoped styles only
+========================================= */
+
+#view-dashboard.active {
+  display: block !important;
+}
+
+/* Main Hero */
+#view-dashboard .dashboard-hero {
+  background: #101D35;
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+#view-dashboard .dashboard-welcome {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+#view-dashboard .dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#view-dashboard .dashboard-brand-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #233B5D;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+#view-dashboard .dashboard-brand strong,
+#view-dashboard .dashboard-brand small {
+  display: block;
+}
+
+#view-dashboard .dashboard-brand strong {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+#view-dashboard .dashboard-brand small {
+  color: #b7c5da;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+#view-dashboard .dashboard-welcome-text {
+  margin: 24px 0 20px;
+}
+
+#view-dashboard .dashboard-welcome-text h1 {
+  margin: 0 0 7px;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+#view-dashboard .dashboard-welcome-text p {
+  margin: 0;
+  color: #c3cee0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Learning Progress */
+#view-dashboard .dashboard-progress-card {
+  background: #1B3355;
+  border: 1px solid #304968;
+  border-radius: 13px;
+  padding: 16px;
+}
+
+#view-dashboard .dashboard-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 11px;
+  color: #e5edf8;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#view-dashboard .dashboard-progress-heading strong {
+  color: #93c5fd;
+  font-size: 18px;
+}
+
+#view-dashboard .dashboard-progress-track {
+  height: 8px;
+  background: #344b68;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#view-dashboard .dashboard-progress-fill {
+  width: 0;
+  height: 100%;
+  background: #60A5FA;
+  border-radius: inherit;
+  transition: width .5s ease;
+}
+
+/* Three Statistics */
+#view-dashboard .dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 13px;
+}
+
+#view-dashboard .dashboard-stat {
+  min-width: 0;
+  background: #1B3355;
+  border: 1px solid #304968;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+#view-dashboard .dashboard-stat-icon {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+#view-dashboard .dashboard-stat strong {
+  display: block;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+#view-dashboard .dashboard-stat small {
+  display: block;
+  color: #bdcbe0;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* Continue Learning */
+#view-dashboard .dashboard-continue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 13px;
+  padding: 13px;
+  background: #233B5D;
+  border: 1px solid #3a5577;
+  border-radius: 13px;
+}
+
+#view-dashboard .dashboard-continue-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #304d70;
+  border-radius: 11px;
+  font-size: 20px;
+}
+
+#view-dashboard .dashboard-continue-info {
+  flex: 1;
+  min-width: 0;
+}
+
+#view-dashboard .dashboard-continue-info strong,
+#view-dashboard .dashboard-continue-info small {
+  display: block;
+}
+
+#view-dashboard .dashboard-continue-info strong {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+#view-dashboard .dashboard-continue-info small {
+  color: #c3cee0;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+#view-dashboard .dashboard-continue-btn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #60A5FA;
+  color: #101D35;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Quick Access */
+#view-dashboard .dashboard-quick-section {
+  margin-top: 22px;
+}
+
+#view-dashboard .dashboard-section-heading {
+  margin-bottom: 14px;
+}
+
+#view-dashboard .dashboard-section-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+#view-dashboard .dashboard-section-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#view-dashboard .dashboard-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+#view-dashboard .dashboard-quick-card {
+  --quick-color: #2563EB;
+  --quick-bg: #EFF6FF;
+
+  min-width: 0;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  padding: 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(23,43,77,.045);
+  transition: transform .18s ease, box-shadow .18s ease,
+              border-color .18s ease;
+}
+
+#view-dashboard .dashboard-quick-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--quick-bg);
+  color: var(--quick-color);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+#view-dashboard .dashboard-quick-card strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+#view-dashboard .dashboard-quick-card small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Semantic Feature Colors */
+#view-dashboard .quick-smart-review {
+  --quick-color: #7C3AED;
+  --quick-bg: #F3E8FF;
+}
+
+#view-dashboard .quick-weakness {
+  --quick-color: #DC2626;
+  --quick-bg: #FEE2E2;
+}
+
+#view-dashboard .quick-progress {
+  --quick-color: #059669;
+  --quick-bg: #D1FAE5;
+}
+
+#view-dashboard .quick-practice {
+  --quick-color: #2563EB;
+  --quick-bg: #DBEAFE;
+}
+
+#view-dashboard .quick-bookmarks {
+  --quick-color: #D97706;
+  --quick-bg: #FEF3C7;
+}
+
+#view-dashboard .quick-history {
+  --quick-color: #0891B2;
+  --quick-bg: #CFFAFE;
+}
+
+/* Hover and Focus */
+@media (hover: hover) {
+  #view-dashboard .dashboard-quick-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--quick-color);
+    box-shadow: 0 9px 20px rgba(23,43,77,.09);
+  }
+}
+
+#view-dashboard .dashboard-quick-card:focus-visible,
+#view-dashboard .dashboard-continue-btn:focus-visible {
+  outline: 3px solid #60A5FA;
+  outline-offset: 3px;
+}
+
+/* Dark Mode */
+.dark #view-dashboard .dashboard-section-heading h2 {
+  color: #e9eef8;
+}
+
+.dark #view-dashboard .dashboard-quick-card {
+  background: #192840;
+  border-color: #34445e;
+}
+
+.dark #view-dashboard .dashboard-quick-card strong {
+  color: #e9eef8;
+}
+
+.dark #view-dashboard .dashboard-quick-card small {
+  color: #b8c5d8;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  #view-dashboard .dashboard-hero {
+    padding: 17px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+  }
+
+  #view-dashboard .dashboard-welcome-text {
+    margin: 19px 0 16px;
+  }
+
+  #view-dashboard .dashboard-welcome-text h1 {
+    font-size: 23px;
+  }
+
+  #view-dashboard .dashboard-welcome-text p {
+    font-size: 13px;
+  }
+
+  #view-dashboard .dashboard-stats {
+    gap: 7px;
+  }
+
+  #view-dashboard .dashboard-stat {
+    padding: 10px 8px;
+  }
+
+  #view-dashboard .dashboard-stat strong {
+    font-size: 18px;
+  }
+
+  #view-dashboard .dashboard-stat small {
+    font-size: 10px;
+  }
+
+  #view-dashboard .dashboard-quick-grid {
+    gap: 9px;
+  }
+
+  #view-dashboard .dashboard-quick-card {
+    min-height: 108px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  #view-dashboard .dashboard-quick-card strong {
+    font-size: 13px;
+  }
+
+  #view-dashboard .dashboard-quick-card small {
+    font-size: 10px;
+  }
+}
