@@ -116,6 +116,47 @@ $('#categorySummary')?.addEventListener('click', e => {
     ?list.map(row).join('')
     :'<div class="empty-state">ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ စာလုံး မတွေ့ပါ။</div>';
 }
+ 
+function renderGrammar() {
+  const container = $('#grammarList');
+  if (!container) return;
+
+  const query = ($('#grammarSearch')?.value || '')
+    .trim()
+    .toLowerCase();
+
+  const grammar = window.N1_GRAMMAR || [];
+
+  const list = grammar.filter(item =>
+    (item.level || '') === currentLevel &&
+    [
+      item.pattern,
+      item.meaning,
+      item.formation,
+      item.explanation
+    ].join(' ').toLowerCase().includes(query)
+  );
+
+  container.innerHTML = list.length
+    ? list.map(item => `
+        <article class="grammar-card">
+          <p class="eyebrow">${esc(item.level)} GRAMMAR</p>
+          <h3>${esc(item.pattern)}</h3>
+          <p class="grammar-meaning">${esc(item.meaning)}</p>
+          <p>${esc(item.formation)}</p>
+          <p>${esc(item.explanation)}</p>
+          ${(item.examples || []).map((example, index) => `
+            <div class="grammar-example">
+              <strong>ဥပမာ ${index + 1}</strong>
+              <p>${esc(example.jp)}</p>
+              <p>${esc(example.my)}</p>
+            </div>
+          `).join('')}
+        </article>
+      `).join('')
+    : '<div class="empty-state">ဒီ Level အတွက် သဒ္ဒါအချက်အလက် မရှိသေးပါ။</div>';
+}
+
  function renderBookmarks(){const list=words().filter(w=>state.bookmarks.includes(w.id));$('#bookmarkList').innerHTML=list.length?list.map(row).join(''):'<div class="empty-state">သိမ်းထားတဲ့ စာလုံး မရှိသေးပါ။ ဝေါဟာရစာရင်းမှ ☆ ကိုနှိပ်ပြီး သိမ်းနိုင်ပါတယ်။</div>';}
  function renderStats(){
   const allWords = words();
