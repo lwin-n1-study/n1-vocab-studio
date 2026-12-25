@@ -12,26 +12,37 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#top"><span class="brand-mark">N1</span><span><b>Vocab Studio</b><small>ဂျပန်စာ လေ့လာရေး</small></span></a>
-      <div class="side-label">လေ့လာရန်</div>
-      <nav class="main-nav" aria-label="အဓိက မီနူး">
-        <button class="nav-item active" data-view="dashboard"><span>◫</span> ပင်မစာမျက်နှာ</button>
-        <button class="nav-item" data-view="vocabulary"><span>文</span> ဝေါဟာရစာရင်း</button>
-        <button class="nav-item" data-view="flashcards"><span>▤</span> ကတ်ဖြင့်လေ့လာရန်</button>
-        <button class="nav-item" data-view="quiz"><span>✓</span> စမ်းသပ်လေ့ကျင့်ရန်</button>
-        <button class="nav-item" data-view="bookmarks"><span>☆</span> သိမ်းထားသောစာလုံး</button>
-      </nav>
-            <div class="side-label">JLPT LEVEL</div>
-      <nav class="main-nav level-nav" aria-label="JLPT Level">
-        <button class="nav-item" data-level="N5"><span>5</span> JLPT N5</button>
-        <button class="nav-item" data-level="N4"><span>4</span> JLPT N4</button>
-        <button class="nav-item" data-level="N3"><span>3</span> JLPT N3</button>
-        <button class="nav-item" data-level="N2"><span>2</span> JLPT N2</button>
-        <button class="nav-item" data-level="N1"><span>1</span> JLPT N1</button>
-      </nav>
-      <div class="sidebar-bottom"><div class="study-tip"><span class="tip-icon">✦</span><b>လေ့လာမှု အကြံပြုချက်</b><p>စာလုံးတစ်လုံးကို အဓိပ္ပာယ်မှတ်ရုံမက ဝါကျထဲမှာ ဘယ်လိုသုံးထားလဲ လေ့လာပါ။</p></div><button id="themeToggle" class="theme-toggle">☾ <span>အရောင်ပုံစံ ပြောင်းရန်</span></button></div>
-    </aside>
+ <aside class="sidebar" id="sidebar">
+  <a class="brand" href="#top">
+    <span class="brand-mark">N</span>
+    <span>
+      <b>Vocab Studio</b>
+      <small>ဂျပန်စာ လေ့လာရေး</small>
+    </span>
+  </a>
+
+  <div class="side-label">ပင်မ</div>
+  <nav class="main-nav" aria-label="ပင်မမီနူး">
+    <button class="nav-item active" data-view="dashboard">
+      <span>◫</span> ပင်မစာမျက်နှာ
+    </button>
+  </nav>
+
+  <div class="side-label">JLPT LEVEL</div>
+  <nav class="main-nav level-nav" aria-label="JLPT Level">
+    <button class="nav-item" data-level="N5"><span>5</span> JLPT N5</button>
+    <button class="nav-item" data-level="N4"><span>4</span> JLPT N4</button>
+    <button class="nav-item" data-level="N3"><span>3</span> JLPT N3</button>
+    <button class="nav-item" data-level="N2"><span>2</span> JLPT N2</button>
+    <button class="nav-item" data-level="N1"><span>1</span> JLPT N1</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button id="themeToggle" class="theme-toggle">
+      ☾ <span>အရောင်ပုံစံ ပြောင်းရန်</span>
+    </button>
+  </div>
+</aside>
     <main class="main-content" id="top">
       <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="မီနူးဖွင့်ရန်">☰</button><div class="breadcrumb">လေ့လာရေးနေရာ <span>/</span> <b id="pageCrumb">ပင်မစာမျက်နှာ</b></div><div class="top-actions"><span class="level-pill">JLPT N1</span><span class="avatar">学</span></div></header>
       <section class="view active" id="view-dashboard">
