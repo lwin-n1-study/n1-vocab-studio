@@ -670,3 +670,7 @@
 #view-dashboard.active {
   display: flex;
 }
+
+#view-dashboard:not(.active) {
+  display: none !important;
+}
