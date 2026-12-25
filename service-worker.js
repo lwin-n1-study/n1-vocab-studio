@@ -5,6 +5,7 @@ const APP_FILES = [
   './index.html',
   './css/style.css',
   './js/vocabulary.js',
+  './js/grammar.js',
   './js/app.js',
   './manifest.json',
   './icons/icon.svg',
