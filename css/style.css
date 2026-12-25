@@ -2192,3 +2192,30 @@ body:not(.dark) .grammar-card p {
     font-size: 10px;
   }
 }
+/* Main Dashboard: reduce spacing by 40% */
+
+#view-dashboard .dashboard-hero {
+  padding: 60%;
+}
+
+#view-dashboard .dashboard-stats {
+  gap: 60%;
+}
+
+#view-dashboard .dashboard-continue {
+  margin-top: 60%;
+  padding: 60%;
+}
+
+#view-dashboard .dashboard-quick-section {
+  margin-top: 60%;
+  gap: 60%;
+}
+
+#view-dashboard .dashboard-quick-grid {
+  gap: 60%;
+}
+
+#view-dashboard .dashboard-quick-card {
+  padding: 60%;
+}
