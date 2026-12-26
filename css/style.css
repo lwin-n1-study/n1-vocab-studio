@@ -2472,3 +2472,7 @@ body:not(.dark) .grammar-card p {
   background: var(--blue-light);
   border-color: var(--blue);
 }
+#vocabChapterGrid[hidden],
+#chapterVocabularyView[hidden] {
+  display: none !important;
+}
