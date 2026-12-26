@@ -405,10 +405,11 @@ function startWrongQuiz(){
   b.addEventListener('click', () => {
     const target = b.dataset.goto;
 
-    if (target === 'vocabulary') {
-      openView('vocabulary');
-      renderWords();
-    } else {
+  if (target === 'vocabulary') {
+  isChapterOpen = false;
+  openView('vocabulary');
+  renderWords();
+}  else {
       openView(target);
     }
   });
