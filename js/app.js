@@ -202,8 +202,8 @@ function renderChapterWords() {
   const start = (currentChapter - 1) * 50;
   const chapterWords = allLevelWords.slice(start, start + 50);
 
-  $('#vocabChapterGrid').hidden = true;
-  $('#chapterVocabularyView').hidden = false;
+  $('#vocabChapterGrid').style.display = 'none';
+$('#chapterVocabularyView').style.display = 'block';
   $('#chapterTitle').textContent = `Chapter ${currentChapter}`;
 
   $('#chapterWordList').innerHTML = chapterWords.length
