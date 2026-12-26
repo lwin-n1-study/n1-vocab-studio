@@ -2476,3 +2476,8 @@ body:not(.dark) .grammar-card p {
 #chapterVocabularyView[hidden] {
   display: none !important;
 }
+#levelFilter,
+#categoryFilter,
+#sortFilter {
+  display: none !important;
+}
