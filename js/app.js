@@ -192,12 +192,35 @@ $('#view-level')?.addEventListener('click', e => {
 
  
 let currentChapter = 1;
+let isChapterOpen = false;
+
+function renderChapterWords() {
+  const allLevelWords = words().filter(
+    w => (w.level || 'N1') === currentLevel
+  );
+
+  const start = (currentChapter - 1) * 50;
+  const chapterWords = allLevelWords.slice(start, start + 50);
+
+  $('#vocabChapterGrid').hidden = true;
+  $('#chapterVocabularyView').hidden = false;
+  $('#chapterTitle').textContent = `Chapter ${currentChapter}`;
+
+  $('#chapterWordList').innerHTML = chapterWords.length
+    ? chapterWords.map(row).join('')
+    : '<div class="empty-state">ဒီ Chapter မှာ ဝေါဟာရ မရှိသေးပါ။</div>';
+}
 
 function renderWords() {
   const grid = $('#vocabChapterGrid');
   const chapterView = $('#chapterVocabularyView');
 
   if (!grid || !chapterView) return;
+
+  if (isChapterOpen) {
+    renderChapterWords();
+    return;
+  }
 
   grid.hidden = false;
   chapterView.hidden = true;
@@ -209,34 +232,21 @@ function renderWords() {
   `).join('');
 }
 
-// Chapter တစ်ခုကို ဖွင့်ခြင်း
 $('#vocabChapterGrid')?.addEventListener('click', e => {
   const card = e.target.closest('[data-chapter]');
   if (!card) return;
 
   currentChapter = Number(card.dataset.chapter);
+  isChapterOpen = true;
 
-  const allLevelWords = words().filter(
-    w => (w.level || 'N1') === currentLevel
-  );
-
-  const start = (currentChapter - 1) * 50;
-  const chapterWords = allLevelWords.slice(start, start + 50);
-
-  $('#vocabChapterGrid').hidden = true;
-  $('#chapterVocabularyView').hidden = false;
-
-  $('#chapterTitle').textContent = `Chapter ${currentChapter}`;
-
-  $('#chapterWordList').innerHTML = chapterWords.length
-    ? chapterWords.map(row).join('')
-    : '<div class="empty-state">ဒီ Chapter မှာ ဝေါဟာရ မရှိသေးပါ။</div>';
+  renderChapterWords();
 });
 
-// Chapter List သို့ ပြန်သွားခြင်း
 $('#backToChapters')?.addEventListener('click', () => {
+  isChapterOpen = false;
   renderWords();
 });
+
 
  
 function renderGrammar() {
