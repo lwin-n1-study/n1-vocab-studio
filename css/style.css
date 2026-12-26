@@ -2481,3 +2481,10 @@ body:not(.dark) .grammar-card p {
 #sortFilter {
   display: none !important;
 }
+/* Hide Global Vocabulary Filters */
+#levelFilter,
+#categoryFilter,
+#sortFilter {
+  display: none !important;
+  visibility: hidden !important;
+}
