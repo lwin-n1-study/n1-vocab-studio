@@ -222,6 +222,9 @@ function renderWords() {
     return;
   }
 
+  grid.style.display = '';
+  chapterView.style.display = '';
+
   grid.hidden = false;
   chapterView.hidden = true;
 
