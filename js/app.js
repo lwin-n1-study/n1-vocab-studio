@@ -225,7 +225,9 @@ function renderChapterWords() {
   const grid = $('#vocabChapterGrid');
   const chapterView = $('#chapterVocabularyView');
 
- const allLevelWords = words(); 
+ const allLevelWords = words().filter(
+  w => (w.level || 'N1') === currentLevel
+);
 
   const start = (currentChapter - 1) * 50;
   const chapterWords = allLevelWords.slice(start, start + 50);
