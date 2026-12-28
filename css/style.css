@@ -2759,3 +2759,31 @@ body:not(.dark) .grammar-card p {
   margin: 2px 0 0 !important;
   line-height: 1.35 !important;
 }
+/* Vocabulary Study Status */
+.detail-study-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.study-status-btn {
+  height: 25px !important;
+  min-height: 25px !important;
+  padding: 0 8px !important;
+  border-radius: 7px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.study-status-btn.learning {
+  background: #e8f1ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.study-status-btn.mastered {
+  background: #e5f7ef;
+  color: #15965b;
+  border: 1px solid #bbebd1;
+}
