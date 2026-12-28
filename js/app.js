@@ -115,7 +115,19 @@ function renderRecentLearning() {
     : '<p>လေ့လာမှုမှတ်တမ်း မရှိသေးပါ။</p>';
 }
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let currentLevel = localStorage.getItem('lastStudiedLevel') || 'N1';
+const row = w => `
+  <article class="word-row" data-id="${esc(w.id)}">
+    <div class="word-main">
+      <strong>${esc(w.kanji)}</strong>
+      <small>${esc(w.kana)}</small>
+      <p>${esc(w.meaning)}</p>
+    </div>
+    <button type="button" data-bookmark="${esc(w.id)}">
+      ${state.bookmarks.includes(w.id) ? '★' : '☆'}
+    </button>
+  </article>
+`;
+ let currentLevel = localStorage.getItem('lastStudiedLevel') || 'N1';
 
 const openView = name => {
   $$('.view').forEach(v =>
