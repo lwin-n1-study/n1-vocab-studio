@@ -3,6 +3,7 @@
  const STORE='n1-vocab-studio-v1'; let state={bookmarks:[],learned:[],custom:[],dark:false};
  try{state={...state,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){}
    state.edits ||= {};
+ state.learning ||= [];
   const base=window.N1_VOCABULARY||[];
  console.log('Business words:', base.filter(w=>w.category==='business'));
   const words=()=>[...base.map(w=>({...w,...(state.edits[w.id]||{})})),...state.custom];
