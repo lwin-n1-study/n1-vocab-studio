@@ -556,7 +556,8 @@ function startWrongQuiz(){
   if (status === 'learning') state.learning.push(id);
   if (status === 'mastered') state.learned.push(id);
 
-  save();
+    save();
+  renderStats();
   detail(words().find(w => w.id === id));
 });
  document.addEventListener('click',e=>{const bm=e.target.closest('[data-bookmark]');if(bm){e.stopPropagation();const id=bm.dataset.bookmark;state.bookmarks=state.bookmarks.includes(id)?state.bookmarks.filter(x=>x!==id):[...state.bookmarks,id];save();renderWords();renderBookmarks();renderStats();return;}const item=e.target.closest('[data-id]');if(item){const w=words().find(x=>x.id===item.dataset.id);if(w)detail(w);}});
