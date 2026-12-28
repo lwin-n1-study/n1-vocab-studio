@@ -2678,3 +2678,62 @@ body:not(.dark) .grammar-card p {
     bottom: calc(12px + env(safe-area-inset-bottom));
   }
 }
+/* Full Screen Vocabulary Detail */
+#detailModal {
+  position: fixed !important;
+  inset: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  z-index: 1000 !important;
+  overscroll-behavior: contain;
+}
+
+#detailModal[hidden] {
+  display: none !important;
+}
+
+#detailModal .modal {
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 24px 18px 115px !important;
+}
+
+#detailModal .sticky-detail-back {
+  position: fixed !important;
+  left: 16px !important;
+  right: 16px !important;
+  bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+  width: auto !important;
+  min-height: 58px;
+  margin: 0 !important;
+  padding: 9px 14px;
+  border-radius: 14px;
+  z-index: 1010;
+  box-shadow: 0 6px 22px rgba(16,29,53,.28);
+}
+
+#detailModal .sticky-detail-back .back-btn-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 11px;
+  font-size: 22px;
+}
+
+#detailModal .sticky-detail-back .back-btn-text strong {
+  font-size: 13px;
+}
+
+#detailModal .sticky-detail-back .back-btn-text small {
+  font-size: 10px;
+}
