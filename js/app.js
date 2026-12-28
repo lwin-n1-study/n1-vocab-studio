@@ -165,9 +165,7 @@ if (continueCard) {
   continueCard.tabIndex = 0;
 
   continueCard.addEventListener('click', () => {
-    openLevel('N1');
-  });
-
+   openLevel(currentLevel);
   continueCard.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
