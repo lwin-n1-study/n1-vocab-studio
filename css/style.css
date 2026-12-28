@@ -2787,3 +2787,15 @@ body:not(.dark) .grammar-card p {
   color: #15965b;
   border: 1px solid #bbebd1;
 }
+/* Selected Study Status */
+.study-status-btn.learning.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
+}
+
+.study-status-btn.mastered.active {
+  background: #15965b !important;
+  color: #ffffff !important;
+  border-color: #15965b !important;
+}
