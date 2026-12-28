@@ -206,7 +206,23 @@ $('#view-level')?.addEventListener('click', e => {
 });
 
 
- 
+ const row = w => `
+  <article class="word-row" data-id="${esc(w.id)}">
+    <div class="word-main">
+      <strong>${esc(w.kanji)}</strong>
+      <small>${esc(w.kana)}</small>
+      <p class="word-meaning">${esc(w.meaning)}</p>
+    </div>
+    <button
+      class="row-bookmark"
+      type="button"
+      data-bookmark="${esc(w.id)}"
+      aria-label="Bookmark"
+    >
+      ${state.bookmarks.includes(w.id) ? '★' : '☆'}
+    </button>
+  </article>
+`;
 let currentChapter = 1;
 let isChapterOpen = false;
 
