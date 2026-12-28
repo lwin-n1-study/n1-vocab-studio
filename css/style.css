@@ -2768,8 +2768,8 @@ body:not(.dark) .grammar-card p {
 }
 
 .study-status-btn {
-  height: 25px !important;
-  min-height: 25px !important;
+  height: 55px !important;
+  min-height: 55px !important;
   padding: 0 8px !important;
   border-radius: 7px;
   font: inherit;
