@@ -176,7 +176,7 @@ function detail(w) {
 
     <div class="detail-study-status">
   <button type="button"
-    class="study-status-btn learning"
+    class="study-status-btn learning ${state.learning.includes(w.id) ? 'active' : ''}"
     data-study-status="learning"
     data-word-id="${esc(w.id)}">
     လေ့လာနေဆဲ
