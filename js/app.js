@@ -205,7 +205,13 @@ $('#view-level')?.addEventListener('click', e => {
   }
 });
 
-
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[c]));
  const row = w => `
   <article class="word-row" data-id="${esc(w.id)}">
     <div class="word-main">
