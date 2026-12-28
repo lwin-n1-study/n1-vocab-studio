@@ -157,9 +157,24 @@ $('#sidebar')?.addEventListener('click', e => {
 
   openLevel(button.dataset.level);
 });
- $('#continueLearningBtn')?.addEventListener('click', () => {
-  openLevel('N1');
-});
+ const continueCard = $('.dashboard-continue');
+
+if (continueCard) {
+  continueCard.style.cursor = 'pointer';
+  continueCard.setAttribute('role', 'button');
+  continueCard.tabIndex = 0;
+
+  continueCard.addEventListener('click', () => {
+    openLevel('N1');
+  });
+
+  continueCard.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLevel('N1');
+    }
+  });
+}
  
 // Dashboard Smart Review
 $('#view-dashboard')?.addEventListener('click', e => {
