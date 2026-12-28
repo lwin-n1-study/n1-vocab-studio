@@ -522,7 +522,13 @@ function startWrongQuiz(){
  $('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');$('#themeToggle').onclick=()=>{state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();};if(state.dark)document.body.classList.add('dark');
  
  document.addEventListener('click',e=>{const bm=e.target.closest('[data-bookmark]');if(bm){e.stopPropagation();const id=bm.dataset.bookmark;state.bookmarks=state.bookmarks.includes(id)?state.bookmarks.filter(x=>x!==id):[...state.bookmarks,id];save();renderWords();renderBookmarks();renderStats();return;}const item=e.target.closest('[data-id]');if(item){const w=words().find(x=>x.id===item.dataset.id);if(w)detail(w);}});
- $$('.modal-close').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).hidden=true);$$('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true;}));document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal-backdrop').forEach(m=>m.hidden=true);});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.modal-close[data-close]');
+  if (!b) return;
+
+  const modal = document.getElementById(b.dataset.close);
+  if (modal) modal.hidden = true;
+}); $$('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true;}));document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal-backdrop').forEach(m=>m.hidden=true);});
  $('#flashCard').onclick=()=>{flashShown=!flashShown;renderFlash();};$('#flashNext').onclick=()=>{flashIndex=(flashIndex+1)%words().length;flashShown=false;renderFlash();};$('#flashPrev').onclick=()=>{flashIndex=(flashIndex-1+words().length)%words().length;flashShown=false;renderFlash();};$('#flashShuffle').onclick=()=>{flashIndex=Math.floor(Math.random()*words().length);flashShown=false;renderFlash();};$('#nextQuiz').onclick=()=>{
   if(quizIndex<quizDeck.length-1){
     quizIndex++;
