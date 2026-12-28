@@ -127,6 +127,58 @@ const row = w => `
     </button>
   </article>
 `;
+ 
+function detail(w) {
+  const content = $('#detailContent');
+  if (!content || !w) return;
+
+  content.dataset.wordId = w.id;
+
+  content.innerHTML = `
+    <div class="detail-top">
+      <p class="eyebrow">JLPT ${esc(w.level || 'N1')} VOCABULARY</p>
+      <h2 id="detailKanji">${esc(w.kanji)}</h2>
+      <div class="detail-kana">${esc(w.kana)}</div>
+      <div class="detail-meaning">${esc(w.meaning)}</div>
+    </div>
+
+    <div class="detail-section">
+      <h3>日本語の説明</h3>
+      <p>${esc(w.definition || '')}</p>
+    </div>
+
+    <div class="detail-section">
+      <h3>Example Sentences</h3>
+      ${(w.examples || []).map((ex, i) => `
+        <div class="example-item">
+          <strong>ဥပမာ ${i + 1}</strong>
+          <p class="jp">${esc(ex.jp)}</p>
+          <p class="my">${esc(ex.my)}</p>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="detail-section">
+      <h3>類義語 · ဆင်တူစကားလုံး</h3>
+      <p>${(w.synonyms || []).map(esc).join('、') || 'မရှိသေးပါ'}</p>
+    </div>
+
+    <div class="detail-section">
+      <h3>対義語 · ဆန့်ကျင်ဘက်စကားလုံး</h3>
+      <p>${(w.antonyms || []).map(esc).join('、') || 'မရှိသေးပါ'}</p>
+    </div>
+
+    <div class="detail-section">
+      <h3>အသုံးပြုပုံ မှတ်ချက်</h3>
+      <p>${esc(w.note || '')}</p>
+    </div>
+
+    <div class="detail-actions"></div>
+  `;
+
+  $('#detailModal').hidden = false;
+}
+
  let currentLevel = localStorage.getItem('lastStudiedLevel') || 'N1';
 
 const openView = name => {
