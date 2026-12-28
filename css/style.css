@@ -2681,6 +2681,7 @@ body:not(.dark) .grammar-card p {
 /* Full Screen Vocabulary Detail */
 #detailModal {
   position: fixed !important;
+  top: auto !important;
   inset: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
