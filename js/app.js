@@ -115,7 +115,7 @@ function renderRecentLearning() {
     : '<p>လေ့လာမှုမှတ်တမ်း မရှိသေးပါ။</p>';
 }
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let currentLevel = 'N1';
+let currentLevel = localStorage.getItem('lastStudiedLevel') || 'N1';
 
 const openView = name => {
   $$('.view').forEach(v =>
