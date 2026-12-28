@@ -222,7 +222,7 @@ const openView = name => {
 
   $('#sidebar')?.classList.remove('open');
  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-
+renderStats();
    if (name === 'quiz') startQuiz();
   if (name === 'grammar') renderGrammar();
 };
