@@ -2711,6 +2711,7 @@ body:not(.dark) .grammar-card p {
 
 #detailModal .sticky-detail-back {
   position: fixed !important;
+  top: auto !important;
   left: 16px !important;
   right: 16px !important;
   bottom: calc(12px + env(safe-area-inset-bottom)) !important;
