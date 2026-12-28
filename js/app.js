@@ -412,6 +412,10 @@ function renderStats() {
   const learned = state.learned.filter(
     id => allWords.some(w => w.id === id)
   ).length;
+   const dashboardLearned = $('#dashboardLearnedWords');
+  if (dashboardLearned) {
+    dashboardLearned.textContent = learned;
+  }
 
   const percent = total
     ? Math.round(learned / total * 100)
