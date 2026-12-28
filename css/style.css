@@ -2545,3 +2545,69 @@ body:not(.dark) .grammar-card p {
   font-size: 23px;
   color: #c7d8f5;
 }
+/* PREMIUM STYLE - ALL BACK BUTTONS */
+.back-btn,
+.secondary-btn[data-goto] {
+  width: 100%;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 20px;
+  margin: 0 0 20px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 17px;
+  background: linear-gradient(135deg, #172c4d, #29466f);
+  color: #fff;
+  font-family: 'DM Sans', 'Noto Sans Myanmar', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 7px 20px rgba(16,29,53,.20);
+  transition: .2s ease;
+}
+
+.back-btn:hover,
+.secondary-btn[data-goto]:hover {
+  background: linear-gradient(135deg, #203b63, #365987);
+  box-shadow: 0 10px 25px rgba(16,29,53,.25);
+  transform: translateY(-2px);
+}
+
+.back-btn:active,
+.secondary-btn[data-goto]:active {
+  transform: scale(.98);
+}
+
+.back-btn i {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(255,255,255,.15);
+  font-size: 19px;
+}
+
+.back-btn .back-btn-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(255,255,255,.15);
+  font-size: 27px;
+}
+
+.back-btn .back-btn-text {
+  flex: 1;
+}
+
+.back-btn .back-btn-arrow {
+  margin-left: auto;
+  font-size: 23px;
+  color: #c7d8f5;
+}
