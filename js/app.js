@@ -139,6 +139,7 @@ const openView = name => {
 
 const openLevel = level => {
   currentLevel = level;
+ localStorage.setItem('lastStudiedLevel', level);
 
   $('#levelTitle').textContent = 'JLPT ' + level;
   $('#levelDescription').textContent =
