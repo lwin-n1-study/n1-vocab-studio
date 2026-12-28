@@ -174,11 +174,19 @@ function detail(w) {
     </div>
 
     <div class="detail-actions"></div>
+
+    <button class="back-btn sticky-detail-back" type="button" data-close="detailModal">
+      <span class="back-btn-icon">←</span>
+      <span class="back-btn-text">
+        <strong>Back to Vocabulary</strong>
+        <small>ဝေါဟာရစာရင်းသို့ ပြန်သွားရန်</small>
+      </span>
+      <span class="back-btn-arrow">→</span>
+    </button>
   `;
 
   $('#detailModal').hidden = false;
 }
-
  let currentLevel = localStorage.getItem('lastStudiedLevel') || 'N1';
 
 const openView = name => {
