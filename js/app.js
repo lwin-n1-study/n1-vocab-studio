@@ -183,7 +183,7 @@ function detail(w) {
   </button>
 
   <button type="button"
-    class="study-status-btn mastered"
+    class="study-status-btn mastered ${state.learned.includes(w.id) ? 'active' : ''}"
     data-study-status="mastered"
     data-word-id="${esc(w.id)}">
     ကျွမ်းကျင်ပြီ
