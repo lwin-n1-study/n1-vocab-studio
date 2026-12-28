@@ -543,7 +543,7 @@ function startWrongQuiz(){
   if (!btn) return;
 
   const id = btn.dataset.wordId;
-  alert('Button Click အလုပ်လုပ်ပါတယ်: ' + id);
+  
   const status = btn.dataset.studyStatus;
 
   state.learning = state.learning.filter(x => x !== id);
