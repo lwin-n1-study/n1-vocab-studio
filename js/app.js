@@ -179,14 +179,14 @@ function detail(w) {
     class="study-status-btn learning ${state.learning.includes(w.id) ? 'active' : ''}"
     data-study-status="learning"
     data-word-id="${esc(w.id)}">
-    လေ့လာနေဆဲ
+    Learning
   </button>
 
   <button type="button"
     class="study-status-btn mastered ${state.learned.includes(w.id) ? 'active' : ''}"
     data-study-status="mastered"
     data-word-id="${esc(w.id)}">
-    ကျွမ်းကျင်ပြီ
+    Mastered
   </button>
 </div>
 
