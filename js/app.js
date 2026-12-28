@@ -195,6 +195,9 @@ let currentChapter = 1;
 let isChapterOpen = false;
 
 function renderChapterWords() {
+  const grid = $('#vocabChapterGrid');
+  const chapterView = $('#chapterVocabularyView');
+
   const allLevelWords = words().filter(
     w => (w.level || 'N1') === currentLevel
   );
@@ -202,15 +205,18 @@ function renderChapterWords() {
   const start = (currentChapter - 1) * 50;
   const chapterWords = allLevelWords.slice(start, start + 50);
 
-  $('#vocabChapterGrid').style.display = 'none';
-$('#chapterVocabularyView').style.display = 'block';
+  grid.style.display = 'none';
+  grid.hidden = true;
+
+  chapterView.style.display = 'block';
+  chapterView.hidden = false;
+
   $('#chapterTitle').textContent = `Chapter ${currentChapter}`;
 
   $('#chapterWordList').innerHTML = chapterWords.length
     ? chapterWords.map(row).join('')
     : '<div class="empty-state">ဒီ Chapter မှာ ဝေါဟာရ မရှိသေးပါ။</div>';
 }
-
 function renderWords() {
   const grid = $('#vocabChapterGrid');
   const chapterView = $('#chapterVocabularyView');
