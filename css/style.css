@@ -2611,3 +2611,8 @@ body:not(.dark) .grammar-card p {
   font-size: 23px;
   color: #c7d8f5;
 }
+/* HIDE BOTTOM EXTRA TEXT ON ALL PAGES */
+.result-line,
+.footer {
+  display: none !important;
+}
