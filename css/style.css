@@ -2620,3 +2620,61 @@ body:not(.dark) .grammar-card p {
 #addWordBtn {
   display: none !important;
 }
+/* Sticky Premium Back to All Chapters */
+#chapterVocabularyView {
+  padding-bottom: 100px !important;
+}
+
+#backToChapters.sticky-back-btn {
+  position: fixed;
+  left: 294px;
+  right: 44px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: auto;
+  min-height: 58px;
+  padding: 9px 14px;
+  margin: 0;
+  gap: 11px;
+  border-radius: 14px;
+  z-index: 25;
+  box-shadow: 0 6px 22px rgba(16,29,53,.28);
+}
+
+#backToChapters.sticky-back-btn .back-btn-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 11px;
+  font-size: 22px;
+}
+
+#backToChapters.sticky-back-btn .back-btn-text {
+  gap: 2px;
+}
+
+#backToChapters.sticky-back-btn .back-btn-text strong {
+  font-size: 13px;
+}
+
+#backToChapters.sticky-back-btn .back-btn-text small {
+  font-size: 10px;
+}
+
+#backToChapters.sticky-back-btn .back-btn-arrow {
+  font-size: 19px;
+}
+
+@media (max-width: 1050px) {
+  #backToChapters.sticky-back-btn {
+    left: 245px;
+    right: 25px;
+  }
+}
+
+@media (max-width: 700px) {
+  #backToChapters.sticky-back-btn {
+    left: 16px;
+    right: 16px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
