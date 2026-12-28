@@ -2616,3 +2616,7 @@ body:not(.dark) .grammar-card p {
 .footer {
   display: none !important;
 }
+/* HIDE ADD WORD BUTTON */
+#addWordBtn {
+  display: none !important;
+}
