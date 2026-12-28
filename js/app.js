@@ -174,7 +174,21 @@ function detail(w) {
       <p>${esc(w.note || '')}</p>
     </div>
 
-    <div class="detail-actions"></div>
+    <div class="detail-study-status">
+  <button type="button"
+    class="study-status-btn learning"
+    data-study-status="learning"
+    data-word-id="${esc(w.id)}">
+    လေ့လာနေဆဲ
+  </button>
+
+  <button type="button"
+    class="study-status-btn mastered"
+    data-study-status="mastered"
+    data-word-id="${esc(w.id)}">
+    ကျွမ်းကျင်ပြီ
+  </button>
+</div>
 
     <button class="back-btn modal-close sticky-detail-back" type="button" data-close="detailModal">
       <span class="back-btn-icon">←</span>
