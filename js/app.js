@@ -157,6 +157,7 @@ $('#sidebar')?.addEventListener('click', e => {
 
   openLevel(button.dataset.level);
 });
+ 
  const continueCard = $('.dashboard-continue');
 
 if (continueCard) {
@@ -165,15 +166,16 @@ if (continueCard) {
   continueCard.tabIndex = 0;
 
   continueCard.addEventListener('click', () => {
-   openLevel(currentLevel);
+    openLevel(currentLevel);
+  });
+
   continueCard.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      openLevel('N1');
+      openLevel(currentLevel);
     }
   });
 }
- 
 // Dashboard Smart Review
 $('#view-dashboard')?.addEventListener('click', e => {
   const card = e.target.closest(
