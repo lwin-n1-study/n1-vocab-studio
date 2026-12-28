@@ -175,7 +175,7 @@ function detail(w) {
 
     <div class="detail-actions"></div>
 
-    <button class="back-btn sticky-detail-back" type="button" data-close="detailModal">
+    <button class="back-btn modal-close sticky-detail-back" type="button" data-close="detailModal">
       <span class="back-btn-icon">←</span>
       <span class="back-btn-text">
         <strong>Back to Vocabulary</strong>
