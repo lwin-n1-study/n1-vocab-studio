@@ -184,7 +184,10 @@ function detail(w) {
       <span class="back-btn-arrow">→</span>
     </button>
   `;
-
+content.querySelector('.sticky-detail-back')
+  ?.addEventListener('click', () => {
+    $('#detailModal').hidden = true;
+  });
   $('#detailModal').hidden = false;
 }
  let currentLevel = localStorage.getItem('lastStudiedLevel') || 'N1';
