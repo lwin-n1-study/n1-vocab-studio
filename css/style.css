@@ -2739,3 +2739,23 @@ body:not(.dark) .grammar-card p {
 #detailModal .sticky-detail-back .back-btn-text small {
   font-size: 10px;
 }
+/* Compact Vocabulary Cards */
+#chapterWordList {
+  gap: 4px !important;
+}
+
+#chapterWordList .word-row {
+  padding: 5px 10px !important;
+  gap: 9px !important;
+  min-height: 0 !important;
+}
+
+#chapterWordList .word-main strong,
+#chapterWordList .word-main small {
+  line-height: 1.25 !important;
+}
+
+#chapterWordList .word-main p {
+  margin: 2px 0 0 !important;
+  line-height: 1.35 !important;
+}
