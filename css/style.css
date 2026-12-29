@@ -3065,3 +3065,112 @@ body:not(.dark) .grammar-card p {
 .dark #grammarChapterGrid .grammar-chapter-card small {
   color: #9eb8ff;
 }
+
+/* =================================
+   FULL SCREEN GRAMMAR DETAIL
+================================= */
+
+.grammar-detail {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1100 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 30px clamp(18px, 5vw, 70px) 45px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  border-radius: 0 !important;
+  background: #ffffff;
+  color: #18243a;
+}
+
+.grammar-detail h2 {
+  font-size: 32px;
+  line-height: 1.5;
+  margin: 24px 0 12px;
+}
+
+.grammar-detail .grammar-meaning {
+  font-size: 21px;
+  line-height: 1.9;
+  font-weight: 700;
+  color: #4268df;
+  margin-bottom: 25px;
+}
+
+.grammar-detail .detail-section {
+  padding: 22px 0;
+}
+
+.grammar-detail .detail-section h3 {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+
+.grammar-detail .detail-section p {
+  font-size: 17px;
+  line-height: 2;
+}
+
+.grammar-detail .grammar-example {
+  padding: 18px;
+  margin: 14px 0;
+  border-radius: 12px;
+  background: #f3f6fc;
+}
+
+.grammar-detail .grammar-example strong {
+  font-size: 16px;
+  color: #4268df;
+}
+
+.grammar-detail .grammar-example p {
+  font-size: 17px;
+  line-height: 2;
+}
+
+.grammar-detail [data-grammar-back-list] {
+  width: 100%;
+  min-height: 54px;
+  margin-bottom: 12px;
+}
+
+.dark .grammar-detail {
+  background: #192840;
+  color: #e9eef8;
+}
+
+.dark .grammar-detail .grammar-example {
+  background: #22344f;
+}
+
+@media (max-width: 700px) {
+  .grammar-detail {
+    padding: 22px 16px 35px !important;
+  }
+
+  .grammar-detail h2 {
+    font-size: 29px;
+  }
+
+  .grammar-detail .grammar-meaning {
+    font-size: 20px;
+  }
+
+  .grammar-detail .detail-section h3 {
+    font-size: 18px;
+  }
+
+  .grammar-detail .detail-section p,
+  .grammar-detail .grammar-example p {
+    font-size: 17px;
+  }
+
+  .grammar-detail .grammar-example {
+    padding: 15px;
+  }
+}
