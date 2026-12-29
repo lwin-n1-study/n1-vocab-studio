@@ -273,18 +273,14 @@ if (continueCard) {
     }
   });
 }
-// Dashboard Smart Review
+// Dashboard Daily Study Mission
 $('#view-dashboard')?.addEventListener('click', e => {
   const card = e.target.closest(
-    '[data-dashboard-action="smart-review"]'
+    '[data-dashboard-action="daily-mission"]'
   );
 
   if (!card) return;
-
-  flashIndex = 0;
-  flashShown = false;
-  renderFlash();
-  openView('flashcards');
+  openView('daily-mission');
 });
 $('#view-level')?.addEventListener('click', e => {
   const button = e.target.closest('.quick-link');
