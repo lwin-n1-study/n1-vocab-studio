@@ -2799,3 +2799,47 @@ body:not(.dark) .grammar-card p {
   color: #ffffff !important;
   border-color: #15965b !important;
 }
+/* Premium Daily Mission Level Buttons */
+#missionLevelSelector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+#missionLevelSelector button {
+  min-width: 0;
+  min-height: 52px;
+  border: 1px solid #dce4f5;
+  border-radius: 12px;
+  background: #f5f7fc;
+  color: #42516b;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#missionLevelSelector button.active {
+  background: linear-gradient(135deg, #4268df, #718cf0);
+  color: #fff;
+  border-color: #4268df;
+  box-shadow: 0 5px 14px #4268df35;
+  transform: translateY(-2px);
+}
+
+#missionLevelSelector button:active {
+  transform: scale(.96);
+}
+
+.dark #missionLevelSelector button {
+  background: #22344f;
+  border-color: #394e70;
+  color: #dce6fa;
+}
+
+.dark #missionLevelSelector button.active {
+  background: linear-gradient(135deg, #4268df, #718cf0);
+  color: #fff;
+}
