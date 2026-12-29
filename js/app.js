@@ -669,6 +669,7 @@ document.addEventListener('click', e => {
   renderRecentLearning();
 }
  $('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
+ setTimeout(() => renderStats(), 500);
  window.addEventListener('pageshow', () => {
   renderStats();
 });
