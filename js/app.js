@@ -498,10 +498,7 @@ function renderGrammar() {
 
     container.innerHTML = `
       <div class="grammar-detail">
-        <button type="button" class="back-btn"
-          data-grammar-back-list>
-          ← Grammar စာရင်းသို့ ပြန်သွားရန်
-        </button>
+     
 
         <h2>${esc(item.pattern)}</h2>
         <p class="grammar-meaning">${esc(item.meaning)}</p>
