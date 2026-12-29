@@ -669,7 +669,15 @@ document.addEventListener('click', e => {
   renderRecentLearning();
 }
  $('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
- setTimeout(() => renderStats(), 500);
+ setTimeout(() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+    if (Array.isArray(saved.learned)) {
+      state.learned = saved.learned;
+    }
+  } catch (e) {}
+  renderStats();
+}, 1000);
  window.addEventListener('pageshow', () => {
   renderStats();
 });
