@@ -122,6 +122,12 @@ const row = w => `
       <strong>${esc(w.kanji)}</strong>
       <small>${esc(w.kana)}</small>
       <p>${esc(w.meaning)}</p>
+
+      ${state.learned.includes(w.id)
+        ? '<span style="display:inline-block;font-size:10px;font-weight:600;color:#15965b;background:#e8f7ef;padding:3px 8px;border-radius:20px;">✓ Mastered</span>'
+        : state.learning.includes(w.id)
+          ? '<span style="display:inline-block;font-size:10px;font-weight:600;color:#2563eb;background:#eaf1ff;padding:3px 8px;border-radius:20px;">Learning</span>'
+          : ''}
     </div>
     <button type="button" data-bookmark="${esc(w.id)}">
       ${state.bookmarks.includes(w.id) ? '★' : '☆'}
