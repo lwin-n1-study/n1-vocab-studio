@@ -2999,3 +2999,69 @@ body:not(.dark) .grammar-card p {
 .dark #grammarChapterGrid .chapter-card small {
   color: #a9bbd7;
 }
+/* Premium Grammar Chapter Progress */
+
+#grammarChapterGrid .grammar-chapter-card {
+  min-height: 180px;
+  padding: 19px 16px;
+  gap: 12px;
+}
+
+#grammarChapterGrid .grammar-chapter-card strong {
+  font-size: 17px;
+  letter-spacing: .3px;
+}
+
+#grammarChapterGrid .grammar-chapter-card span {
+  font-size: 15px;
+}
+
+.grammar-chapter-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: 100%;
+}
+
+#grammarChapterGrid .grammar-chapter-stats span {
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #e9efff;
+  color: #344f91;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.grammar-progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dce4f2;
+}
+
+.grammar-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4268df, #20a887);
+  transition: width .3s ease;
+}
+
+#grammarChapterGrid .grammar-chapter-card small {
+  font-size: 13px;
+  font-weight: 750;
+  color: #4268df;
+}
+
+.dark #grammarChapterGrid .grammar-chapter-stats span {
+  background: #2b4162;
+  color: #dce7ff;
+}
+
+.dark .grammar-progress-track {
+  background: #354762;
+}
+
+.dark #grammarChapterGrid .grammar-chapter-card small {
+  color: #9eb8ff;
+}
