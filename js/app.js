@@ -427,6 +427,7 @@ function renderGrammar() {
   const grammar = (window.N1_GRAMMAR || []).filter(
     item => item.level === currentLevel
   );
+
   if (!isGrammarChapterOpen) {
     grid.hidden = false;
     chapterView.hidden = true;
@@ -441,7 +442,6 @@ function renderGrammar() {
       const mastered = items.filter(
         item => state.learned.includes(item.id)
       ).length;
-
       const learning = items.filter(
         item => state.learning.includes(item.id)
       ).length;
@@ -451,26 +451,20 @@ function renderGrammar() {
         : 0;
 
       return `
-        <button
-          class="chapter-card grammar-chapter-card"
+        <button class="chapter-card grammar-chapter-card"
           type="button"
           data-grammar-chapter="${chapter}">
-
           <strong>Chapter ${String(chapter).padStart(2, '0')}</strong>
-
           <span>${esc(title)}</span>
-
           <div class="grammar-chapter-stats">
             <span>Total ${total}</span>
             <span>Learning ${learning}</span>
             <span>Mastered ${mastered}</span>
           </div>
-
           <div class="grammar-progress-track">
             <div class="grammar-progress-fill"
               style="width:${percent}%"></div>
           </div>
-
           <small>${percent}% Mastered</small>
         </button>
       `;
@@ -478,6 +472,61 @@ function renderGrammar() {
 
     return;
   }
+
+  grid.hidden = true;
+  chapterView.hidden = false;
+
+  $('#grammarChapterTitle').textContent =
+    `Chapter ${currentGrammarChapter} · ${grammarChapterTitles[currentGrammarChapter - 1]}`;
+
+  const query = ($('#grammarSearch')?.value || '')
+    .trim()
+    .toLowerCase();
+
+  const items = grammar.filter(item =>
+    Number(item.chapter) === currentGrammarChapter &&
+    [
+      item.pattern,
+      item.meaning,
+      item.formation,
+      item.explanation
+    ].join(' ').toLowerCase().includes(query)
+  );
+
+  container.innerHTML = items.length
+    ? items.map(item => `
+        <article class="grammar-card">
+          <h3>${esc(item.pattern)}</h3>
+          <p class="grammar-meaning">${esc(item.meaning)}</p>
+          <p>${esc(item.formation)}</p>
+          <p>${esc(item.explanation)}</p>
+
+          ${(item.examples || []).map((example, index) => `
+            <div class="grammar-example">
+              <strong>ဥပမာ ${index + 1}</strong>
+              <p>${esc(example.jp)}</p>
+              <p>${esc(example.hiragana)}</p>
+              <p>${esc(example.my)}</p>
+            </div>
+          `).join('')}
+
+          <div class="detail-study-status">
+            <button type="button"
+              class="study-status-btn learning ${state.learning.includes(item.id) ? 'active' : ''}"
+              data-grammar-status="learning"
+              data-grammar-id="${esc(item.id)}">
+              Learning
+            </button>
+            <button type="button"
+              class="study-status-btn mastered ${state.learned.includes(item.id) ? 'active' : ''}"
+              data-grammar-status="mastered"
+              data-grammar-id="${esc(item.id)}">
+              Mastered
+            </button>
+          </div>
+        </article>
+      `).join('')
+    : '<div class="empty-state">ဒီ Chapter အတွက် Grammar မထည့်ရသေးပါ။</div>';
 }
 
 $('#grammarChapterGrid')?.addEventListener('click', e => {
