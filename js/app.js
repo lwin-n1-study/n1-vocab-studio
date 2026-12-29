@@ -282,6 +282,38 @@ $('#view-dashboard')?.addEventListener('click', e => {
   if (!card) return;
   openView('daily-mission');
 });
+ // Daily Mission Level Selection
+let selectedMissionLevel =
+  localStorage.getItem('dailyMissionLevel') || 'N1';
+
+const missionLevelSelector = $('#missionLevelSelector');
+
+function updateMissionLevelSelection() {
+  missionLevelSelector?.querySelectorAll('[data-mission-level]')
+    .forEach(button => {
+      const selected =
+        button.dataset.missionLevel === selectedMissionLevel;
+
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+}
+
+updateMissionLevelSelection();
+
+missionLevelSelector?.addEventListener('click', e => {
+  const button = e.target.closest('[data-mission-level]');
+  if (!button) return;
+
+  selectedMissionLevel = button.dataset.missionLevel;
+
+  localStorage.setItem(
+    'dailyMissionLevel',
+    selectedMissionLevel
+  );
+
+  updateMissionLevelSelection();
+});
 $('#view-level')?.addEventListener('click', e => {
   const button = e.target.closest('.quick-link');
   if (!button) return;
