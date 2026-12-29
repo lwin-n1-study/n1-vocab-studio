@@ -417,6 +417,9 @@ const grammarChapterTitles = [
   '感情・態度',
   '慣用表現'
 ];
+
+let currentGrammarDetailId = null;
+
 function renderGrammar() {
   const grid = $('#grammarChapterGrid');
   const chapterView = $('#grammarChapterView');
@@ -437,7 +440,6 @@ function renderGrammar() {
       const items = grammar.filter(
         item => Number(item.chapter) === chapter
       );
-
       const total = items.length;
       const mastered = items.filter(
         item => state.learned.includes(item.id)
@@ -469,7 +471,6 @@ function renderGrammar() {
         </button>
       `;
     }).join('');
-
     return;
   }
 
@@ -479,55 +480,120 @@ function renderGrammar() {
   $('#grammarChapterTitle').textContent =
     `Chapter ${currentGrammarChapter} · ${grammarChapterTitles[currentGrammarChapter - 1]}`;
 
-  const query = ($('#grammarSearch')?.value || '')
-    .trim()
-    .toLowerCase();
-
-  const items = grammar.filter(item =>
-    Number(item.chapter) === currentGrammarChapter &&
-    [
-      item.pattern,
-      item.meaning,
-      item.formation,
-      item.explanation
-    ].join(' ').toLowerCase().includes(query)
+  const items = grammar.filter(
+    item => Number(item.chapter) === currentGrammarChapter
   );
 
-  container.innerHTML = items.length
-    ? items.map(item => `
-        <article class="grammar-card">
-          <h3>${esc(item.pattern)}</h3>
-          <p class="grammar-meaning">${esc(item.meaning)}</p>
-          <p>${esc(item.formation)}</p>
-          <p>${esc(item.explanation)}</p>
+  // Grammar Detail
+  if (currentGrammarDetailId) {
+    const item = items.find(
+      grammar => grammar.id === currentGrammarDetailId
+    );
 
+    if (!item) {
+      currentGrammarDetailId = null;
+      renderGrammar();
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="grammar-detail">
+        <button type="button" class="back-btn"
+          data-grammar-back-list>
+          ← Grammar စာရင်းသို့ ပြန်သွားရန်
+        </button>
+
+        <h2>${esc(item.pattern)}</h2>
+        <p class="grammar-meaning">${esc(item.meaning)}</p>
+
+        <section class="detail-section">
+          <h3>接続・Formation</h3>
+          <p>${esc(item.formation)}</p>
+        </section>
+
+        <section class="detail-section">
+          <h3>အသုံးပြုပုံ ရှင်းလင်းချက်</h3>
+          <p>${esc(item.explanation)}</p>
+        </section>
+
+        <section class="detail-section">
+          <h3>ဥပမာဝါကျများ</h3>
           ${(item.examples || []).map((example, index) => `
             <div class="grammar-example">
               <strong>ဥပမာ ${index + 1}</strong>
               <p>${esc(example.jp)}</p>
-         
               <p>${esc(example.my)}</p>
             </div>
           `).join('')}
+        </section>
 
-          <div class="detail-study-status">
-            <button type="button"
-              class="study-status-btn learning ${state.learning.includes(item.id) ? 'active' : ''}"
-              data-grammar-status="learning"
-              data-grammar-id="${esc(item.id)}">
-              Learning
-            </button>
-            <button type="button"
-              class="study-status-btn mastered ${state.learned.includes(item.id) ? 'active' : ''}"
-              data-grammar-status="mastered"
-              data-grammar-id="${esc(item.id)}">
-              Mastered
-            </button>
-          </div>
-        </article>
+        ${item.note ? `
+          <section class="detail-section">
+            <h3>မှတ်ချက်</h3>
+            <p>${esc(item.note)}</p>
+          </section>
+        ` : ''}
+
+        <div class="detail-study-status">
+          <button type="button"
+            class="study-status-btn learning ${state.learning.includes(item.id) ? 'active' : ''}"
+            data-grammar-status="learning"
+            data-grammar-id="${esc(item.id)}">
+            Learning
+          </button>
+
+          <button type="button"
+            class="study-status-btn mastered ${state.learned.includes(item.id) ? 'active' : ''}"
+            data-grammar-status="mastered"
+            data-grammar-id="${esc(item.id)}">
+            Mastered
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Grammar List: Pattern + Burmese Meaning only
+  const query = ($('#grammarSearch')?.value || '')
+    .trim()
+    .toLowerCase();
+
+  const filteredItems = items.filter(item =>
+    [item.pattern, item.meaning]
+      .join(' ')
+      .toLowerCase()
+      .includes(query)
+  );
+
+  container.innerHTML = filteredItems.length
+    ? filteredItems.map(item => `
+        <button type="button"
+          class="grammar-card"
+          data-grammar-detail="${esc(item.id)}">
+          <h3>${esc(item.pattern)}</h3>
+          <p class="grammar-meaning">${esc(item.meaning)}</p>
+        </button>
       `).join('')
-    : '<div class="empty-state">ဒီ Chapter အတွက် Grammar မထည့်ရသေးပါ။</div>';
+    : '<div class="empty-state">ဒီ Chapter အတွက် Grammar မရှိသေးပါ။</div>';
 }
+
+// Open Grammar Detail / Return to Grammar List
+$('#grammarList')?.addEventListener('click', e => {
+  const back = e.target.closest('[data-grammar-back-list]');
+
+  if (back) {
+    currentGrammarDetailId = null;
+    renderGrammar();
+    return;
+  }
+
+  const button = e.target.closest('[data-grammar-detail]');
+  if (!button) return;
+
+  currentGrammarDetailId = button.dataset.grammarDetail;
+  renderGrammar();
+});
 
 $('#grammarChapterGrid')?.addEventListener('click', e => {
   const button = e.target.closest('[data-grammar-chapter]');
