@@ -530,7 +530,6 @@ function renderGrammar() {
 }
 
 $('#grammarChapterGrid')?.addEventListener('click', e => {
-$('#grammarChapterGrid')?.addEventListener('click', e => {
   const button = e.target.closest('[data-grammar-chapter]');
   if (!button) return;
 
