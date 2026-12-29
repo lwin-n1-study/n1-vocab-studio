@@ -397,18 +397,75 @@ $('#backToChapters')?.addEventListener('click', () => {
 
 
  
+let currentGrammarChapter = 1;
+let isGrammarChapterOpen = false;
+
+const grammarChapterTitles = [
+  '逆接・譲歩',
+  '限定・強調',
+  '判断・評価',
+  '原因・理由',
+  '条件・仮定',
+  '比較・対比',
+  '推量・当然',
+  '可能性・傾向',
+  '時間・経過',
+  '範囲・関連',
+  '対象・立場',
+  '追加・累加',
+  '否定・不可能',
+  '感情・態度',
+  '慣用表現'
+];
+
 function renderGrammar() {
+  const grid = $('#grammarChapterGrid');
+  const chapterView = $('#grammarChapterView');
   const container = $('#grammarList');
-  if (!container) return;
+
+  if (!grid || !chapterView || !container) return;
+
+  const grammar = (window.N1_GRAMMAR || []).filter(
+    item => item.level === currentLevel
+  );
+
+  if (!isGrammarChapterOpen) {
+    grid.hidden = false;
+    chapterView.hidden = true;
+
+    grid.innerHTML = grammarChapterTitles.map((title, index) => {
+      const chapter = index + 1;
+      const items = grammar.filter(
+        item => Number(item.chapter) === chapter
+      );
+
+      return `
+        <button
+          class="chapter-card"
+          type="button"
+          data-grammar-chapter="${chapter}">
+          <strong>Chapter ${chapter}</strong>
+          <span>${esc(title)}</span>
+          <small>${items.length} Grammar Points</small>
+        </button>
+      `;
+    }).join('');
+
+    return;
+  }
+
+  grid.hidden = true;
+  chapterView.hidden = false;
+
+  $('#grammarChapterTitle').textContent =
+    `Chapter ${currentGrammarChapter} · ${grammarChapterTitles[currentGrammarChapter - 1]}`;
 
   const query = ($('#grammarSearch')?.value || '')
     .trim()
     .toLowerCase();
 
-  const grammar = window.N1_GRAMMAR || [];
-
-  const list = grammar.filter(item =>
-    (item.level || '') === currentLevel &&
+  const items = grammar.filter(item =>
+    Number(item.chapter) === currentGrammarChapter &&
     [
       item.pattern,
       item.meaning,
@@ -417,25 +474,76 @@ function renderGrammar() {
     ].join(' ').toLowerCase().includes(query)
   );
 
-  container.innerHTML = list.length
-    ? list.map(item => `
+  container.innerHTML = items.length
+    ? items.map(item => `
         <article class="grammar-card">
-          <p class="eyebrow">${esc(item.level)} GRAMMAR</p>
           <h3>${esc(item.pattern)}</h3>
           <p class="grammar-meaning">${esc(item.meaning)}</p>
           <p>${esc(item.formation)}</p>
           <p>${esc(item.explanation)}</p>
+
           ${(item.examples || []).map((example, index) => `
             <div class="grammar-example">
               <strong>ဥပမာ ${index + 1}</strong>
               <p>${esc(example.jp)}</p>
+              <p>${esc(example.hiragana)}</p>
               <p>${esc(example.my)}</p>
             </div>
           `).join('')}
+
+          <div class="detail-study-status">
+            <button type="button"
+              class="study-status-btn learning ${state.learning.includes(item.id) ? 'active' : ''}"
+              data-grammar-status="learning"
+              data-grammar-id="${esc(item.id)}">
+              Learning
+            </button>
+            <button type="button"
+              class="study-status-btn mastered ${state.learned.includes(item.id) ? 'active' : ''}"
+              data-grammar-status="mastered"
+              data-grammar-id="${esc(item.id)}">
+              Mastered
+            </button>
+          </div>
         </article>
       `).join('')
-    : '<div class="empty-state">ဒီ Level အတွက် သဒ္ဒါအချက်အလက် မရှိသေးပါ။</div>';
+    : '<div class="empty-state">ဒီ Chapter အတွက် Grammar မထည့်ရသေးပါ။</div>';
 }
+
+$('#grammarChapterGrid')?.addEventListener('click', e => {
+  const button = e.target.closest('[data-grammar-chapter]');
+  if (!button) return;
+
+  currentGrammarChapter = Number(button.dataset.grammarChapter);
+  isGrammarChapterOpen = true;
+  renderGrammar();
+});
+
+$('#backToGrammarChapters')?.addEventListener('click', () => {
+  isGrammarChapterOpen = false;
+  renderGrammar();
+});
+
+$('#grammarSearch')?.addEventListener('input', () => {
+  if (isGrammarChapterOpen) renderGrammar();
+});
+
+document.addEventListener('click', e => {
+  const button = e.target.closest('[data-grammar-status]');
+  if (!button) return;
+
+  const id = button.dataset.grammarId;
+  const status = button.dataset.grammarStatus;
+
+  state.learning = state.learning.filter(x => x !== id);
+  state.learned = state.learned.filter(x => x !== id);
+
+  if (status === 'learning') state.learning.push(id);
+  if (status === 'mastered') state.learned.push(id);
+
+  save();
+  renderGrammar();
+});
 
  function renderBookmarks(){const list=words().filter(w=>state.bookmarks.includes(w.id));$('#bookmarkList').innerHTML=list.length?list.map(row).join(''):'<div class="empty-state">သိမ်းထားတဲ့ စာလုံး မရှိသေးပါ။ ဝေါဟာရစာရင်းမှ ☆ ကိုနှိပ်ပြီး သိမ်းနိုင်ပါတယ်။</div>';}
  
