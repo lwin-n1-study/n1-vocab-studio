@@ -669,6 +669,13 @@ document.addEventListener('click', e => {
   renderRecentLearning();
 }
  $('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
+ window.addEventListener('pageshow', () => {
+  renderStats();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) renderStats();
+});
   // Dashboard က ဝေါဟာရကတ်များ
   document.querySelectorAll('.mini-word').forEach(card => {
     card.style.cursor = 'pointer';
