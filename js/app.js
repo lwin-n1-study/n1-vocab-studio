@@ -668,7 +668,7 @@ document.addEventListener('click', e => {
   renderDailyGoal();
   renderRecentLearning();
 }
- $('#todayDate').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());renderAll();
+ renderAll();
  setTimeout(() => {
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
