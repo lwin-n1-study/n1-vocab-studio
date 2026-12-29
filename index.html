@@ -167,7 +167,37 @@
 
    
  
+<!-- Daily Study Mission -->
+<section class="view" id="view-daily-mission">
+  <button class="secondary-btn" data-goto="dashboard">
+    ← Dashboard သို့ ပြန်သွားရန်
+  </button>
 
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">DAILY STUDY MISSION</p>
+      <h1>Today's Mission</h1>
+      <p class="subheading" id="missionDate"></p>
+    </div>
+    <span class="level-pill" id="missionLevel">JLPT N1</span>
+  </div>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2>ဒီနေ့ လေ့လာရန်</h2>
+        <p class="subheading">Today's Study Tasks</p>
+      </div>
+    </div>
+
+    <div id="missionTasks"></div>
+  </section>
+
+  <section class="panel" id="missionResult" hidden>
+    <h2>Mission Result</h2>
+    <div id="missionScore"></div>
+  </section>
+</section>
             <section class="view" id="view-level">
         <button class="secondary-btn" data-goto="dashboard">← ပင်မစာမျက်နှာ</button>
 
