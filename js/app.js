@@ -505,7 +505,7 @@ function renderGrammar() {
             <div class="grammar-example">
               <strong>ဥပမာ ${index + 1}</strong>
               <p>${esc(example.jp)}</p>
-              <p>${esc(example.hiragana)}</p>
+         
               <p>${esc(example.my)}</p>
             </div>
           `).join('')}
