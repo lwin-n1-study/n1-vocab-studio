@@ -417,7 +417,16 @@ const grammarChapterTitles = [
   '感情・態度',
   '慣用表現'
 ];
+function renderGrammar() {
+  const grid = $('#grammarChapterGrid');
+  const chapterView = $('#grammarChapterView');
+  const container = $('#grammarList');
 
+  if (!grid || !chapterView || !container) return;
+
+  const grammar = (window.N1_GRAMMAR || []).filter(
+    item => item.level === currentLevel
+  );
   if (!isGrammarChapterOpen) {
     grid.hidden = false;
     chapterView.hidden = true;
