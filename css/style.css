@@ -2843,3 +2843,159 @@ body:not(.dark) .grammar-card p {
   background: linear-gradient(135deg, #4268df, #718cf0);
   color: #fff;
 }
+/* =================================
+   PREMIUM N1 GRAMMAR CHAPTER DESIGN
+================================= */
+
+#grammarChapterGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin-top: 18px;
+}
+
+#grammarChapterGrid .chapter-card {
+  position: relative;
+  min-width: 0;
+  min-height: 132px;
+  padding: 18px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid #dce5f5;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #ffffff, #f0f4ff);
+  color: #172b4d;
+  box-shadow: 0 4px 0 #e4eaf6, 0 9px 20px rgba(23,43,77,.08);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#grammarChapterGrid .chapter-card::after {
+  content: "文法";
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-size: 24px;
+  font-weight: 800;
+  color: rgba(66,104,223,.10);
+}
+
+#grammarChapterGrid .chapter-card strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: #3158ce;
+}
+
+#grammarChapterGrid .chapter-card span {
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.6;
+  color: #243858;
+}
+
+#grammarChapterGrid .chapter-card small {
+  font-size: 11px;
+  color: #7c8ba5;
+  font-weight: 600;
+}
+
+#grammarChapterGrid .chapter-card:active {
+  transform: scale(.97);
+}
+
+#grammarChapterGrid[hidden],
+#grammarChapterView[hidden] {
+  display: none !important;
+}
+
+/* Premium Fixed Back to Chapters */
+
+#grammarChapterView {
+  padding-bottom: 110px;
+}
+
+#backToGrammarChapters {
+  position: fixed !important;
+  left: 294px;
+  right: 44px;
+  bottom: 18px;
+  z-index: 100;
+  width: auto;
+  min-height: 58px;
+  margin: 0;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #172c4d, #4268df);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  box-shadow: 0 8px 25px rgba(16,29,53,.28);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#backToGrammarChapters:active {
+  transform: scale(.98);
+}
+
+@media (max-width: 1050px) {
+  #backToGrammarChapters {
+    left: 245px;
+    right: 25px;
+  }
+}
+
+@media (max-width: 700px) {
+  #grammarChapterGrid {
+    gap: 11px;
+  }
+
+  #grammarChapterGrid .chapter-card {
+    min-height: 120px;
+    padding: 14px 12px;
+    border-radius: 15px;
+  }
+
+  #grammarChapterGrid .chapter-card strong {
+    font-size: 14px;
+  }
+
+  #grammarChapterGrid .chapter-card span {
+    font-size: 12px;
+  }
+
+  #grammarChapterGrid .chapter-card small {
+    font-size: 10px;
+  }
+
+  #backToGrammarChapters {
+    left: 16px;
+    right: 16px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    min-height: 54px;
+  }
+}
+
+.dark #grammarChapterGrid .chapter-card {
+  background: linear-gradient(145deg, #1b2d49, #223958);
+  border-color: #354c6d;
+  box-shadow: 0 4px 0 #17263d, 0 9px 20px #0003;
+}
+
+.dark #grammarChapterGrid .chapter-card span {
+  color: #edf3ff;
+}
+
+.dark #grammarChapterGrid .chapter-card small {
+  color: #a9bbd7;
+}
