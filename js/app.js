@@ -623,8 +623,27 @@ document.addEventListener('click', e => {
   if (status === 'learning') state.learning.push(id);
   if (status === 'mastered') state.learned.push(id);
 
-  save();
+    save();
+
+  const scrollTop =
+    document.querySelector('.grammar-detail')?.scrollTop
+    ?? window.scrollY;
+
   renderGrammar();
+
+  requestAnimationFrame(() => {
+    const detail = document.querySelector('.grammar-detail');
+
+    if (detail) {
+      detail.scrollTop = scrollTop;
+    } else {
+      window.scrollTo({
+        top: scrollTop,
+        left: 0,
+        behavior: 'auto'
+      });
+    }
+  });
 });
 
  function renderBookmarks(){const list=words().filter(w=>state.bookmarks.includes(w.id));$('#bookmarkList').innerHTML=list.length?list.map(row).join(''):'<div class="empty-state">သိမ်းထားတဲ့ စာလုံး မရှိသေးပါ။ ဝေါဟာရစာရင်းမှ ☆ ကိုနှိပ်ပြီး သိမ်းနိုင်ပါတယ်။</div>';}
