@@ -545,6 +545,16 @@ function renderGrammar() {
             data-grammar-id="${esc(item.id)}">
             Mastered
           </button>
+                  <button type="button"
+          class="back-btn grammar-sticky-back"
+          data-grammar-back-list>
+          <span class="back-btn-icon">←</span>
+          <span class="back-btn-text">
+            <strong>Grammar စာရင်းသို့ ပြန်သွားရန်</strong>
+            <small>Back to Grammar List</small>
+          </span>
+          <span class="back-btn-arrow">→</span>
+        </button>
         </div>
       </div>
     `;
