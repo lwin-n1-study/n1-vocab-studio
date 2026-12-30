@@ -3189,3 +3189,43 @@ body:not(.dark) .grammar-card p {
 .grammar-detail {
   padding-bottom: 100px !important;
 }
+/* Grammar Detail Sticky Back Button */
+.grammar-detail {
+  padding-bottom: 115px !important;
+}
+
+.grammar-detail .grammar-sticky-back {
+  position: fixed !important;
+  left: 16px !important;
+  right: 16px !important;
+  bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+  width: auto !important;
+  min-height: 64px !important;
+  margin: 0 !important;
+  z-index: 1200 !important;
+  border-radius: 15px !important;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(16,29,53,.3);
+}
+
+.grammar-detail .grammar-sticky-back .back-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grammar-detail .grammar-sticky-back .back-btn-text strong {
+  font-size: 15px;
+}
+
+.grammar-detail .grammar-sticky-back .back-btn-text small {
+  font-size: 11px;
+  color: rgba(255,255,255,.75);
+}
+
+@media (min-width: 701px) {
+  .grammar-detail .grammar-sticky-back {
+    left: 294px !important;
+    right: 44px !important;
+  }
+}
