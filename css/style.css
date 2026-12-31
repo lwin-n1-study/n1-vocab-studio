@@ -3569,4 +3569,94 @@ body:not(.dark) .grammar-card p {
 .dark #view-practice-subject .practice-subject-info small {
   color: #b2c0d8;
 }
+/* PREMIUM PRACTICE CHAPTER CARDS */
 
+#practiceChapterGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+#practiceChapterGrid .practice-chapter-card {
+  width: 100%;
+  min-height: 105px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #d8e3f5;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #ffffff, #edf3ff);
+  color: #192f52;
+  text-align: left;
+  box-shadow: 0 5px 16px rgba(24, 48, 83, .09);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#practiceChapterGrid .practice-chapter-card:active {
+  transform: scale(.98);
+}
+
+#practiceChapterGrid .practice-chapter-number {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #203e70, #4772dc);
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  box-shadow: 0 5px 12px rgba(55, 99, 190, .22);
+}
+
+#practiceChapterGrid .practice-chapter-card strong {
+  flex: 1;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+#practiceChapterGrid .practice-chapter-arrow {
+  color: #5276bd;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  #practiceChapterGrid {
+    gap: 14px;
+  }
+
+  #practiceChapterGrid .practice-chapter-card {
+    min-height: 100px;
+    padding: 18px;
+    gap: 16px;
+    border-radius: 18px;
+  }
+
+  #practiceChapterGrid .practice-chapter-number {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+    font-size: 20px;
+  }
+
+  #practiceChapterGrid .practice-chapter-card strong {
+    font-size: 17px;
+  }
+}
+
+.dark #practiceChapterGrid .practice-chapter-card {
+  background: linear-gradient(120deg, #1b2e4c, #243d63);
+  border-color: #3b5275;
+  color: #f0f4ff;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .18);
+}
+
+.dark #practiceChapterGrid .practice-chapter-arrow {
+  color: #a9c2f4;
+}
