@@ -4027,4 +4027,55 @@ body:not(.dark) .grammar-card p {
   background: #263b60;
   border-color: #718cf0;
 }
+/* PRACTICE QUESTION — MATCH STANDARD PAGE HEADING */
 
+#view-practice-question > .secondary-btn {
+  padding: 11px 15px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+#view-practice-question .practice-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  text-align: left;
+  margin-bottom: 27px;
+}
+
+#view-practice-question .practice-heading h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+  margin: 0 0 9px;
+  text-align: left;
+}
+
+#view-practice-question .practice-heading .eyebrow {
+  font-size: 10px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+#view-practice-question .practice-heading .subheading {
+  font-size: 12px;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  #view-practice-question > .secondary-btn {
+    padding: 11px 15px;
+    font-size: 11px;
+    margin-bottom: 20px;
+  }
+
+  #view-practice-question .practice-heading {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  #view-practice-question .practice-heading h1 {
+    font-size: 24px;
+  }
+}
