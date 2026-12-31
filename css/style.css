@@ -3660,3 +3660,91 @@ body:not(.dark) .grammar-card p {
 .dark #practiceChapterGrid .practice-chapter-arrow {
   color: #a9c2f4;
 }
+
+/* PREMIUM PRACTICE TYPE LIST */
+#practiceTypeGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.practice-type-row {
+  width: 100%;
+  min-height: 76px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.practice-type-row:hover {
+  background: #edf3ff;
+}
+
+.practice-type-row strong {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf0ff;
+  color: #4268df;
+  font-size: 14px;
+}
+
+.practice-type-row span {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.practice-type-row small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.practice-type-row b {
+  color: #5276bd;
+  font-size: 22px;
+}
+
+.dark .practice-type-row {
+  background: var(--card);
+  color: #edf3ff;
+}
+
+.dark .practice-type-row:hover {
+  background: #223958;
+}
+
+.dark .practice-type-row strong {
+  background: #2b4165;
+  color: #a9bdff;
+}
+
+@media (max-width: 600px) {
+  .practice-type-row {
+    min-height: 68px;
+    padding: 13px 10px;
+    gap: 12px;
+  }
+
+  .practice-type-row span {
+    font-size: 13px;
+  }
+
+  .practice-type-row small {
+    font-size: 10px;
+  }
+}
