@@ -3289,3 +3289,284 @@ body:not(.dark) .grammar-card p {
   }
 }
 
+/* =====================================
+   PREMIUM PRACTICE SUBJECT SELECTION
+===================================== */
+
+#view-practice-subject {
+  padding-bottom: 35px;
+}
+
+#view-practice-subject > .secondary-btn {
+  margin-bottom: 28px;
+}
+
+#view-practice-subject .practice-heading {
+  padding: 26px 28px;
+  margin-bottom: 26px;
+  border: 1px solid #dce6f7;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #edf3ff 100%);
+  box-shadow: 0 10px 28px rgba(23,43,77,.08);
+  align-items: center;
+}
+
+#view-practice-subject .practice-heading .eyebrow {
+  color: #5474d8;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+
+#view-practice-subject .practice-heading h1 {
+  color: #172b4d;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+#view-practice-subject .practice-heading .subheading {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+#view-practice-subject #practiceSelectedLevel {
+  min-width: 66px;
+  min-height: 66px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #244477, #4268df);
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
+  box-shadow: 0 7px 18px rgba(66,104,223,.25);
+}
+
+#view-practice-subject .practice-subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+#view-practice-subject .practice-subject-card {
+  position: relative;
+  min-width: 0;
+  min-height: 142px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  text-align: left;
+  border: 1px solid #dce5f4;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #ffffff, #f4f7ff);
+  color: #182b49;
+  box-shadow:
+    0 4px 0 #e7edf8,
+    0 9px 22px rgba(23,43,77,.08);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#view-practice-subject .practice-subject-card:active {
+  transform: scale(.98);
+}
+
+#view-practice-subject .practice-subject-icon {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+#view-practice-subject .vocabulary-icon {
+  background: #e8efff;
+  color: #4268df;
+}
+
+#view-practice-subject .kanji-icon {
+  background: #f0eaff;
+  color: #8057cf;
+}
+
+#view-practice-subject .grammar-icon {
+  background: #e3f5f0;
+  color: #168b69;
+}
+
+#view-practice-subject .reading-icon {
+  background: #fff2df;
+  color: #c18428;
+}
+
+#view-practice-subject .mixed-icon {
+  background: #e7eff8;
+  color: #315578;
+}
+
+#view-practice-subject .practice-subject-info {
+  min-width: 0;
+  flex: 1;
+}
+
+#view-practice-subject .practice-subject-info strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #1c3152;
+}
+
+#view-practice-subject .practice-subject-info small {
+  display: block;
+  margin-top: 7px;
+  color: #75839a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#view-practice-subject .practice-subject-arrow {
+  flex: 0 0 auto;
+  color: #8296c2;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+#view-practice-subject .mixed-subject-card {
+  grid-column: 1 / -1;
+  min-height: 112px;
+  background: linear-gradient(120deg, #172c4d, #31578d);
+  border-color: #294a78;
+  box-shadow: 0 5px 0 #142744, 0 10px 24px rgba(16,29,53,.18);
+}
+
+#view-practice-subject .mixed-subject-card .practice-subject-info strong {
+  color: #fff;
+}
+
+#view-practice-subject .mixed-subject-card .practice-subject-info small,
+#view-practice-subject .mixed-subject-card .practice-subject-arrow {
+  color: #d4e1f5;
+}
+
+#view-practice-subject .mixed-subject-card .mixed-icon {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  #view-practice-subject .practice-subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 0 #e0e8f5, 0 15px 28px rgba(23,43,77,.13);
+  }
+}
+
+@media (max-width: 700px) {
+  #view-practice-subject > .secondary-btn {
+    min-height: 58px;
+    margin-bottom: 18px;
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  #view-practice-subject .practice-heading {
+    width: 100%;
+    padding: 20px 17px;
+    margin-bottom: 20px;
+    border-radius: 17px;
+    gap: 14px;
+  }
+
+  #view-practice-subject .practice-heading h1 {
+    font-size: 25px;
+  }
+
+  #view-practice-subject .practice-heading .subheading {
+    font-size: 14px;
+  }
+
+  #view-practice-subject #practiceSelectedLevel {
+    min-width: 54px;
+    min-height: 54px;
+    border-radius: 15px;
+    font-size: 18px;
+  }
+
+  #view-practice-subject .practice-subject-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #view-practice-subject .practice-subject-card {
+    min-height: 148px;
+    padding: 15px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  #view-practice-subject .practice-subject-icon {
+    width: 49px;
+    height: 49px;
+    flex-basis: 49px;
+    border-radius: 14px;
+    font-size: 24px;
+  }
+
+  #view-practice-subject .practice-subject-info strong {
+    font-size: 16px;
+  }
+
+  #view-practice-subject .practice-subject-info small {
+    font-size: 12px;
+    line-height: 1.65;
+    margin-top: 5px;
+  }
+
+  #view-practice-subject .practice-subject-arrow {
+    position: absolute;
+    right: 13px;
+    top: 13px;
+    font-size: 19px;
+  }
+
+  #view-practice-subject .mixed-subject-card {
+    grid-column: 1 / -1;
+    min-height: 105px;
+    flex-direction: row;
+    align-items: center;
+    padding: 17px;
+  }
+}
+
+/* Dark Mode */
+.dark #view-practice-subject .practice-heading {
+  background: linear-gradient(135deg, #192b46, #203958);
+  border-color: #354c6d;
+}
+
+.dark #view-practice-subject .practice-heading h1 {
+  color: #f0f4ff;
+}
+
+.dark #view-practice-subject .practice-subject-card:not(.mixed-subject-card) {
+  background: linear-gradient(145deg, #1b2d49, #223958);
+  border-color: #354c6d;
+  color: #edf3ff;
+  box-shadow: 0 4px 0 #17263d, 0 9px 20px #0003;
+}
+
+.dark #view-practice-subject .practice-subject-info strong {
+  color: #edf3ff;
+}
+
+.dark #view-practice-subject .practice-subject-info small {
+  color: #b2c0d8;
+}
+
