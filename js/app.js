@@ -326,6 +326,40 @@ missionLevelSelector?.addEventListener('click', e => {
 
   updateMissionLevelSelection();
 });
+
+// Practice Test Level Selection
+let selectedPracticeLevel =
+  localStorage.getItem('practiceLevel') || 'N1';
+
+const practiceLevelSelector = $('#practiceLevelSelector');
+
+function updatePracticeLevelSelection() {
+  practiceLevelSelector?.querySelectorAll('[data-practice-level]')
+    .forEach(button => {
+      const selected =
+        button.dataset.practiceLevel === selectedPracticeLevel;
+
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+}
+
+updatePracticeLevelSelection();
+
+practiceLevelSelector?.addEventListener('click', e => {
+  const button = e.target.closest('[data-practice-level]');
+  if (!button) return;
+
+  selectedPracticeLevel = button.dataset.practiceLevel;
+
+  localStorage.setItem(
+    'practiceLevel',
+    selectedPracticeLevel
+  );
+
+  updatePracticeLevelSelection();
+});
+ 
 $('#view-level')?.addEventListener('click', e => {
   const button = e.target.closest('.quick-link');
   if (!button) return;
