@@ -376,7 +376,38 @@ practiceLevelSelector?.addEventListener('click', e => {
   openView('practice-subject');
 });
 
- 
+ // Practice Test Subject Selection
+$('#view-practice-subject')?.addEventListener('click', e => {
+  const button = e.target.closest('[data-practice-subject]');
+  if (!button) return;
+
+  const subject = button.dataset.practiceSubject;
+
+  if (subject !== 'grammar') return;
+
+  const level = selectedPracticeLevel;
+
+  $('#practiceChapterTitle').textContent = 'Practice Chapter';
+  $('#practiceChapterLevel').textContent = level;
+  $('#practiceChapterSubject').textContent = 'Grammar';
+  $('#practiceChapterCount').textContent = '6 Chapters';
+
+  const grid = $('#practiceChapterGrid');
+
+  grid.innerHTML = Array.from({ length: 6 }, (_, i) => `
+    <button type="button"
+      class="chapter-card practice-chapter-card"
+      data-practice-chapter="${i + 1}">
+      <span class="practice-chapter-number">
+        ${String(i + 1).padStart(2, '0')}
+      </span>
+      <strong>Practice Chapter ${i + 1}</strong>
+      <span class="practice-chapter-arrow">→</span>
+    </button>
+  `).join('');
+
+  openView('practice-chapters');
+});
 $('#view-level')?.addEventListener('click', e => {
   const button = e.target.closest('.quick-link');
   if (!button) return;
