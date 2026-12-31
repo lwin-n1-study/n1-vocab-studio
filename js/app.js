@@ -376,23 +376,26 @@ practiceLevelSelector?.addEventListener('click', e => {
   openView('practice-subject');
 });
 
- // Practice Test Subject Selection
+
+// Practice Test Subject → Chapter → Exercise Types
 $('#view-practice-subject')?.addEventListener('click', e => {
   const button = e.target.closest('[data-practice-subject]');
   if (!button) return;
 
-  const subject = button.dataset.practiceSubject;
-
-  if (subject !== 'grammar') return;
-
-  const level = selectedPracticeLevel;
-
-  $('#practiceChapterTitle').textContent = 'Practice Chapter';
-  $('#practiceChapterLevel').textContent = level;
-  $('#practiceChapterSubject').textContent = 'Grammar';
-  $('#practiceChapterCount').textContent = '6 Chapters';
+  if (button.dataset.practiceSubject !== 'grammar') return;
 
   const grid = $('#practiceChapterGrid');
+  if (!grid) return;
+
+  const title = $('#practiceChapterTitle');
+  const level = $('#practiceChapterLevel');
+  const subject = $('#practiceChapterSubject');
+  const count = $('#practiceChapterCount');
+
+  if (title) title.textContent = 'Practice Chapter';
+  if (level) level.textContent = selectedPracticeLevel;
+  if (subject) subject.textContent = 'Grammar';
+  if (count) count.textContent = '6 Chapters';
 
   grid.innerHTML = Array.from({ length: 6 }, (_, i) => `
     <button type="button"
@@ -408,36 +411,7 @@ $('#view-practice-subject')?.addEventListener('click', e => {
 
   openView('practice-chapters');
 });
- 
-// Practice Test Subject → Chapter Selection
-$('#view-practice-subject')?.addEventListener('click', e => {
-  const button = e.target.closest('[data-practice-subject]');
-  if (!button) return;
 
-  if (button.dataset.practiceSubject !== 'grammar') return;
-
-  const grid = $('#practiceChapterGrid');
-  if (!grid) return;
-
-  $('#practiceChapterTitle').textContent = 'Choose Chapter';
-  $('#practiceChapterLevel').textContent = selectedPracticeLevel;
-  $('#practiceChapterSubject').textContent = 'Grammar';
-  $('#practiceChapterCount').textContent = '6 Chapters';
-
-  grid.innerHTML = Array.from({ length: 6 }, (_, i) => `
-    <button type="button"
-      class="chapter-card practice-chapter-card"
-      data-practice-chapter="${i + 1}">
-      <strong>Practice Chapter ${i + 1}</strong>
-    </button>
-  `).join('');
-
-  openView('practice-chapters');
-});
-
-
-
-// Practice Chapter → Exercise Type Selection
 $('#practiceChapterGrid')?.addEventListener('click', e => {
   const button = e.target.closest('[data-practice-chapter]');
   if (!button) return;
@@ -447,9 +421,11 @@ $('#practiceChapterGrid')?.addEventListener('click', e => {
 
   if (!list) return;
 
-  $('#practiceTypeTitle').textContent =
-    `Practice Chapter ${chapter}`;
-  $('#practiceTypeLevel').textContent = selectedPracticeLevel;
+  const title = $('#practiceTypeTitle');
+  const level = $('#practiceTypeLevel');
+
+  if (title) title.textContent = `Practice Chapter ${chapter}`;
+  if (level) level.textContent = selectedPracticeLevel;
 
   const types = [
     ['completion', 'Sentence Completion'],
