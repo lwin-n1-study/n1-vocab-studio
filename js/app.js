@@ -328,6 +328,54 @@ missionLevelSelector?.addEventListener('click', e => {
 });
 
 
+// ==============================
+// PRACTICE TEST LEVEL SELECTION
+// ==============================
+
+let selectedPracticeLevel =
+  localStorage.getItem('practiceLevel') || 'N1';
+
+const practiceLevelSelector = $('#practiceLevelSelector');
+
+function updatePracticeLevelSelection() {
+  practiceLevelSelector
+    ?.querySelectorAll('[data-practice-level]')
+    .forEach(button => {
+      const selected =
+        button.dataset.practiceLevel === selectedPracticeLevel;
+
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+}
+
+updatePracticeLevelSelection();
+
+practiceLevelSelector?.addEventListener('click', e => {
+  const button = e.target.closest('[data-practice-level]');
+  if (!button) return;
+
+  selectedPracticeLevel = button.dataset.practiceLevel;
+
+  localStorage.setItem('practiceLevel', selectedPracticeLevel);
+
+  updatePracticeLevelSelection();
+
+  const levelLabel = $('#practiceSelectedLevel');
+  const subjectTitle = $('#practiceSubjectTitle');
+
+  if (levelLabel) {
+    levelLabel.textContent = selectedPracticeLevel;
+  }
+
+  if (subjectTitle) {
+    subjectTitle.textContent =
+      `JLPT ${selectedPracticeLevel} Practice Test`;
+  }
+
+  openView('practice-subject');
+});
+
  
 $('#view-level')?.addEventListener('click', e => {
   const button = e.target.closest('.quick-link');
