@@ -1185,6 +1185,111 @@ $('#practiceChapterGrid')?.addEventListener('click', e => {
 });
 
 
+// ==============================
+// SENTENCE COMPLETION — RANDOM 20
+// ==============================
+
+let practiceQuestions = [];
+let currentPracticeQuestion = 0;
+let practiceAnswers = [];
+
+$('#practiceTypeList')?.addEventListener('click', e => {
+  const button = e.target.closest('[data-practice-type]');
+  if (!button) return;
+
+  if (button.dataset.practiceType !== 'completion') return;
+
+  const chapter = Number(
+    $('#practiceTypeTitle')?.textContent.match(/\d+/)?.[0] || 1
+  );
+
+  const pool = window.N1_SENTENCE_COMPLETION_POOL || [];
+
+  const start = (chapter - 1) * 20;
+  const chapterPool = pool.slice(start, start + 20);
+
+  if (chapterPool.length < 20) {
+    alert('ဒီ Chapter အတွက် မေးခွန်း 20 ခု မပြည့်သေးပါ။');
+    return;
+  }
+
+  practiceQuestions = [...chapterPool]
+    .sort(() => Math.random() - 0.5);
+
+  currentPracticeQuestion = 0;
+  practiceAnswers = Array(20).fill(null);
+
+  renderPracticeQuestion();
+  openView('practice-question');
+});
+
+function renderPracticeQuestion() {
+  const question = practiceQuestions[currentPracticeQuestion];
+
+  if (!question) return;
+
+  $('#practiceQuestionTitle').textContent = 'Sentence Completion';
+  $('#practiceQuestionSubtitle').textContent = 'အဖြေမှန်ကို ရွေးချယ်ပါ။';
+  $('#practiceQuestionLevel').textContent = selectedPracticeLevel;
+
+  $('#practiceQuestionProgress').textContent =
+    `${currentPracticeQuestion + 1}/20`;
+
+  $('#practiceQuestionAnswered').textContent =
+    `${practiceAnswers.filter(a => a !== null).length} Answered`;
+
+  $('#practiceQuestionProgressFill').style.width =
+    `${(practiceAnswers.filter(a => a !== null).length / 20) * 100}%`;
+
+  $('#practiceQuestionText').textContent = question.question;
+
+  $('#practiceAnswerList').innerHTML =
+    question.options.map((option, index) => `
+      <button type="button"
+        class="practice-answer-option"
+        data-answer="${index}">
+        <strong>${String.fromCharCode(65 + index)}</strong>
+        <span>${option}</span>
+      </button>
+    `).join('');
+
+  $('#practiceNextButton').disabled =
+    practiceAnswers[currentPracticeQuestion] === null;
+}
+
+$('#practiceAnswerList')?.addEventListener('click', e => {
+  const button = e.target.closest('[data-answer]');
+  if (!button) return;
+
+  const answer = Number(button.dataset.answer);
+  practiceAnswers[currentPracticeQuestion] = answer;
+
+  $('#practiceAnswerList')
+    .querySelectorAll('[data-answer]')
+    .forEach(option => option.classList.remove('selected'));
+
+  button.classList.add('selected');
+
+  $('#practiceQuestionAnswered').textContent =
+    `${practiceAnswers.filter(a => a !== null).length} Answered`;
+
+  $('#practiceQuestionProgressFill').style.width =
+    `${(practiceAnswers.filter(a => a !== null).length / 20) * 100}%`;
+
+  $('#practiceNextButton').disabled = false;
+});
+
+$('#practiceNextButton')?.addEventListener('click', () => {
+  if (practiceAnswers[currentPracticeQuestion] === null) return;
+
+  if (currentPracticeQuestion < 19) {
+    currentPracticeQuestion++;
+    renderPracticeQuestion();
+  } else {
+    alert('မေးခွန်း 20 ခု ဖြေဆိုပြီးပါပြီ။');
+  }
+});
+
 $('#view-level')?.addEventListener('click', e => {
   const button = e.target.closest('.quick-link');
   if (!button) return;
