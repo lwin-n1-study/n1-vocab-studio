@@ -408,6 +408,69 @@ $('#view-practice-subject')?.addEventListener('click', e => {
 
   openView('practice-chapters');
 });
+ 
+// Practice Test Subject → Chapter Selection
+$('#view-practice-subject')?.addEventListener('click', e => {
+  const button = e.target.closest('[data-practice-subject]');
+  if (!button) return;
+
+  if (button.dataset.practiceSubject !== 'grammar') return;
+
+  const grid = $('#practiceChapterGrid');
+  if (!grid) return;
+
+  $('#practiceChapterTitle').textContent = 'Choose Chapter';
+  $('#practiceChapterLevel').textContent = selectedPracticeLevel;
+  $('#practiceChapterSubject').textContent = 'Grammar';
+  $('#practiceChapterCount').textContent = '6 Chapters';
+
+  grid.innerHTML = Array.from({ length: 6 }, (_, i) => `
+    <button type="button"
+      class="chapter-card practice-chapter-card"
+      data-practice-chapter="${i + 1}">
+      <strong>Practice Chapter ${i + 1}</strong>
+    </button>
+  `).join('');
+
+  openView('practice-chapters');
+});
+
+
+// Practice Chapter → Exercise Type Selection
+$('#practiceChapterGrid')?.addEventListener('click', e => {
+  const button = e.target.closest('[data-practice-chapter]');
+  if (!button) return;
+
+  const chapter = Number(button.dataset.practiceChapter);
+  const grid = $('#practiceTypeGrid');
+
+  if (!grid) return;
+
+  const types = [
+    ['completion', 'Sentence Completion'],
+    ['selection', 'Grammar Selection'],
+    ['arrangement', 'Sentence Arrangement'],
+    ['similar', 'Similar Grammar'],
+    ['challenge', 'Challenge Practice'],
+    ['text', 'Text Grammar']
+  ];
+
+  $('#practiceTypeLevel').textContent = selectedPracticeLevel;
+
+  grid.innerHTML = types.map((type, index) => `
+    <button type="button"
+      class="practice-type-row"
+      data-practice-type="${type[0]}">
+      <strong>${String(index + 1).padStart(2, '0')}</strong>
+      <span>${type[1]}</span>
+      <small>20 Questions</small>
+      <b>→</b>
+    </button>
+  `).join('');
+
+  openView('practice-types');
+});
+
 $('#view-level')?.addEventListener('click', e => {
   const button = e.target.closest('.quick-link');
   if (!button) return;
