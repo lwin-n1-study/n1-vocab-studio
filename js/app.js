@@ -282,6 +282,18 @@ $('#view-dashboard')?.addEventListener('click', e => {
   if (!card) return;
   openView('daily-mission');
 });
+ 
+// Dashboard Practice Test
+$('#view-dashboard')?.addEventListener('click', e => {
+  const card = e.target.closest(
+    '[data-dashboard-action="practice"]'
+  );
+
+  if (!card) return;
+
+  openView('practice-level');
+});
+
  // Daily Mission Level Selection
 let selectedMissionLevel =
   localStorage.getItem('dailyMissionLevel') || 'N1';
