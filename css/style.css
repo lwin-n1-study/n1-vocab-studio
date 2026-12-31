@@ -3828,3 +3828,203 @@ body:not(.dark) .grammar-card p {
   }
 }
 
+/* ==============================
+   PREMIUM COMPACT PRACTICE QUESTION
+============================== */
+
+#view-practice-question {
+  padding-top: 0;
+}
+
+#view-practice-question > .secondary-btn {
+  margin-bottom: 12px;
+}
+
+#view-practice-question .practice-heading {
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+#view-practice-question .practice-heading h1 {
+  font-size: 23px;
+  margin-bottom: 4px;
+}
+
+#view-practice-question .practice-question-panel {
+  padding: 18px;
+  margin-top: 0;
+  border-radius: 14px;
+}
+
+#view-practice-question .practice-question-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+#view-practice-question .practice-question-progress strong {
+  font-size: 15px;
+  color: var(--blue);
+}
+
+#view-practice-question .practice-question-progress span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#view-practice-question .practice-question-content {
+  margin: 17px 0 18px;
+}
+
+#view-practice-question .practice-question-content .eyebrow {
+  margin-bottom: 8px;
+}
+
+#view-practice-question .practice-question-content h2 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 19px;
+  line-height: 1.85;
+  font-weight: 650;
+  margin: 0;
+  color: var(--ink);
+}
+
+#view-practice-question .practice-answer-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+#view-practice-question .practice-answer-option {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  font: 500 14px 'Noto Sans Myanmar', sans-serif;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+#view-practice-question .practice-answer-option strong {
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 13px;
+}
+
+#view-practice-question .practice-answer-option span {
+  flex: 1;
+  line-height: 1.7;
+}
+
+#view-practice-question .practice-answer-option:hover,
+#view-practice-question .practice-answer-option.selected {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+#view-practice-question .practice-answer-option.selected strong {
+  background: var(--blue);
+  color: #fff;
+}
+
+#view-practice-question #practiceNextButton {
+  display: block;
+  width: auto;
+  min-width: 145px;
+  min-height: 46px;
+  margin: 0 0 0 auto;
+  padding: 11px 18px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+/* Mobile Compact Layout */
+@media (max-width: 700px) {
+  #view-practice-question {
+    margin-top: -12px;
+  }
+
+  #view-practice-question > .secondary-btn {
+    margin-bottom: 9px;
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  #view-practice-question .practice-heading {
+    margin-bottom: 9px;
+    gap: 8px;
+  }
+
+  #view-practice-question .practice-heading h1 {
+    font-size: 20px;
+    margin-bottom: 3px;
+  }
+
+  #view-practice-question .practice-heading .subheading {
+    font-size: 11px;
+  }
+
+  #view-practice-question .practice-question-panel {
+    padding: 14px;
+  }
+
+  #view-practice-question .practice-question-content {
+    margin: 13px 0 14px;
+  }
+
+  #view-practice-question .practice-question-content h2 {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  #view-practice-question .practice-answer-list {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  #view-practice-question .practice-answer-option {
+    min-height: 56px;
+    padding: 11px 12px;
+    gap: 11px;
+    font-size: 14px;
+  }
+
+  #view-practice-question .practice-answer-option strong {
+    width: 30px;
+    height: 30px;
+  }
+
+  #view-practice-question #practiceNextButton {
+    min-width: 140px;
+    min-height: 44px;
+    font-size: 11px;
+  }
+}
+
+.dark #view-practice-question .practice-answer-option {
+  background: #192840;
+  border-color: #34445e;
+  color: #e9eef8;
+}
+
+.dark #view-practice-question .practice-answer-option.selected,
+.dark #view-practice-question .practice-answer-option:hover {
+  background: #263b60;
+  border-color: #718cf0;
+}
+
