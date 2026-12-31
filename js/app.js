@@ -436,15 +436,20 @@ $('#view-practice-subject')?.addEventListener('click', e => {
 });
 
 
+
 // Practice Chapter → Exercise Type Selection
 $('#practiceChapterGrid')?.addEventListener('click', e => {
   const button = e.target.closest('[data-practice-chapter]');
   if (!button) return;
 
   const chapter = Number(button.dataset.practiceChapter);
-  const grid = $('#practiceTypeGrid');
+  const list = $('#practiceTypeList');
 
-  if (!grid) return;
+  if (!list) return;
+
+  $('#practiceTypeTitle').textContent =
+    `Practice Chapter ${chapter}`;
+  $('#practiceTypeLevel').textContent = selectedPracticeLevel;
 
   const types = [
     ['completion', 'Sentence Completion'],
@@ -455,21 +460,19 @@ $('#practiceChapterGrid')?.addEventListener('click', e => {
     ['text', 'Text Grammar']
   ];
 
-  $('#practiceTypeLevel').textContent = selectedPracticeLevel;
-
-  grid.innerHTML = types.map((type, index) => `
+  list.innerHTML = types.map((type, index) => `
     <button type="button"
-      class="practice-type-row"
+      class="practice-type-item"
       data-practice-type="${type[0]}">
       <strong>${String(index + 1).padStart(2, '0')}</strong>
       <span>${type[1]}</span>
-      <small>20 Questions</small>
       <b>→</b>
     </button>
   `).join('');
 
   openView('practice-types');
 });
+
 
 $('#view-level')?.addEventListener('click', e => {
   const button = e.target.closest('.quick-link');
