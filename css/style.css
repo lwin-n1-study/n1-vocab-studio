@@ -3229,3 +3229,63 @@ body:not(.dark) .grammar-card p {
     right: 44px !important;
   }
 }
+
+/* Premium Practice Test Level Buttons */
+#practiceLevelSelector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+#practiceLevelSelector button {
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  padding: 12px 4px;
+  border: 1px solid #dce4f5;
+  border-radius: 15px;
+  background: #f5f7fc;
+  color: #42516b;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#practiceLevelSelector button.active {
+  background: linear-gradient(135deg, #4268df, #718cf0);
+  color: #fff;
+  border-color: #4268df;
+  box-shadow: 0 6px 16px #4268df35;
+  transform: translateY(-2px);
+}
+
+#practiceLevelSelector button:active {
+  transform: scale(.96);
+}
+
+.dark #practiceLevelSelector button {
+  background: #22344f;
+  border-color: #394e70;
+  color: #dce6fa;
+}
+
+.dark #practiceLevelSelector button.active {
+  background: linear-gradient(135deg, #4268df, #718cf0);
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  #practiceLevelSelector {
+    gap: 9px;
+  }
+
+  #practiceLevelSelector button {
+    min-height: 68px;
+    font-size: 19px;
+    border-radius: 13px;
+  }
+}
+
