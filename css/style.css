@@ -4219,3 +4219,65 @@ body:not(.dark) .grammar-card p {
 .dark #view-practice-question .practice-question-content .eyebrow {
   color: #c6d8f5 !important;
 }
+
+/* N1 VOCAB CHAPTER TITLES — PREMIUM COMPACT */
+
+#vocabChapterGrid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+}
+
+#vocabChapterGrid .chapter-card {
+  display: grid !important;
+  grid-template-columns: 76px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-height: 58px !important;
+  padding: 10px 14px !important;
+  text-align: left !important;
+  border: 1px solid #dce5f4 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(110deg, #fff, #f3f6ff) !important;
+  box-shadow: 0 3px 10px rgba(24, 48, 83, .06) !important;
+}
+
+#vocabChapterGrid .chapter-card strong {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #4268df !important;
+  white-space: nowrap !important;
+}
+
+#vocabChapterGrid .chapter-card span {
+  min-width: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  color: #203451 !important;
+}
+
+#vocabChapterGrid .chapter-card small {
+  font-size: 11px !important;
+  color: #71819b !important;
+  white-space: nowrap !important;
+}
+
+.dark #vocabChapterGrid .chapter-card {
+  background: linear-gradient(110deg, #1b2e4c, #243d63) !important;
+  border-color: #3b5275 !important;
+}
+
+.dark #vocabChapterGrid .chapter-card strong {
+  color: #91adff !important;
+}
+
+.dark #vocabChapterGrid .chapter-card span {
+  color: #edf3ff !important;
+}
+
+.dark #vocabChapterGrid .chapter-card small {
+  color: #b4c5e0 !important;
+}
+
