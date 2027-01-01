@@ -3569,48 +3569,54 @@ body:not(.dark) .grammar-card p {
 .dark #view-practice-subject .practice-subject-info small {
   color: #b2c0d8;
 }
-/* PREMIUM PRACTICE CHAPTER CARDS */
+/* PREMIUM COMPACT PRACTICE CHAPTER CARDS */
 
 #practiceChapterGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 22px;
+  gap: 9px;
+  margin-top: 15px;
 }
 
 #practiceChapterGrid .practice-chapter-card {
   width: 100%;
-  min-height: 105px;
-  padding: 22px 24px;
+  min-height: 76px;
+  padding: 13px 16px;
   display: flex;
   align-items: center;
-  gap: 20px;
-  border: 1px solid #d8e3f5;
-  border-radius: 20px;
-  background: linear-gradient(120deg, #ffffff, #edf3ff);
+  gap: 14px;
+  border: 1px solid #dce5f4;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #ffffff, #f3f6ff);
   color: #192f52;
   text-align: left;
-  box-shadow: 0 5px 16px rgba(24, 48, 83, .09);
+  box-shadow: 0 3px 10px rgba(24, 48, 83, .055);
   cursor: pointer;
   transition: .2s ease;
 }
 
+#practiceChapterGrid .practice-chapter-card:hover {
+  border-color: #9aaff0;
+  box-shadow: 0 6px 16px rgba(24, 48, 83, .09);
+  transform: translateY(-2px);
+}
+
 #practiceChapterGrid .practice-chapter-card:active {
-  transform: scale(.98);
+  transform: scale(.985);
 }
 
 #practiceChapterGrid .practice-chapter-number {
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
   display: grid;
   place-items: center;
-  border-radius: 17px;
+  border-radius: 12px;
   background: linear-gradient(145deg, #203e70, #4772dc);
   color: #ffffff;
   font-size: 21px;
   font-weight: 800;
-  box-shadow: 0 5px 12px rgba(55, 99, 190, .22);
+  box-shadow: 0 3px 9px rgba(55, 99, 190, .18);
 }
 
 #practiceChapterGrid .practice-chapter-card strong {
@@ -3628,21 +3634,21 @@ body:not(.dark) .grammar-card p {
 
 @media (max-width: 600px) {
   #practiceChapterGrid {
-    gap: 14px;
+    gap: 8px;
+    margin-top: 13px;
   }
 
   #practiceChapterGrid .practice-chapter-card {
-    min-height: 100px;
-    padding: 18px;
-    gap: 16px;
-    border-radius: 18px;
+    min-height: 70px;
+    padding: 11px 13px;
+    gap: 12px;
+    border-radius: 12px;
   }
 
   #practiceChapterGrid .practice-chapter-number {
-    width: 54px;
-    height: 54px;
-    flex-basis: 54px;
-    font-size: 20px;
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
   }
 
   #practiceChapterGrid .practice-chapter-card strong {
@@ -3651,16 +3657,15 @@ body:not(.dark) .grammar-card p {
 }
 
 .dark #practiceChapterGrid .practice-chapter-card {
-  background: linear-gradient(120deg, #1b2e4c, #243d63);
+  background: linear-gradient(110deg, #1b2e4c, #243d63);
   border-color: #3b5275;
   color: #f0f4ff;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, .18);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .16);
 }
 
 .dark #practiceChapterGrid .practice-chapter-arrow {
   color: #a9c2f4;
 }
-
 /* PREMIUM PRACTICE TYPE LIST */
 #practiceTypeGrid {
   display: grid;
