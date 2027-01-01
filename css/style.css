@@ -3944,3 +3944,80 @@ body:not(.dark) .grammar-card p {
   font-size: 11px;
   border-radius: 10px;
 }
+/* Mobile Compact Question Layout */
+
+@media (max-width: 700px) {
+
+  #view-practice-question .practice-question-panel {
+
+    padding: 13px;
+
+  }
+
+  #view-practice-question .practice-question-content {
+
+    margin: 11px 0 12px;
+
+    padding: 11px 12px;
+
+  }
+
+  #view-practice-question .practice-question-content h2 {
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+  }
+
+  #view-practice-question .practice-answer-list {
+
+    gap: 7px;
+
+    margin-bottom: 11px;
+
+  }
+
+  #view-practice-question .practice-answer-option {
+
+    min-height: 48px;
+
+    padding: 9px 11px;
+
+    font-size: 13px;
+
+  }
+
+  #view-practice-question #practiceNextButton {
+
+    min-width: 132px;
+
+    min-height: 40px;
+
+    font-size: 11px;
+
+  }
+
+}
+
+/* Dark Mode */
+
+.dark #view-practice-question .practice-answer-option {
+
+  background: #192840;
+
+  border-color: #34445e;
+
+  color: #e9eef8;
+
+}
+
+.dark #view-practice-question .practice-answer-option.selected,
+
+.dark #view-practice-question .practice-answer-option:hover {
+
+  background: #263b60;
+
+  border-color: #718cf0;
+
+}
