@@ -3996,3 +3996,60 @@ body:not(.dark) .grammar-card p {
   border-color: #718cf0;
 
 }
+/* COMPACT PRACTICE CHAPTER PAGE SPACING */
+
+#view-practice-chapters > .secondary-btn {
+  margin-bottom: 12px;
+}
+
+#view-practice-chapters .practice-heading {
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#view-practice-chapters .practice-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+#view-practice-chapters .practice-heading h1 {
+  margin-bottom: 5px;
+}
+
+#view-practice-chapters .practice-heading .subheading {
+  line-height: 1.6;
+}
+
+#view-practice-chapters .practice-chapter-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0 0 10px;
+}
+
+#view-practice-chapters .practice-chapter-summary > div {
+  margin: 0;
+}
+
+#view-practice-chapters #practiceChapterGrid {
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  #view-practice-chapters > .secondary-btn {
+    margin-bottom: 10px;
+  }
+
+  #view-practice-chapters .practice-heading {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  #view-practice-chapters .practice-chapter-summary {
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+
+  #view-practice-chapters #practiceChapterGrid {
+    margin-top: 6px;
+  }
+}
