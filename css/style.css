@@ -3835,4 +3835,112 @@ body:not(.dark) .grammar-card p {
 #view-practice-question {
   padding-top: 0;
 }
+/* PREMIUM COMPACT QUESTION AREA */
 
+#view-practice-question .practice-question-panel {
+  padding: 16px;
+  margin-top: 0;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+}
+
+#view-practice-question .practice-question-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+#view-practice-question .practice-question-progress strong {
+  font-size: 14px;
+  color: var(--blue);
+}
+
+#view-practice-question .practice-question-progress span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#view-practice-question .practice-question-content {
+  margin: 13px 0 14px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: var(--blue-light);
+}
+
+#view-practice-question .practice-question-content .eyebrow {
+  margin-bottom: 6px;
+  font-size: 9px;
+}
+
+#view-practice-question .practice-question-content h2 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  font-weight: 650;
+  margin: 0;
+  color: var(--ink);
+}
+
+#view-practice-question .practice-answer-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 0 0 13px;
+}
+
+#view-practice-question .practice-answer-option {
+  width: 100%;
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  font: 500 13px 'Noto Sans Myanmar', sans-serif;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+#view-practice-question .practice-answer-option strong {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 12px;
+}
+
+#view-practice-question .practice-answer-option span {
+  flex: 1;
+  line-height: 1.6;
+}
+
+#view-practice-question .practice-answer-option:hover,
+#view-practice-question .practice-answer-option.selected {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+#view-practice-question .practice-answer-option.selected strong {
+  background: var(--blue);
+  color: #fff;
+}
+
+#view-practice-question #practiceNextButton {
+  display: block;
+  width: fit-content;
+  min-width: 138px;
+  min-height: 42px;
+  margin: 0 0 0 auto;
+  padding: 10px 16px;
+  font-size: 11px;
+  border-radius: 10px;
+}
