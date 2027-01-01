@@ -1449,9 +1449,16 @@ function renderChapterWords() {
   w => (w.level || 'N1') === currentLevel
 );
 
-  const start = (currentChapter - 1) * 50;
-  const chapterWords = allLevelWords.slice(start, start + 50);
+    const start = currentChapter === 1
+    ? 0
+    : 100 + (currentChapter - 2) * 50;
 
+  const chapterSize = currentChapter === 1 ? 100 : 50;
+
+  const chapterWords = allLevelWords.slice(
+    start,
+    start + chapterSize
+  );
   grid.style.display = 'none';
   grid.hidden = true;
 
