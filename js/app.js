@@ -1195,32 +1195,56 @@ $('#practiceChapterGrid')?.addEventListener('click', e => {
 // SENTENCE COMPLETION — RANDOM 20
 // ==============================
 
+
 let practiceQuestions = [];
 let currentPracticeQuestion = 0;
 let practiceAnswers = [];
+let currentPracticeType = 'completion';
 
 $('#practiceTypeList')?.addEventListener('click', e => {
   const button = e.target.closest('[data-practice-type]');
   if (!button) return;
 
-  if (button.dataset.practiceType !== 'completion') return;
+  const type = button.dataset.practiceType;
 
-  const chapter = Number(
-    $('#practiceTypeTitle')?.textContent.match(/\d+/)?.[0] || 1
-  );
+  if (type !== 'completion' && type !== 'selection') return;
 
-  const pool = window.N1_SENTENCE_COMPLETION_POOL || [];
+  currentPracticeType = type;
 
-  const start = (chapter - 1) * 20;
-  const chapterPool = pool.slice(start, start + 20);
+  if (type === 'completion') {
+    const chapter = Number(
+      $('#practiceTypeTitle')?.textContent.match(/\d+/)?.[0] || 1
+    );
 
-  if (chapterPool.length < 20) {
-    alert('ဒီ Chapter အတွက် မေးခွန်း 20 ခု မပြည့်သေးပါ။');
-    return;
+    const pool = window.N1_SENTENCE_COMPLETION_POOL || [];
+    const start = (chapter - 1) * 20;
+    const chapterPool = pool.slice(start, start + 20);
+
+    if (chapterPool.length < 20) {
+      alert('ဒီ Chapter အတွက် မေးခွန်း 20 ခု မပြည့်သေးပါ။');
+      return;
+    }
+
+    practiceQuestions = [...chapterPool]
+      .sort(() => Math.random() - 0.5);
+
+  } else {
+    const pool = window.N1_GRAMMAR_SELECTION_POOL || [];
+
+    if (pool.length < 20) {
+      alert('Grammar Selection မေးခွန်း 100 ခုကို အရင်ထည့်သွင်းပါ။');
+      return;
+    }
+
+    const shuffled = [...pool];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    practiceQuestions = shuffled.slice(0, 20);
   }
-
-  practiceQuestions = [...chapterPool]
-    .sort(() => Math.random() - 0.5);
 
   currentPracticeQuestion = 0;
   practiceAnswers = Array(20).fill(null);
@@ -1228,6 +1252,7 @@ $('#practiceTypeList')?.addEventListener('click', e => {
   renderPracticeQuestion();
   openView('practice-question');
 });
+
 
 function renderPracticeQuestion() {
   const question = practiceQuestions[currentPracticeQuestion];
