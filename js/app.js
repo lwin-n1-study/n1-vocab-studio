@@ -1266,34 +1266,83 @@ $('#practiceTypeList')?.addEventListener('click', e => {
 
 function renderPracticeQuestion() {
   const question = practiceQuestions[currentPracticeQuestion];
-
   if (!question) return;
-
-  $('#practiceQuestionTitle').textContent = 'Sentence Completion';
-  $('#practiceQuestionSubtitle').textContent = 'အဖြေမှန်ကို ရွေးချယ်ပါ။';
+  const isArrangement = currentPracticeType === 'arrangement';
+  $('#practiceQuestionTitle').textContent =
+    isArrangement ? 'Sentence Arrangement' :
+    currentPracticeType === 'selection' ? 'Grammar Selection' :
+    'Sentence Completion';
+  $('#practiceQuestionSubtitle').textContent =
+    isArrangement
+      ? 'စာကြောင်းအစိတ်အပိုင်းများကို မှန်ကန်သောအစီအစဉ်အတိုင်း ရွေးချယ်ပါ။'
+      : 'အဖြေမှန်ကို ရွေးချယ်ပါ။';
   $('#practiceQuestionLevel').textContent = selectedPracticeLevel;
-
   $('#practiceQuestionProgress').textContent =
     `${currentPracticeQuestion + 1}/20`;
-
+  const answeredCount =
+    practiceAnswers.filter(a => a !== null).length;
   $('#practiceQuestionAnswered').textContent =
-    `${practiceAnswers.filter(a => a !== null).length} Answered`;
-
+    `${answeredCount} Answered`;
   $('#practiceQuestionProgressFill').style.width =
-    `${(practiceAnswers.filter(a => a !== null).length / 20) * 100}%`;
-
-  $('#practiceQuestionText').textContent = question.question;
-
-  $('#practiceAnswerList').innerHTML =
-    question.options.map((option, index) => `
-      <button type="button"
-        class="practice-answer-option"
-        data-answer="${index}">
-        <strong>${String.fromCharCode(65 + index)}</strong>
-        <span>${option}</span>
-      </button>
-    `).join('');
-
+    `${answeredCount / 20 * 100}%`;
+  if (isArrangement) {
+    const selected = Array.isArray(
+      practiceAnswers[currentPracticeQuestion]
+    ) ? practiceAnswers[currentPracticeQuestion] : [];
+    const slots = Array.from({ length: 4 }, (_, i) => {
+      const optionIndex = selected[i];
+      const value = optionIndex === undefined
+        ? '＿'
+        : question.options[optionIndex];
+      return `
+        <div class="star-arrangement-slot">
+          <strong>${i === question.starSlot ? '★' : i + 1}</strong>
+          <span>${esc(value)}</span>
+        </div>
+      `;
+    }).join('');
+    $('#practiceQuestionText').innerHTML = `
+      <div class="star-question-sentence">
+        ${esc(question.sentence)}
+      </div>
+      <div class="star-arrangement-slots">
+        ${slots}
+      </div>
+      <p>အစီအစဉ် ${selected.length}/4</p>
+    `;
+    $('#practiceAnswerList').innerHTML =
+      question.options.map((option, index) => `
+        <button type="button"
+          class="practice-answer-option"
+          data-star-option="${index}"
+          ${selected.includes(index) ? 'disabled' : ''}>
+          <strong>${String.fromCharCode(65 + index)}</strong>
+          <span>${esc(option)}</span>
+        </button>
+      `).join('');
+    if (selected.length === 4) {
+      const correct = selected.every(
+        (value, index) => value === question.order[index]
+      );
+      $('#practiceQuestionText').insertAdjacentHTML(
+        'beforeend',
+        `<p class="star-result">
+          ${correct ? '✓ မှန်ကန်ပါတယ်။' : '✕ မမှန်သေးပါ။'}
+        </p>`
+      );
+    }
+  } else {
+    $('#practiceQuestionText').textContent = question.question;
+    $('#practiceAnswerList').innerHTML =
+      question.options.map((option, index) => `
+        <button type="button"
+          class="practice-answer-option"
+          data-answer="${index}">
+          <strong>${String.fromCharCode(65 + index)}</strong>
+          <span>${esc(option)}</span>
+        </button>
+      `).join('');
+  }
   $('#practiceNextButton').disabled =
     practiceAnswers[currentPracticeQuestion] === null;
 }
