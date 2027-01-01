@@ -1346,38 +1346,43 @@ function renderPracticeQuestion() {
   $('#practiceNextButton').disabled =
     practiceAnswers[currentPracticeQuestion] === null;
 }
-
+ 
 $('#practiceAnswerList')?.addEventListener('click', e => {
+  if (currentPracticeType === 'arrangement') {
+    const button = e.target.closest('[data-star-option]');
+    if (!button) return;
+    const selected = practiceAnswers[currentPracticeQuestion];
+    if (!Array.isArray(selected)) return;
+    if (selected.length >= 4) return;
+    const optionIndex = Number(button.dataset.starOption);
+    if (selected.includes(optionIndex)) return;
+    selected.push(optionIndex);
+    if (selected.length === 4) {
+      const question = practiceQuestions[currentPracticeQuestion];
+      const correct = selected.every(
+        (value, index) => value === question.order[index]
+      );
+      practiceAnswers[currentPracticeQuestion] = selected;
+      if (!correct) {
+        // အဖြေမှားလည်း ပြန်ကြည့်နိုင်ရန် ထိန်းထားသည်။
+      }
+    }
+    renderPracticeQuestion();
+    return;
+  }
   const button = e.target.closest('[data-answer]');
   if (!button) return;
-
   const answer = Number(button.dataset.answer);
   practiceAnswers[currentPracticeQuestion] = answer;
-
   $('#practiceAnswerList')
     .querySelectorAll('[data-answer]')
     .forEach(option => option.classList.remove('selected'));
-
   button.classList.add('selected');
-
   $('#practiceQuestionAnswered').textContent =
     `${practiceAnswers.filter(a => a !== null).length} Answered`;
-
   $('#practiceQuestionProgressFill').style.width =
-    `${(practiceAnswers.filter(a => a !== null).length / 20) * 100}%`;
-
+    `${practiceAnswers.filter(a => a !== null).length / 20 * 100}%`;
   $('#practiceNextButton').disabled = false;
-});
-
-$('#practiceNextButton')?.addEventListener('click', () => {
-  if (practiceAnswers[currentPracticeQuestion] === null) return;
-
-  if (currentPracticeQuestion < 19) {
-    currentPracticeQuestion++;
-    renderPracticeQuestion();
-  } else {
-    alert('မေးခွန်း 20 ခု ဖြေဆိုပြီးပါပြီ။');
-  }
 });
 
 $('#view-level')?.addEventListener('click', e => {
