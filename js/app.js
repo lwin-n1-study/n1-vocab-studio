@@ -1438,31 +1438,52 @@ $('#view-level')?.addEventListener('click', e => {
 });
 
 
+
 let currentChapter = 1;
 let isChapterOpen = false;
+
+function getVocabChapters() {
+  if (currentLevel === 'N1') {
+    return window.N1_VOCAB_CHAPTERS || [];
+  }
+
+  return Array.from({ length: 24 }, (_, i) => ({
+    id: i + 1,
+    title: `Chapter ${i + 1}`,
+    subtitle: ''
+  }));
+}
 
 function renderChapterWords() {
   const grid = $('#vocabChapterGrid');
   const chapterView = $('#chapterVocabularyView');
 
- const allLevelWords = words().filter(
-  w => (w.level || 'N1') === currentLevel
-);
+  const chapters = getVocabChapters();
+  const chapter = chapters.find(
+    item => Number(item.id) === currentChapter
+  );
 
-    const start = (currentChapter - 1) * 100;
-const chapterWords = allLevelWords.slice(start, start + 100);
+  const chapterWords = words().filter(
+    w =>
+      (w.level || 'N1') === currentLevel &&
+      Number(w.chapter) === currentChapter
+  );
+
   grid.style.display = 'none';
   grid.hidden = true;
 
   chapterView.style.display = 'block';
   chapterView.hidden = false;
 
-  $('#chapterTitle').textContent = `Chapter ${currentChapter}`;
+  $('#chapterTitle').textContent = chapter
+    ? `Chapter ${currentChapter} · ${chapter.title}`
+    : `Chapter ${currentChapter}`;
 
   $('#chapterWordList').innerHTML = chapterWords.length
     ? chapterWords.map(row).join('')
     : '<div class="empty-state">ဒီ Chapter မှာ ဝေါဟာရ မရှိသေးပါ။</div>';
 }
+
 function renderWords() {
   const grid = $('#vocabChapterGrid');
   const chapterView = $('#chapterVocabularyView');
@@ -1474,17 +1495,33 @@ function renderWords() {
     return;
   }
 
+  const chapters = getVocabChapters();
+
+  const levelWords = words().filter(
+    w => (w.level || 'N1') === currentLevel
+  );
+
   grid.style.display = '';
   chapterView.style.display = '';
 
   grid.hidden = false;
   chapterView.hidden = true;
 
-  grid.innerHTML = Array.from({ length: 24 }, (_, i) => `
-    <button class="chapter-card" type="button" data-chapter="${i + 1}">
-      Chapter ${i + 1}
-    </button>
-  `).join('');
+  grid.innerHTML = chapters.map(chapter => {
+    const count = levelWords.filter(
+      w => Number(w.chapter) === Number(chapter.id)
+    ).length;
+
+    return `
+      <button class="chapter-card" type="button"
+        data-chapter="${chapter.id}">
+        <strong>Chapter ${String(chapter.id).padStart(2, '0')}</strong>
+        <span>${chapter.title}</span>
+        <small>${chapter.subtitle || ''}</small>
+        <small>${count} Words</small>
+      </button>
+    `;
+  }).join('');
 }
 
 $('#vocabChapterGrid')?.addEventListener('click', e => {
@@ -1501,6 +1538,7 @@ $('#backToChapters')?.addEventListener('click', () => {
   isChapterOpen = false;
   renderWords();
 });
+
 
 
  
