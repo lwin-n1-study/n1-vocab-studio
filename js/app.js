@@ -1118,6 +1118,12 @@ $('#view-practice-subject')?.addEventListener('click', e => {
   if (!button) return;
 
   if (button.dataset.practiceSubject !== 'grammar') return;
+ if (selectedPracticeLevel !== 'N1') {
+  alert(
+    `${selectedPracticeLevel} Grammar Practice မေးခွန်းများ မရှိသေးပါ။`
+  );
+  return;
+}
 
   const grid = $('#practiceChapterGrid');
   if (!grid) return;
