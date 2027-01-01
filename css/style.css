@@ -4201,3 +4201,21 @@ body:not(.dark) .grammar-card p {
 .dark #view-practice-question #practiceQuestionText {
   color: #f4f7ff !important;
 }
+/* FINAL FIX - GRAMMAR QUESTION DARK MODE */
+
+.dark #view-practice-question .practice-question-content {
+  background: #243b5c !important;
+  border: 1px solid #405b80 !important;
+}
+
+.dark #view-practice-question .practice-question-content h2,
+.dark #view-practice-question #practiceQuestionText {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.dark #view-practice-question .practice-question-content .eyebrow {
+  color: #c6d8f5 !important;
+}
