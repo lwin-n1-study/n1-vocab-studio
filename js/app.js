@@ -1204,51 +1204,61 @@ let currentPracticeType = 'completion';
 $('#practiceTypeList')?.addEventListener('click', e => {
   const button = e.target.closest('[data-practice-type]');
   if (!button) return;
-
   const type = button.dataset.practiceType;
-
-  if (type !== 'completion' && type !== 'selection') return;
-
+  if (!['completion', 'selection', 'arrangement'].includes(type)) {
+    return;
+  }
   currentPracticeType = type;
-
-  if (type === 'completion') {
-    const chapter = Number(
-      $('#practiceTypeTitle')?.textContent.match(/\d+/)?.[0] || 1
-    );
-
-    const pool = window.N1_SENTENCE_COMPLETION_POOL || [];
-    const start = (chapter - 1) * 20;
-    const chapterPool = pool.slice(start, start + 20);
-
-    if (chapterPool.length < 20) {
-      alert('ဒီ Chapter အတွက် မေးခွန်း 20 ခု မပြည့်သေးပါ။');
+  if (type === 'arrangement') {
+    if (selectedPracticeLevel !== 'N1') {
+      alert('N1 Sentence Arrangement မေးခွန်းများသာ ရရှိနိုင်ပါသည်။');
       return;
     }
-
-    practiceQuestions = [...chapterPool]
-      .sort(() => Math.random() - 0.5);
-
-  } else {
-    const pool = window.N1_GRAMMAR_SELECTION_POOL || [];
-
+    const pool = window.N1_STAR_POOL || [];
     if (pool.length < 20) {
-      alert('Grammar Selection မေးခွန်း 100 ခုကို အရင်ထည့်သွင်းပါ။');
+      alert('Sentence Arrangement မေးခွန်း 20 ခု မပြည့်သေးပါ။');
       return;
     }
-
     const shuffled = [...pool];
-
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-
     practiceQuestions = shuffled.slice(0, 20);
   }
-
+  else if (type === 'completion') {
+    const chapter = Number(
+      $('#practiceTypeTitle')?.textContent.match(/\d+/)?.[0] || 1
+    );
+    const pool = window.N1_SENTENCE_COMPLETION_POOL || [];
+    const start = (chapter - 1) * 20;
+    const chapterPool = pool.slice(start, start + 20);
+    if (chapterPool.length < 20) {
+      alert('ဒီ Chapter အတွက် မေးခွန်း 20 ခု မပြည့်သေးပါ။');
+      return;
+    }
+    practiceQuestions = [...chapterPool];
+    for (let i = practiceQuestions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [practiceQuestions[i], practiceQuestions[j]] =
+        [practiceQuestions[j], practiceQuestions[i]];
+    }
+  }
+  else {
+    const pool = window.N1_GRAMMAR_SELECTION_POOL || [];
+    if (pool.length < 20) {
+      alert('Grammar Selection မေးခွန်း 100 ခုကို အရင်ထည့်သွင်းပါ။');
+      return;
+    }
+    const shuffled = [...pool];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    practiceQuestions = shuffled.slice(0, 20);
+  }
   currentPracticeQuestion = 0;
   practiceAnswers = Array(20).fill(null);
-
   renderPracticeQuestion();
   openView('practice-question');
 });
