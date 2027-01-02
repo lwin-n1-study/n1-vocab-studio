@@ -3,8 +3,21 @@
  const STORE='n1-vocab-studio-v1'; let state={bookmarks:[],learned:[],custom:[],dark:false};
  try{state={...state,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){}
    state.edits ||= {};
- state.learning ||= [];
-  const base=window.N1_VOCABULARY||[];
+
+if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
+if (!Array.isArray(state.learned)) state.learned = [];
+if (!Array.isArray(state.learning)) state.learning = [];
+
+if (!Array.isArray(state.custom)) {
+  const savedCustom = state.custom;
+  state.custom = savedCustom && typeof savedCustom === 'object'
+    ? (savedCustom.kanji
+        ? [savedCustom]
+        : Object.values(savedCustom).filter(item => item && typeof item === 'object'))
+    : [];
+}
+
+const base=window.N1_VOCABULARY||[];
  console.log('Business words:', base.filter(w=>w.category==='business'));
   const words=()=>[...base.map(w=>({...w,...(state.edits[w.id]||{})})),...state.custom];
   const save=()=>localStorage.setItem(STORE,JSON.stringify(state));
