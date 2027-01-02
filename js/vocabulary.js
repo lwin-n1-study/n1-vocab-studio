@@ -27,62 +27,7 @@ window.N1_VOCAB_CHAPTERS = [
 
   console.info('[N1 Vocab] Expansion 01 loaded.');
 })();
-/* N1 Vocab Studio - Topic Category System */
-(() => {
-  const categoryMap = {
-    // General & Abstract
-    aimai: 'general',
-    ichijirushii: 'general',
-    kencho: 'general',
-    izen: 'general',
-    sokonau: 'general',
-    yoti: 'general',
-    toboshii: 'general',
-    manukareru: 'general',
-    semaru: 'general',
-    moppara: 'general',
 
-    // Business & Work
-    suikou: 'business',
-    mikomu: 'business',
-    kaneru: 'business',
-    togeru: 'business',
-    kanesonaeru: 'business',
-    enkatsu: 'business',
-
-    // Society & Politics
-    'dakyō': 'society',
-    kenen: 'society',
-    yoginaku: 'society',
-    kainyu: 'society',
-    motarasu: 'society',
-    tomonau: 'society',
-    oyobosu: 'society',
-
-    // Science & Technology
-    // Reserved for future vocabulary
-
-    // Psychology & Thinking
-    'shinchō': 'psychology',
-    kokufuku: 'psychology',
-    kenmei: 'psychology',
-    rokotsu: 'psychology',
-    misueru: 'psychology',
-
-    // Reading & Expression
-    unagasu: 'expression',
-    haaku: 'expression',
-    ketsujo: 'expression',
-    fumaeru: 'expression'
-  };
-
-  for (const word of window.N1_VOCABULARY || []) {
-    const category = categoryMap[word.id];
-    if (category) word.category = category;
-  }
-
-  console.info('[N1 Vocab] Topic categories assigned.');
-})();
 /* N1 Vocab Studio - Vocabulary Expansion 02 */
 (() => {
   const additions = [
