@@ -4280,4 +4280,4 @@ body:not(.dark) .grammar-card p {
 .dark #vocabChapterGrid .chapter-card small {
   color: #b4c5e0 !important;
 }
-
+@media (max-width:700px){#view-vocabulary{width:calc(100% + 16px)!important;margin-left:-8px!important}#detailModal .modal{padding-left:8px!important;padding-right:8px!important}#detailModal .sticky-detail-back{left:8px!important;right:8px!important}#backToChapters.sticky-back-btn{left:8px!important;right:8px!important}}
