@@ -15,7 +15,7 @@ window.N1_VOCAB_CHAPTERS = [
 ];
 /* N1 Vocabulary Database */
 window.N1_VOCABULARY = [
-  [
+  
   {
     id: 'n1c1_001',
     chapter: 1,
@@ -916,7 +916,7 @@ window.N1_VOCABULARY = [
     antonyms: ['意見対立', '分裂'],
     note: '政策・制度・社会問題などについて、広い範囲の理解や納得を得る場面で使う。'
   }
-]
+
 ];
 
   
