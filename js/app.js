@@ -1508,41 +1508,23 @@ function renderWords() {
     return;
   }
 
-    const chapters = getVocabChapters();
-
-  let levelWords = [];
-
-  try {
-    levelWords = words().filter(
-      w => (w.level || 'N1') === currentLevel
-    );
-  } catch (error) {
-    console.error('Vocabulary words error:', error);
-  }
-
-  grid.style.display = '';
-  chapterView.style.display = '';
+  const chapters = getVocabChapters();
 
   grid.hidden = false;
+  grid.style.display = 'grid';
+
   chapterView.hidden = true;
+  chapterView.style.display = 'none';
 
-  grid.innerHTML = chapters.map(chapter => {
-    const count = levelWords.filter(
-      w => Number(w.chapter) === Number(chapter.id)
-    ).length;
-
-    return `
-      <button class="chapter-card" type="button"
-        data-chapter="${chapter.id}">
-        <strong>Chapter ${String(chapter.id).padStart(2, '0')}</strong>
-        <span>${chapter.title}</span>
-        <small>${chapter.subtitle || ''}</small>
-        <small>${count} Words</small>
-      </button>
-    `;
-  }).join('');
+  grid.innerHTML = chapters.map(chapter => `
+    <button class="chapter-card" type="button"
+      data-chapter="${chapter.id}">
+      <strong>Chapter ${String(chapter.id).padStart(2, '0')}</strong>
+      <span>${chapter.title}</span>
+      <small>${chapter.subtitle || ''}</small>
+    </button>
+  `).join('');
 }
-
 $('#vocabChapterGrid')?.addEventListener('click', e => {
   const card = e.target.closest('[data-chapter]');
   if (!card) return;
