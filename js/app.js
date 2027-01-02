@@ -19,7 +19,7 @@ if (!Array.isArray(state.custom)) {
 
 const base=window.N1_VOCABULARY||[];
  console.log('Business words:', base.filter(w=>w.category==='business'));
-  const words=()=>[...base.map(w=>({...w,...(state.edits[w.id]||{})})),...state.custom];
+  const words=()=>[...base.map(w=>({...w,...(state.edits[w.id]||{})})),...(Array.isArray(state.custom)?state.custom:(state.custom?.kanji?[state.custom]:Object.values(state.custom||{}).filter(w=>w&&typeof w==='object')))];
   const save=()=>localStorage.setItem(STORE,JSON.stringify(state));
  // ==============================
 // DAILY GOAL & RECENT LEARNING
