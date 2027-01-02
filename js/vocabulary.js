@@ -13,7 +13,8 @@ window.N1_VOCAB_CHAPTERS = [
   { id: 11, title: 'ယဉ်ကျေးမှု၊ အနုပညာနှင့် မီဒီယာ', subtitle: '文化・芸術・メディア' },
   { id: 12, title: 'အခြေအနေ၊ ဖြစ်စဉ်နှင့် အပြောင်းအလဲ', subtitle: '状態・現象・変化' }
 ];
-
+/* N1 Vocabulary Database */
+window.N1_VOCABULARY = [];
 
   
 
