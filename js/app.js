@@ -1508,11 +1508,17 @@ function renderWords() {
     return;
   }
 
-  const chapters = getVocabChapters();
+    const chapters = getVocabChapters();
 
-  const levelWords = words().filter(
-    w => (w.level || 'N1') === currentLevel
-  );
+  let levelWords = [];
+
+  try {
+    levelWords = words().filter(
+      w => (w.level || 'N1') === currentLevel
+    );
+  } catch (error) {
+    console.error('Vocabulary words error:', error);
+  }
 
   grid.style.display = '';
   chapterView.style.display = '';
