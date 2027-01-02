@@ -15,19 +15,7 @@ window.N1_VOCAB_CHAPTERS = [
 ];
 
 
-  const existingIds = new Set(
-    (window.N1_VOCABULARY || []).map(word => word.id)
-  );
-
-  for (const word of additions) {
-    if (!existingIds.has(word.id)) {
-      window.N1_VOCABULARY.push(word);
-    }
-  }
-
-  console.info('[N1 Vocab] Expansion 01 loaded.');
-})();
-
+  
 
 // ==========================================
 // N1 VOCABULARY EXPANSION 03
